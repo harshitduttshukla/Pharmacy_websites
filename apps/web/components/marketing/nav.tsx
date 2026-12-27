@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { LangSwitch } from "@/components/pharmacy/lang-switch";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -170,8 +171,18 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
         </button>
       </div>
 
-      {mobile && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-white lg:hidden" data-testid="mobile-menu">
+      {/* Portalled to <body>: the sticky header uses backdrop-filter, which would otherwise become the
+          containing block of this fixed panel and collapse it to the header's height. */}
+      {mobile &&
+        createPortal(
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-white lg:hidden"
+          data-testid="mobile-menu"
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("a")) setMobile(false); // also closes for same-page anchors
+          }}
+        >
           <div className="flex min-h-full flex-col px-5 pb-8 pt-2">
             <nav aria-label="Mobile" className="divide-y divide-line">
               {groups.map((g) => (
@@ -207,8 +218,9 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
               </Link>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }

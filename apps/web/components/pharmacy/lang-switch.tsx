@@ -24,10 +24,10 @@ export function LangSwitch({ lang, className, tone = "light" }: { lang: Lang; cl
           aria-pressed={lang === l}
           className={cn(
             "rounded-md px-2 py-1 transition-colors",
-            lang === l ? (tone === "dark" ? "bg-white text-secondary" : "bg-primary text-primary-foreground") : tone === "dark" ? "text-white/80 hover:bg-white/10" : "text-muted-foreground hover:bg-muted",
+            lang === l ? (tone === "dark" ? "bg-white text-secondary" : "bg-primary text-primary-foreground") : tone === "dark" ? "text-white/80 hover:bg-white/10" : "text-foreground/85 hover:bg-muted",
           )}
         >
-          {l === "en" ? "English" : "हिंदी"}
+          {l === "en" ? "English" : <span className="font-deva-sys">हिंदी</span>}
         </button>
       ))}
     </div>

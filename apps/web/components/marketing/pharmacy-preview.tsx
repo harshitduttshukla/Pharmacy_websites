@@ -128,13 +128,13 @@ function Header({ t, store, city, mobile, dark, hospital, variant }: { t: (typeo
         </div>
       </div>
       {mobile ? (
-        <span className={cn("rounded-md px-1.5 py-0.5 text-[11px] font-semibold", dark ? "bg-white/10" : "bg-slate-100 text-slate-600")}>EN | हिं</span>
+        <span className={cn("rounded-md px-1.5 py-0.5 text-[11px] font-semibold", dark ? "bg-white/10" : "bg-slate-100 text-slate-600")}>EN | <span className="font-deva-sys">हिं</span></span>
       ) : (
         <nav className={cn("flex items-center gap-6 text-[13px] font-medium", dark ? "text-white/75" : "text-slate-600")}>
           {nav.map((n) => (
             <span key={n}>{n}</span>
           ))}
-          <span className={cn("rounded-md px-2 py-1 text-[11px] font-semibold", dark ? "bg-white/10 text-white" : "bg-slate-100 text-slate-600")}>EN | हिं</span>
+          <span className={cn("rounded-md px-2 py-1 text-[11px] font-semibold", dark ? "bg-white/10 text-white" : "bg-slate-100 text-slate-600")}>EN | <span className="font-deva-sys">हिं</span></span>
         </nav>
       )}
     </div>

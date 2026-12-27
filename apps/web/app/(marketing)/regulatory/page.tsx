@@ -123,7 +123,7 @@ export default async function RegulatoryPage() {
                   ))}
                 </ul>
                 <Link href="/features" className={btn("lime", "md", "mt-6")}>
-                  {c.nav.product}
+                  {p.featuresCta}
                 </Link>
               </div>
             </div>

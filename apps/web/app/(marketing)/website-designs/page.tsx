@@ -37,7 +37,7 @@ export default async function WebsiteDesignsPage() {
                   <div className="max-w-xl">
                     <span className={cn("inline-flex rounded-full px-2.5 py-1 text-xs font-semibold", d.live ? "bg-lime text-deep" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200")}>{d.live ? c.liveLabel : c.previewLabel}</span>
                     <h2 id={`${d.key}-name`} className="font-display mt-3 text-2xl font-bold text-ink sm:text-3xl">
-                      <span className="mr-2 text-forest/50 tabular-nums">0{i + 1}</span>
+                      <span className="mr-2 text-sage tabular-nums">0{i + 1}</span>
                       {d.name[lang]}
                     </h2>
                     <p className="mt-2 text-sage">{d.desc[lang]}</p>

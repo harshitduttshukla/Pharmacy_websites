@@ -42,7 +42,16 @@ The total is 128 inventory records across both tenants.
 
 ## Suggested client walkthrough (about 15 minutes)
 
-1. **Marketing site** (`/`). Explain the problem and the weekly disclosure flow. Show **Pricing** and the **Regulatory** page, which states that this is not a government service.
+1. **Marketing site** (`/`). Switch between English and हिंदी at the top.
+   - **Homepage.** Walk down the page:
+     - the **regulatory notes**: each point is marked "Reported", and the site is not a government service;
+     - the **product tour** tabs;
+     - the **Excel section**: download the sample, and the in-browser preview flags the 2 bad rows;
+     - the real **QR code** and the sample poster download.
+   - **Website designs** (`/website-designs`). Only Classic is live; the other three are labelled "Preview".
+   - **Create preview** (`/create-preview`). Type a store name and city, change the design and colour, switch to mobile, then send the request.
+     - This creates a lead (see step 6) and nothing else.
+   - **Pricing.** The prices are labelled "proposed" until `PRICING_APPROVED=true`.
 2. **Public retail site** (`/p/aarogya-medical-store`):
    - the availability notice and the "last updated" freshness banner;
    - search for "paracetamol" and open a medicine; open an Rx item to show the prescription notice;
@@ -59,6 +68,7 @@ The total is 128 inventory records across both tenants.
 6. **Platform admin** (admin@pharmasetu.example, local only):
    - pharmacies list and suspend CityCare with a reason; the public site and logins stop working;
    - reactivate it;
-   - assign a subscription manually and review leads and the audit log.
+   - assign a subscription manually and review leads and the audit log;
+   - **Leads**: the preview request from step 1 shows the source, language, design and colour, and the consent time.
 
 Run `npm run demo:reset` afterwards to restore the starting state.

@@ -220,6 +220,7 @@ const en = {
     ],
     helpTitle: "How PharmaSetu can help",
     help: ["Licence and pharmacist pages", "Weekly, dated stock publishing with history", "PTR / PTC tables for hospital pharmacies", "A counter QR poster", "A readiness checklist (informational only)"],
+    featuresCta: "See all features",
   },
   helpPage: {
     meta: { title: "Help centre", description: "Step-by-step guides for PharmaSetu: getting started, preparing your Excel file, weekly publishing, printing the QR poster, adding staff and hospital price lists." },
@@ -549,6 +550,7 @@ const hi: PagesCopy = {
     ],
     helpTitle: "PharmaSetu कैसे मदद कर सकता है",
     help: ["लाइसेंस और फार्मासिस्ट पेज", "हिस्ट्री के साथ हफ्तेवार, तारीख वाली स्टॉक पब्लिशिंग", "हॉस्पिटल फार्मेसी के लिए PTR / PTC सूची", "काउंटर QR पोस्टर", "तैयारी की चेकलिस्ट (केवल जानकारी के लिए)"],
+    featuresCta: "सभी सुविधाएं देखें",
   },
   helpPage: {
     meta: en.helpPage.meta,

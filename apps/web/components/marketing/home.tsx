@@ -40,7 +40,7 @@ export function Hero({ c, lang }: { c: MarketingCopy; lang: Lang }) {
             <span className="text-lime">{h.title2}</span>
           </h1>
           {lang === "en" && (
-            <p lang="hi" className="mt-4 text-lg font-semibold text-white/60">
+            <p lang="hi" className="font-deva-sys mt-4 text-lg font-semibold text-white/60">
               आपका मेडिकल स्टोर, अब ऑनलाइन।
             </p>
           )}
@@ -277,7 +277,7 @@ export async function QrSection({ c }: { c: MarketingCopy }) {
                 </span>
                 <span>
                   <span className="font-semibold">{p.t}</span>
-                  <span className="block text-sm text-white/70">{p.d}</span>
+                  <span className="block text-sm text-white/85">{p.d}</span>
                 </span>
               </li>
             ))}
@@ -296,7 +296,7 @@ export async function QrSection({ c }: { c: MarketingCopy }) {
             {/* standee */}
             <figure className="absolute bottom-[21%] left-[4%] w-[52%] sm:left-[6%] sm:w-[46%] rotate-[-2deg] rounded-2xl bg-white p-4 text-ink shadow-float sm:p-5" data-testid="qr-standee">
               <p className="font-display text-[0.8rem] font-bold leading-tight text-forest sm:text-sm">Scan for medicine availability</p>
-              <p lang="hi" className="text-[0.72rem] font-semibold text-sage sm:text-xs">
+              <p lang="hi" className="font-deva-sys text-[0.72rem] font-semibold text-sage sm:text-xs">
                 दवाओं की जानकारी के लिए स्कैन करें
               </p>
               <div className="mt-3 rounded-xl bg-ivory p-2.5 ring-1 ring-line [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={q.scanLabel} dangerouslySetInnerHTML={{ __html: svg }} />
@@ -309,7 +309,7 @@ export async function QrSection({ c }: { c: MarketingCopy }) {
               <PhoneShot src="/marketing/screens/site-mobile-home.png" alt="The demo pharmacy website opened on a phone after scanning" sizes="200px" />
             </div>
           </div>
-          <p className="mt-4 text-center text-xs text-white/60">
+          <p className="mt-4 text-center text-xs text-white/80">
             {q.scanLabel}
             {isLocal ? ` · ${q.localNote}` : ""}
           </p>

@@ -134,12 +134,27 @@ All settings live in the single root `.env` (see [.env.example](.env.example) fo
 
 QR codes, posters, canonical URLs and sitemaps always use `PUBLIC_BASE_URL`.
 
+### Marketing site settings
+
+The marketing site never invents business details. Anything left empty is hidden.
+
+| Variable | Effect |
+| --- | --- |
+| `BUSINESS_NAME`, `BUSINESS_LEGAL_NAME`, `BUSINESS_ADDRESS`, `BUSINESS_EMAIL`, `BUSINESS_PHONE`, `BUSINESS_SUPPORT_HOURS(_HI)` | Contact block in the footer and on `/contact`. |
+| `BUSINESS_WHATSAPP_NUMBER` | Digits with country code. The WhatsApp buttons appear only when this is a valid number. |
+| `FOUNDER_NAME`, `FOUNDER_ROLE`, `FOUNDER_BIO(_HI)`, `FOUNDER_PHOTO_URL` | Founder section on the homepage. Shown only when the name and the bio are both set. |
+| `PRICING_APPROVED` | `true` removes the "preview pricing" label and adds offers to the SoftwareApplication JSON-LD. Prices live in `apps/web/lib/marketing/pricing.ts` and are separate from the subscription plans in the database. |
+| `FSDA_OFFICIAL_DOC_URL`, `FSDA_OFFICIAL_DOC_TITLE` | Links the official FSDA document once it has been verified. Until then the site shows "not yet verified". |
+
 ## Documentation
 
 - [docs/API.md](docs/API.md): REST endpoints, auth and error format
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): VPS (Nginx + PM2), Docker, HTTPS, backups and restore
 - [docs/DEMO.md](docs/DEMO.md): demo data and client walkthrough
 - [docs/samples/](docs/samples/): 50-row fictional import file (XLSX and CSV)
+- [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md): marketing design tokens, components and content rules
+- [docs/competitor-research.md](docs/competitor-research.md): competitor and design-reference research, including what could not be accessed
+- [docs/REDESIGN-REPORT.md](docs/REDESIGN-REPORT.md): V2 marketing redesign. Changes, tests, performance and open business decisions
 
 ## Known limitations (MVP)
 

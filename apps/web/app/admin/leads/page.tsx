@@ -8,7 +8,9 @@ import { Card, EmptyState, PageHeader, Select, Table, TBody, TD, TH, THead, TR }
 import { api, errorMessage } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
 
-interface Lead { id: string; name: string; phone: string; email: string | null; pharmacyName: string | null; city: string | null; pharmacyType: TenantType | null; message: string | null; status: "NEW" | "CONTACTED" | "CLOSED"; createdAt: string }
+interface Lead { id: string; name: string; phone: string; email: string | null; pharmacyName: string | null; city: string | null; pharmacyType: TenantType | null; message: string | null; district: string | null; preferredLanguage: "en" | "hi" | null; source: string | null; consentAt: string | null; details: { storeName?: string | null; city?: string | null; theme?: string | null; color?: string | null } | null; status: "NEW" | "CONTACTED" | "CLOSED"; createdAt: string }
+
+const SOURCE_LABEL: Record<string, string> = { contact: "Callback", callback: "Callback", demo: "Demo booking", preview: "Website preview" };
 
 export default function AdminLeads() {
   const { data, setData } = useFetch<{ items: Lead[] }>("/api/admin/leads");
@@ -22,18 +24,28 @@ export default function AdminLeads() {
   };
   return (
     <div>
-      <PageHeader title="Demo requests" description="Submitted from the public contact form. Contact details are used only to respond to the request." />
+      <PageHeader title="Leads" description="Callback, demo and website-preview requests from the marketing site. Every request records explicit consent to be contacted; use the details only to respond." />
       <Card>
         {!data ? <LoadingRows /> : data.items.length === 0 ? <div className="p-6"><EmptyState icon={<Inbox />} title="No requests yet" /></div> : (
           <Table>
-            <THead><tr><TH>Received</TH><TH>Contact</TH><TH>Pharmacy</TH><TH>Message</TH><TH>Status</TH></tr></THead>
+            <THead><tr><TH>Received</TH><TH>Type</TH><TH>Contact</TH><TH>Pharmacy</TH><TH>Details</TH><TH>Status</TH></tr></THead>
             <TBody>
               {data.items.map((l) => (
                 <TR key={l.id}>
                   <TD className="whitespace-nowrap text-xs">{formatIST(l.createdAt)}</TD>
+                  <TD className="whitespace-nowrap text-xs">{SOURCE_LABEL[l.source ?? "contact"] ?? l.source}<p className="text-muted-foreground">{l.preferredLanguage === "hi" ? "Hindi" : l.preferredLanguage === "en" ? "English" : ""}</p></TD>
                   <TD><p className="font-medium">{l.name}</p><p className="text-xs">{l.phone}</p>{l.email && <p className="text-xs text-muted-foreground">{l.email}</p>}</TD>
-                  <TD className="text-xs">{l.pharmacyName ?? "—"}<p className="text-muted-foreground">{[l.city, l.pharmacyType ? TENANT_TYPE_LABELS[l.pharmacyType].en : null].filter(Boolean).join(" · ")}</p></TD>
-                  <TD className="max-w-80 text-xs">{l.message ?? "—"}</TD>
+                  <TD className="text-xs">{l.pharmacyName ?? "—"}<p className="text-muted-foreground">{[l.city, l.district, l.pharmacyType ? TENANT_TYPE_LABELS[l.pharmacyType].en : null].filter(Boolean).join(" · ")}</p></TD>
+                  <TD className="max-w-80 text-xs">
+                    {l.details?.theme && (
+                      <p className="flex items-center gap-1.5">
+                        Design: {l.details.theme}
+                        {l.details.color && <span className="inline-block size-3 rounded-full ring-1 ring-black/10" style={{ background: l.details.color }} title={l.details.color} />}
+                      </p>
+                    )}
+                    <p className="text-muted-foreground">{l.message ?? (l.details?.theme ? "" : "—")}</p>
+                    {l.consentAt && <p className="text-muted-foreground">Consent {formatIST(l.consentAt)}</p>}
+                  </TD>
                   <TD><Select className="h-8 w-32" aria-label="Lead status" value={l.status} onChange={(e) => setStatus(l, e.target.value as Lead["status"])}><option value="NEW">New</option><option value="CONTACTED">Contacted</option><option value="CLOSED">Closed</option></Select></TD>
                 </TR>
               ))}

@@ -1,9 +1,26 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource/noto-sans-devanagari/400.css";
-@import "@fontsource/noto-sans-devanagari/600.css";
-@import "@fontsource/noto-sans-devanagari/700.css";
+
+/* Noto Sans Devanagari (OFL), Devanagari subset only, served from /public/fonts at fixed URLs so Hindi
+   pages can preload them (see app/layout.tsx). Two weights: semibold text renders with 700. Latin text
+   keeps Inter / Plus Jakarta Sans. (font-display: optional was measured too: no LCP gain over swap.) */
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/noto-sans-devanagari-400-v1.woff2) format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/noto-sans-devanagari-700-v1.woff2) format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -102,8 +119,8 @@
   --color-ink: #15251e;
   --color-sage: #5d6c64;
   --color-line: #dde5de;
-  --font-sans: "Inter Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --shadow-card: 0 1px 2px rgb(16 44 37 / 0.06), 0 8px 24px -12px rgb(16 44 37 / 0.18);
   --shadow-float: 0 2px 6px rgb(10 31 25 / 0.12), 0 30px 60px -24px rgb(10 31 25 / 0.45);
   --radius-lg: 0.625rem;
@@ -221,4 +238,9 @@
 .bg-grid-dark {
   background-image: linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+/* Short Devanagari labels on English pages (language switch, bilingual taglines) use the system Devanagari
+   font, so English visitors do not download ~100 KB of Noto Sans Devanagari. Hindi pages keep Noto. */
+html:not(:lang(hi)) .font-deva-sys {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }

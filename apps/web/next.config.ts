@@ -27,7 +27,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Do not write AGENTS.md / CLAUDE.md files into the project during `next dev`.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  // inlineCss: the Tailwind bundle is small (~17 KB gzip); inlining removes a render-blocking request (measured with Lighthouse).
+  experimental: { agentUpgrade: false, inlineCss: true },
   reactStrictMode: true,
   transpilePackages: ["@pharmasetu/shared"],
   turbopack: { root: resolve(__dirname, "../..") },
@@ -48,6 +49,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Font files carry a version in their name (…-v1.woff2): rename them when they change.
+      { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/(dashboard|admin|login)(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
