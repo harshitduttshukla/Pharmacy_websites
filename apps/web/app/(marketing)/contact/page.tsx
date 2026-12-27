@@ -33,34 +33,34 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <section className="py-12 sm:py-16">
         <Container className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr]">
           <div>
-            <div role="tablist" aria-label={p.eyebrow} className="inline-flex rounded-full bg-ivory p-1 ring-1 ring-line">
-              <Link role="tab" aria-selected={!demo} href={plan ? `/contact?plan=${plan.key}` : "/contact"} scroll={false} className={cn("rounded-full px-4 py-2 text-sm font-semibold", !demo ? "bg-deep text-white" : "text-sage hover:text-ink")} data-testid="tab-callback">
+            <div role="tablist" aria-label={p.eyebrow} className="inline-flex rounded-md bg-site-soft p-1 ring-1 ring-site-line">
+              <Link role="tab" aria-selected={!demo} href={plan ? `/contact?plan=${plan.key}` : "/contact"} scroll={false} className={cn("rounded px-4 py-2 text-sm font-medium", !demo ? "bg-white text-site-ink ring-1 ring-site-line" : "text-site-muted hover:text-site-ink")} data-testid="tab-callback">
                 {p.tabCallback}
               </Link>
-              <Link role="tab" aria-selected={demo} href="/contact?intent=demo" scroll={false} className={cn("rounded-full px-4 py-2 text-sm font-semibold", demo ? "bg-deep text-white" : "text-sage hover:text-ink")} data-testid="tab-demo">
+              <Link role="tab" aria-selected={demo} href="/contact?intent=demo" scroll={false} className={cn("rounded px-4 py-2 text-sm font-medium", demo ? "bg-white text-site-ink ring-1 ring-site-line" : "text-site-muted hover:text-site-ink")} data-testid="tab-demo">
                 {p.tabDemo}
               </Link>
             </div>
-            <div className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
+            <div className="mt-8 rounded-lg bg-white p-6 ring-1 ring-site-line sm:p-8">
               <LeadForm key={demo ? "demo" : "callback"} f={c.forms} lang={lang} variant={demo ? "demo" : "callback"} plan={plan?.name.en} />
             </div>
           </div>
           <aside className="space-y-6">
-            <div className="rounded-3xl bg-ivory p-6 ring-1 ring-line">
-              <p className="font-display text-lg font-bold text-ink">{p.expectTitle}</p>
-              <ol className="mt-4 space-y-3 text-sm text-sage">
+            <div className="rounded-lg bg-site-soft p-6 ring-1 ring-site-line">
+              <p className="text-lg font-semibold text-site-ink">{p.expectTitle}</p>
+              <ol className="mt-4 space-y-3 text-sm text-site-muted">
                 {p.expect.map((e, i) => (
                   <li key={e} className="flex gap-3">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-forest text-xs font-bold text-lime">{i + 1}</span>
+                    <span className="w-4 shrink-0 tabular-nums">{i + 1}.</span>
                     {e}
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="rounded-3xl bg-white p-6 ring-1 ring-line">
-              <p className="font-display text-lg font-bold text-ink">{p.detailsTitle}</p>
+            <div className="rounded-lg bg-white p-6 ring-1 ring-site-line">
+              <p className="text-lg font-semibold text-site-ink">{p.detailsTitle}</p>
               {hasDetails ? (
-                <ul className="mt-4 space-y-2.5 text-sm text-ink">
+                <ul className="mt-4 space-y-2.5 text-sm text-site-ink">
                   {biz.phone && (
                     <li className="flex items-center gap-2">
                       <Phone className="size-4 text-forest" aria-hidden /> <a href={`tel:${biz.phone.replace(/[^\d+]/g, "")}`}>{biz.phone}</a>
@@ -77,17 +77,17 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                     </li>
                   )}
                   {biz.supportHours && (
-                    <li className="flex items-center gap-2 text-sage">
+                    <li className="flex items-center gap-2 text-site-muted">
                       <Clock className="size-4 text-forest" aria-hidden /> {biz.supportHours[lang]}
                     </li>
                   )}
                 </ul>
               ) : (
-                <p className="mt-2 text-sm text-sage">{p.noDetails}</p>
+                <p className="mt-2 text-sm text-site-muted">{p.noDetails}</p>
               )}
               {biz.whatsapp && (
-                <div className="mt-5 border-t border-line pt-5">
-                  <p className="mb-3 text-sm font-semibold text-ink">{p.whatsappTitle}</p>
+                <div className="mt-5 border-t border-site-line pt-5">
+                  <p className="mb-3 text-sm font-semibold text-site-ink">{p.whatsappTitle}</p>
                   <WhatsAppButton biz={biz} lang={lang} label={c.finalCta.whatsapp} variant="primary" />
                 </div>
               )}

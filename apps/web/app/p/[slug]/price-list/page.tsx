@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { AvailabilityBadge, Price } from "@/components/pharmacy/bits";
 import { breadcrumbJsonLd, JsonLd } from "@/components/pharmacy/json-ld";
 import { siteHref } from "@/components/pharmacy/site/model";
-import { PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
+import { bodyWrap, PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
 import { getPharmacy, getPriceList, loadSite, pharmacyMetadata } from "@/lib/pharmacy";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export default async function PriceListPage({ params, searchParams }: Props) {
     <SiteShell m={m} current="/price-list">
       <JsonLd data={breadcrumbJsonLd([{ name: p.name, url: p.publicUrl }, { name: t.priceList, url: `${p.publicUrl}/price-list` }])} />
       <PageHead m={m} title={title} sub={data.hospitalDisclosure ? t.hospitalPricesIntro : undefined} crumbs={[{ href: siteHref(m), label: t.home }, { href: "#", label: title }]} />
-      <div className={cn("mx-auto max-w-6xl px-4 py-8", m.theme === "premium" && "max-w-7xl px-5")}>
+      <div className={bodyWrap(m)}>
 
       <section className="mt-6">
         <h2 className="mb-3 text-lg font-semibold">{t.manufacturerPriceLists}</h2>
@@ -41,7 +41,7 @@ export default async function PriceListPage({ params, searchParams }: Props) {
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {data.documents.map((d) => (
-              <li key={d.id} className="flex min-w-0 items-center justify-between gap-3 rounded-xl border bg-white p-4">
+              <li key={d.id} className={cn("flex min-w-0 items-center justify-between gap-3 border bg-white p-4", m.theme === "classic" ? "rounded-md border-site-line" : "rounded-xl")}>
                 <div className="flex min-w-0 items-center gap-3">
                   {d.mimeType.includes("sheet") ? <FileSpreadsheet className="text-[var(--brand)] size-6 shrink-0" /> : <FileText className="text-[var(--brand)] size-6 shrink-0" />}
                   <div className="min-w-0">
@@ -73,7 +73,7 @@ export default async function PriceListPage({ params, searchParams }: Props) {
             </div>
             <button className="rounded-lg bg-[var(--brand)] px-4 text-sm font-medium text-white">{t.search}</button>
           </form>
-          <div className="mt-4 overflow-x-auto rounded-xl border bg-white">
+          <div className={cn("mt-4 overflow-x-auto border bg-white", m.theme === "classic" ? "rounded-md border-site-line" : "rounded-xl")}>
             <table className="w-full text-sm" data-testid="hospital-price-table">
               <thead className={cn("text-left text-xs uppercase tracking-wide", m.theme === "hospital" ? "bg-[var(--brand-2)] text-white" : "bg-slate-50 text-slate-600")}>
                 <tr>

@@ -25,8 +25,8 @@ export function Logo({ className, inverted }: { className?: string; inverted?: b
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className={cn("font-display text-[1.15rem] font-bold tracking-tight", inverted ? "text-white" : "text-ink dark:text-foreground")}>
-        Pharma<span className={inverted ? "text-lime" : "text-forest dark:text-primary"}>Setu</span>
+      <span className={cn("text-[1.1rem] font-semibold", inverted ? "text-white" : "text-ink dark:text-foreground")}>
+        Pharma<span className={inverted ? "text-white/70" : "text-forest dark:text-primary"}>Setu</span>
       </span>
     </span>
   );

@@ -10,7 +10,7 @@ import { btn, Container } from "./ui";
 
 export function MarketingHeader({ c, lang }: { c: MarketingCopy; lang: Lang }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky top-0 z-40 border-b border-site-line bg-white">
       <Container className="flex h-16 items-center">
         <NavLogo />
         <MarketingNav
@@ -34,7 +34,7 @@ export function MarketingHeader({ c, lang }: { c: MarketingCopy; lang: Lang }) {
   );
 }
 
-export function WhatsAppButton({ biz, lang, label, variant = "lime", className }: { biz: BusinessConfig; lang: Lang; label: string; variant?: "lime" | "outline" | "outline-dark" | "primary"; className?: string }) {
+export function WhatsAppButton({ biz, lang, label, variant = "primary", className }: { biz: BusinessConfig; lang: Lang; label: string; variant?: "lime" | "outline" | "outline-dark" | "primary"; className?: string }) {
   if (!biz.whatsapp) return null; // never link to a placeholder number
   return (
     <a href={whatsappLink(biz.whatsapp, lang)} target="_blank" rel="noopener noreferrer" className={btn(variant, "lg", className)} data-testid="whatsapp-cta">
@@ -46,7 +46,7 @@ export function WhatsAppButton({ biz, lang, label, variant = "lime", className }
 /** Sticky bottom bar on phones: the primary action is always one thumb-tap away. */
 export function MobileStickyCta({ c, biz, lang }: { c: MarketingCopy; biz: BusinessConfig; lang: Lang }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/5 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:hidden" data-testid="mobile-sticky-cta">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-site-line bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:hidden" data-testid="mobile-sticky-cta">
       <div className="flex gap-2">
         <Link href="/create-preview" className={btn("primary", "lg", "flex-1 px-4")}>{c.mobileCta.primary}</Link>
         {biz.whatsapp ? (
@@ -92,8 +92,8 @@ export function MarketingFooter({ c, lang, biz }: { c: MarketingCopy; lang: Lang
     },
   ];
   return (
-    <footer className="bg-deep-900 pb-24 text-white sm:pb-0">
-      <Container className="grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
+    <footer className="bg-[#1d2421] pb-24 text-white sm:pb-0">
+      <Container className="grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm space-y-5">
           <Logo inverted />
           <p className="text-sm leading-relaxed text-white/65">{f.tagline}</p>
@@ -108,17 +108,17 @@ export function MarketingFooter({ c, lang, biz }: { c: MarketingCopy; lang: Lang
           )}
           <div className="flex items-center gap-3">
             <span className="text-xs text-white/50">{f.language}</span>
-            <LangSwitch lang={lang} tone="dark" />
+            <LangSwitch lang={lang} tone="dark" plain />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           {cols.map((col) => (
             <div key={col.title}>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime/90">{col.title}</p>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <p className="text-sm font-semibold text-white">{col.title}</p>
+              <ul className="mt-3 space-y-2 text-sm text-white/70">
                 {col.links.map((l) => (
                   <li key={l.href + l.label}>
-                    <Link href={l.href} className="transition-colors hover:text-white">{l.label}</Link>
+                    <Link href={l.href} className="hover:text-white hover:underline">{l.label}</Link>
                   </li>
                 ))}
               </ul>

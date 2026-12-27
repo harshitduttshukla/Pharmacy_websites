@@ -26,7 +26,7 @@ export function ThemeFrame({ src, device, title, className }: { src: string; dev
   const scale = outerW ? outerW / vw : 0;
   return (
     <div ref={box} className={cn("w-full", className)}>
-      <div className={cn("relative mx-auto overflow-hidden bg-white", device === "mobile" && "rounded-[1.7rem] ring-[7px] ring-[#1b2421]")} style={{ width: outerW || "100%", height: scale ? vh * scale : 400 }}>
+      <div className={cn("relative mx-auto overflow-hidden bg-white", device === "mobile" && "rounded-lg ring-[7px] ring-[#1b2421]")} style={{ width: outerW || "100%", height: scale ? vh * scale : 400 }}>
         {scale > 0 && (
           <iframe
             title={title}

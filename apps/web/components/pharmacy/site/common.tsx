@@ -1,5 +1,5 @@
 import { formatINR, formatIST, type PublicMedicine } from "@pharmasetu/shared";
-import { MessageCircle, Navigation, Phone, Search, UserRound } from "lucide-react";
+import { ChevronDown, MessageCircle, Navigation, Phone, Search, UserRound } from "lucide-react";
 import Link from "next/link";
 import { AvailabilityBadge, RxBadge } from "@/components/pharmacy/bits";
 import { OpeningHours } from "@/components/pharmacy/opening-hours";
@@ -29,14 +29,14 @@ export function SearchForm({ m, variant, id, className, big }: { m: SiteModel; v
   const t = m.t;
   const input = {
     classic: "h-12 rounded-lg border border-slate-300 bg-white pl-10 pr-3",
-    modern: "h-12 rounded-full border-0 bg-slate-100 pl-11 pr-4 focus:bg-white focus:ring-2 focus:ring-[var(--brand)]",
-    premium: "h-12 rounded-none border-0 border-b border-current/40 bg-transparent pl-8 pr-3 placeholder:text-current/60",
+    modern: "h-12 rounded-md border border-[#cfd5d0] bg-white pl-11 pr-4 focus:border-[var(--brand)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand)_20%,transparent)]",
+    premium: "h-12 rounded-none border-0 border-b border-current/40 bg-transparent pl-8 pr-3 placeholder:text-current/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
     hospital: "h-11 rounded-md border border-slate-300 bg-white pl-10 pr-3",
   }[variant];
   const btn = {
     classic: "h-12 rounded-lg bg-[var(--brand)] px-5 font-semibold text-white",
-    modern: "h-12 rounded-full bg-[var(--brand)] px-6 font-semibold text-white",
-    premium: "h-12 rounded-none border border-current px-5 text-xs font-semibold uppercase tracking-[0.18em]",
+    modern: "h-12 rounded-md bg-[var(--brand)] px-5 font-medium text-white hover:brightness-110",
+    premium: "h-12 rounded-none border border-current px-5 text-[15px] font-medium",
     hospital: "h-11 rounded-md bg-[var(--brand)] px-4 font-semibold text-white",
   }[variant];
   return (
@@ -52,39 +52,43 @@ export function SearchForm({ m, variant, id, className, big }: { m: SiteModel; v
   );
 }
 
-export function ProductCard({ m, item, variant }: { m: SiteModel; item: PublicMedicine; variant: Variant }) {
+export function ProductCard({ m, item, variant, className }: { m: SiteModel; item: PublicMedicine; variant: Variant; className?: string }) {
   const t = m.t;
   const href = siteHref(m, `/medicines/${item.slug}`);
   const meta = [item.strength, item.packSize].filter(Boolean).join(" · ");
   if (variant === "classic") {
+    const sub = [item.strength, item.packSize].filter(Boolean).join(" · ");
     return (
-      <Link href={href} className="group flex min-w-0 gap-4 rounded-xl border border-[#E6E0D4] bg-white p-3 transition hover:border-[var(--brand)] hover:shadow-[0_8px_24px_-12px_rgba(31,45,42,.35)]" data-testid="medicine-card">
-        <div className="size-24 shrink-0 overflow-hidden rounded-lg"><ProductImage m={item} tone="warm" /></div>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex flex-wrap gap-1"><AvailabilityBadge value={item.availability} t={t} />{item.prescriptionRequired && <RxBadge t={t} />}</div>
-          <h3 className="mt-1.5 line-clamp-2 font-semibold leading-snug text-slate-900 group-hover:text-[var(--brand)]">{item.brandName}</h3>
-          {item.genericName && <p className="line-clamp-1 text-xs text-slate-600">{item.genericName}</p>}
-          <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
-            <p className="truncate text-xs text-slate-600">{meta}</p>
-            <p className="shrink-0 text-sm font-semibold tabular-nums text-slate-900"><span className="text-[10px] font-medium text-slate-600">{t.mrp} </span>{formatINR(item.mrp)}</p>
+      <Link href={href} className={cn(className, "group flex min-w-0 gap-4 border-b border-site-line py-4 sm:flex-col sm:gap-0 sm:overflow-hidden sm:rounded-lg sm:border sm:bg-white sm:py-0 sm:transition-colors sm:hover:border-[#b9c1bb]")} data-testid="medicine-card">
+        <div className="size-[76px] shrink-0 overflow-hidden rounded-md sm:aspect-[3/2] sm:size-auto sm:rounded-none sm:border-b sm:border-site-line">
+          <ProductImage m={item} tone="light" className="p-1.5 sm:p-3" />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col sm:p-4">
+          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-site-ink group-hover:text-[var(--brand)] sm:text-base">{item.brandName}</h3>
+          {item.genericName && <p className="mt-0.5 line-clamp-1 text-[13px] text-site-muted">{item.genericName}</p>}
+          {sub && <p className="mt-0.5 line-clamp-1 text-[13px] text-site-muted">{sub}</p>}
+          {item.manufacturer && <p className="line-clamp-1 text-[13px] text-site-muted">{item.manufacturer}</p>}
+          <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-2.5">
+            <p className="text-[15px] font-semibold tabular-nums text-site-ink">
+              {formatINR(item.mrp)} <span className="text-xs font-normal text-site-muted">{t.mrp}</span>
+            </p>
+            <StockText value={item.availability} t={t} />
           </div>
+          {item.prescriptionRequired && <p className="mt-1 text-[13px] text-[#9b3d2c]">{t.rxRequired}</p>}
         </div>
       </Link>
     );
   }
   if (variant === "modern") {
     return (
-      <Link href={href} className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgba(15,23,42,.45)] hover:ring-[var(--brand)]" data-testid="medicine-card">
-        <div className="relative aspect-square"><ProductImage m={item} tone="tint" className="p-3" />
-          <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1"><AvailabilityBadge value={item.availability} t={t} />{item.prescriptionRequired && <RxBadge t={t} />}</div>
-        </div>
+      <Link href={href} className={cn(className, "group flex flex-col overflow-hidden rounded-lg border border-site-line bg-white transition-colors hover:border-[#b9c1bb]")} data-testid="medicine-card">
+        <div className="aspect-square border-b border-site-line"><ProductImage m={item} tone="light" className="p-3" /></div>
         <div className="flex flex-1 flex-col p-3.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--brand)]">{item.category ?? ""}</p>
-          <h3 className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug text-slate-900">{item.brandName}</h3>
-          <p className="mt-0.5 line-clamp-1 text-xs text-slate-600">{item.manufacturer}</p>
-          <div className="mt-auto flex items-end justify-between pt-3">
-            <p className="text-lg font-extrabold tabular-nums text-slate-900">{formatINR(item.mrp)}</p>
-            <p className="text-[11px] text-slate-600">{item.packSize}</p>
+          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-site-ink group-hover:text-[var(--brand)]">{item.brandName}</h3>
+          <p className="mt-0.5 line-clamp-1 text-[13px] text-site-muted">{[item.strength, item.packSize].filter(Boolean).join(" · ") || item.manufacturer}</p>
+          <div className="mt-auto pt-3">
+            <p className="text-base font-semibold tabular-nums text-site-ink">{formatINR(item.mrp)} <span className="text-xs font-normal text-site-muted">{t.mrp}</span></p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px]"><StockText value={item.availability} t={t} />{item.prescriptionRequired && <span className="text-[#9b3d2c]">Rx</span>}</p>
           </div>
         </div>
       </Link>
@@ -97,7 +101,7 @@ export function ProductCard({ m, item, variant }: { m: SiteModel; item: PublicMe
         <div className="mt-3 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="font-serif-premium text-lg leading-snug text-[var(--brand-2)]">{item.brandName}</h3>
-            <p className="mt-0.5 line-clamp-1 text-xs uppercase tracking-[0.12em] text-slate-600">{item.genericName ?? item.category}</p>
+            <p className="mt-0.5 line-clamp-1 text-[13px] text-slate-600">{item.genericName ?? item.category}</p>
           </div>
           <p className="shrink-0 tabular-nums text-sm text-slate-800">{formatINR(item.mrp)}</p>
         </div>
@@ -107,17 +111,28 @@ export function ProductCard({ m, item, variant }: { m: SiteModel; item: PublicMe
   }
   // hospital
   return (
-    <Link href={href} className="group flex items-center gap-3 rounded-md border border-slate-200 bg-white p-3 hover:border-[var(--brand)]" data-testid="medicine-card">
+    <Link href={href} className={cn(className, "group flex items-center gap-3 rounded-md border border-site-line bg-white p-3 transition-colors hover:border-[#b9c1bb]")} data-testid="medicine-card">
       <div className="size-14 shrink-0 overflow-hidden rounded"><ProductImage m={item} /></div>
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-sm font-semibold text-slate-900">{item.brandName}</h3>
-        <p className="truncate text-xs text-slate-600">{item.genericName ?? "—"} · {item.manufacturer}</p>
-        <div className="mt-1 flex flex-wrap gap-1"><AvailabilityBadge value={item.availability} t={t} />{item.prescriptionRequired && <RxBadge t={t} />}</div>
+        <h3 className="truncate text-[15px] font-semibold text-site-ink group-hover:text-[var(--brand)]">{item.brandName}</h3>
+        <p className="truncate text-[13px] text-site-muted">{item.genericName ?? "—"} · {item.manufacturer}</p>
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px]"><StockText value={item.availability} t={t} />{item.prescriptionRequired && <span className="text-[#9b3d2c]">· {t.rxRequired}</span>}</p>
       </div>
       <div className="shrink-0 text-right text-xs tabular-nums">
-        {"ptc" in item ? (<><p className="text-slate-600">PTC</p><p className="font-semibold text-slate-900">{formatINR(item.ptc)}</p></>) : (<><p className="text-slate-600">{t.mrp}</p><p className="font-semibold text-slate-900">{formatINR(item.mrp)}</p></>)}
+        {"ptc" in item ? (<><p className="text-site-muted">PTC</p><p className="text-[15px] font-semibold text-site-ink">{formatINR(item.ptc)}</p></>) : (<><p className="text-site-muted">{t.mrp}</p><p className="text-[15px] font-semibold text-site-ink">{formatINR(item.mrp)}</p></>)}
       </div>
     </Link>
+  );
+}
+
+/** Availability as text with a small status dot (Classic design): no pill badges. */
+export function StockText({ value, t, className }: { value: PublicMedicine["availability"]; t: SiteModel["t"]; className?: string }) {
+  const [label, dot, text] = value === "IN_STOCK" ? [t.inStock, "bg-emerald-600", "text-emerald-800"] : value === "LOW_STOCK" ? [t.lowStock, "bg-amber-500", "text-amber-800"] : [t.outOfStock, "bg-slate-400", "text-site-muted"];
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 text-[13px]", text, className)}>
+      <span className={cn("size-1.5 rounded-full", dot)} aria-hidden />
+      {label}
+    </span>
   );
 }
 
@@ -125,12 +140,20 @@ export function FaqList({ m, variant }: { m: SiteModel; variant: Variant }) {
   const t = m.t;
   const qs: [string, string][] = [[t.faq1q, t.faq1a], [t.faq2q, t.faq2a], [t.faq3q, t.faq3a], [t.faq4q, t.faq4a]];
   return (
-    <div className={cn(variant === "premium" ? "divide-y divide-[#D9D1C3] border-y border-[#D9D1C3]" : variant === "modern" ? "grid gap-3 md:grid-cols-2" : "divide-y rounded-xl border bg-white", variant === "hospital" && "rounded-md")} data-testid="pharmacy-faq">
-      {qs.map(([q, a]) => (
-        <details key={q} className={cn("group", variant === "modern" ? "rounded-2xl bg-white p-5 ring-1 ring-slate-200" : "px-5 py-4", variant === "premium" && "px-0 py-5")}>
+    <div className={cn(variant === "premium" ? "divide-y divide-[#D9D1C3] border-y border-[#D9D1C3]" : variant === "modern" ? "grid gap-3 md:grid-cols-2" : variant === "classic" ? "divide-y divide-site-line border-y border-site-line" : "divide-y rounded-md border bg-white")} data-testid="pharmacy-faq">
+      {qs.map(([q, a]) => variant === "classic" ? (
+        <details key={q} className="group py-1">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium text-site-ink [&::-webkit-details-marker]:hidden">
+            {q}
+            <ChevronDown className="size-5 shrink-0 text-site-muted transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <p className="max-w-[44rem] pb-5 text-[15px] leading-relaxed text-[#3d4540]">{a}</p>
+        </details>
+      ) : (
+        <details key={q} className={cn("group", variant === "modern" ? "rounded-lg border border-site-line bg-white p-5" : "px-5 py-4", variant === "premium" && "px-0 py-5")}>
           <summary className={cn("flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden", variant === "premium" && "font-serif-premium text-xl font-normal text-[var(--brand-2)]")}>
             {q}
-            <span className="grid size-7 shrink-0 place-items-center rounded-full border text-lg leading-none transition group-open:rotate-45" aria-hidden>+</span>
+            <ChevronDown className="size-5 shrink-0 text-site-muted transition-transform group-open:rotate-180" aria-hidden />
           </summary>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">{a}</p>
         </details>
@@ -179,6 +202,23 @@ export function LicenceRows({ m, variant }: { m: SiteModel; variant: Variant }) 
 
 export function Gallery({ m, variant }: { m: SiteModel; variant: Variant }) {
   if (m.gallery.length === 0) return null;
+  if (variant === "classic") {
+    // Plain grid, captions under the photos (no text over images, no gradients).
+    const g = m.gallery.slice(0, 6);
+    return (
+      <div>
+        <div className={cn("grid gap-x-5 gap-y-6", g.length === 1 ? "grid-cols-1" : g.length === 2 || g.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3")} data-testid="store-gallery">
+          {g.map((img, i) => (
+            <figure key={img.url + i}>
+              <StoreImage src={img.url} alt={img.caption ?? ""} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="aspect-[3/2] h-auto w-full rounded-md bg-site-soft object-cover" />
+              {img.caption && <figcaption className="mt-2 text-[13px] text-site-muted">{img.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+        {m.isDemo && <p className="mt-4 text-[13px] text-site-muted">{m.t.photosIllustrative}</p>}
+      </div>
+    );
+  }
   const g = m.gallery.slice(0, variant === "premium" ? 5 : 4);
   const n = g.length;
   // Lead photo plus a column of smaller ones; with a single photo it simply fills the row.
@@ -211,8 +251,8 @@ export function Gallery({ m, variant }: { m: SiteModel; variant: Variant }) {
 
 export function ContactActions({ m, variant, dark }: { m: SiteModel; variant: Variant; dark?: boolean }) {
   const t = m.t;
-  const primary = variant === "premium" ? "border border-current px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]" : variant === "modern" ? "rounded-full bg-[var(--brand)] px-5 py-2.5 font-semibold text-white" : variant === "hospital" ? "rounded-md bg-[var(--brand)] px-4 py-2 font-semibold text-white" : "rounded-lg bg-[var(--brand)] px-4 py-2.5 font-semibold text-white";
-  const secondary = variant === "premium" ? "px-2 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] underline underline-offset-4" : cn(variant === "modern" ? "rounded-full" : variant === "hospital" ? "rounded-md" : "rounded-lg", "border px-4 py-2.5 font-medium", dark ? "border-white/30 text-white hover:bg-white/10" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50");
+  const primary = variant === "premium" ? "h-11 border border-current px-5 text-[15px] font-medium" : "h-11 rounded-md bg-[var(--brand)] px-5 text-[15px] font-medium text-white hover:brightness-110";
+  const secondary = variant === "premium" ? "h-11 px-2 text-[15px] font-medium underline underline-offset-4" : dark ? "h-11 rounded-md border border-white/30 px-5 text-[15px] font-medium text-white hover:bg-white/10" : "h-11 rounded-md border border-[#cfd5d0] bg-white px-5 text-[15px] font-medium text-site-ink hover:border-[#9aa39d]";
   return (
     <div className="flex flex-wrap gap-2 text-sm">
       {m.phone && <a href={m.mock ? undefined : telHref(m.phone)} className={cn("inline-flex items-center gap-2", primary)}><Phone className="size-4" aria-hidden /> {t.callNow}</a>}

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { breadcrumbJsonLd, JsonLd } from "@/components/pharmacy/json-ld";
 import { siteHref } from "@/components/pharmacy/site/model";
-import { PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
+import { bodyWrap, PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
 import { getPharmacy, loadSite, pharmacyMetadata } from "@/lib/pharmacy";
 import { cn } from "@/lib/utils";
 
@@ -22,24 +22,24 @@ export default async function PharmacistsPage({ params, searchParams }: Props) {
     <SiteShell m={m} current="/pharmacists">
       <JsonLd data={breadcrumbJsonLd([{ name: p.name, url: p.publicUrl }, { name: t.pharmacists, url: `${p.publicUrl}/pharmacists` }])} />
       <PageHead m={m} title={t.appointedPharmacist} crumbs={[{ href: siteHref(m), label: t.home }, { href: "#", label: t.pharmacists }]} />
-      <div className={cn("mx-auto grid max-w-6xl gap-4 px-4 py-8 md:grid-cols-2", m.theme === "premium" && "max-w-7xl px-5")}>
+      <div className={cn(bodyWrap(m), "grid gap-4 md:grid-cols-2", m.theme === "classic" && "gap-8")}>
         {p.pharmacists.map((ph) => (
           <article key={ph.registrationNumber} className={cn("flex gap-5", surface(m))} data-testid="pharmacist-card">
             {ph.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={ph.photoUrl} alt={ph.fullName} width={112} height={112} className="size-28 shrink-0 rounded-xl border object-cover" />
+              <img src={ph.photoUrl} alt={ph.fullName} width={112} height={112} className={cn("size-28 shrink-0 border object-cover", m.theme === "classic" ? "rounded-md border-site-line bg-site-soft" : "rounded-xl")} />
             ) : (
               <div className="grid size-28 shrink-0 place-items-center rounded-xl bg-slate-100 text-center text-xs text-slate-400">
                 <span><UserRound className="mx-auto size-8" />{t.photoNotPublished}</span>
               </div>
             )}
             <div className="text-sm">
-              {p.isDemo && <p className="mb-1 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">{t.demoProfile}</p>}
+              {p.isDemo && m.theme !== "classic" && <p className="mb-1 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">{t.demoProfile}</p>}
               <h2 className={cn("text-lg font-semibold text-slate-900", m.theme === "premium" && "font-serif-premium text-2xl font-normal")}>{ph.fullName}</h2>
-              <p className="mt-1 text-slate-600">{t.registrationNo}: <span className="font-mono font-medium text-slate-900">{ph.registrationNumber}</span></p>
+              <p className="mt-1 text-slate-600">{t.registrationNo}: <span className={cn("font-medium text-slate-900", m.theme !== "classic" && "font-mono")}>{ph.registrationNumber}</span></p>
               <p className="mt-1 text-slate-600">{t.council}: {ph.stateCouncil}</p>
               {ph.qualification && <p className="mt-1 text-slate-600">{t.qualification}: {ph.qualification}</p>}
-              {p.isDemo && <p className="mt-2 text-xs text-slate-600">{t.illustrationNoteAvatar}</p>}
+              {p.isDemo && <p className="mt-2 text-xs text-slate-600">{m.theme === "classic" && `${t.demoProfile}. `}{t.illustrationNoteAvatar}</p>}
             </div>
           </article>
         ))}

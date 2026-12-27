@@ -22,8 +22,8 @@ export function ScreenTabs({ steps, demo }: { steps: Step[]; demo: string }) {
   };
   const cur = steps[i]!;
   return (
-    <div className="grid gap-6 lg:grid-cols-[300px_1fr] lg:gap-8" data-testid="dashboard-showcase">
-      <div role="tablist" aria-orientation="vertical" aria-label="Dashboard screens" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+    <div className="grid gap-6 lg:grid-cols-[280px_1fr] lg:gap-10" data-testid="dashboard-showcase">
+      <div role="tablist" aria-orientation="vertical" aria-label="Dashboard screens" className="-mx-5 flex gap-2 overflow-x-auto px-5 lg:gap-1 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
         {steps.map((s, n) => (
           <button
             key={s.k}
@@ -41,30 +41,24 @@ export function ScreenTabs({ steps, demo }: { steps: Step[]; demo: string }) {
               if (e.key === "ArrowUp" || e.key === "ArrowLeft") (e.preventDefault(), go(n - 1));
             }}
             className={cn(
-              "group shrink-0 rounded-2xl px-4 py-3 text-left transition lg:shrink",
-              n === i ? "bg-white shadow-card ring-1 ring-forest/25" : "hover:bg-white/70",
+              "shrink-0 rounded-md border px-3.5 py-2.5 text-left transition-colors lg:shrink lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4",
+              n === i ? "border-site-green bg-white lg:bg-transparent" : "border-site-line bg-white hover:border-site-ink/30 lg:border-transparent lg:bg-transparent",
             )}
           >
             <span className="flex items-center gap-3">
-              <span className={cn("grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums", n === i ? "bg-forest text-white" : "bg-white text-sage ring-1 ring-line")}>{n + 1}</span>
-              <span className="whitespace-nowrap font-semibold text-ink lg:whitespace-normal">{s.t}</span>
+              <span className="text-sm tabular-nums text-site-muted">{n + 1}.</span>
+              <span className={cn("whitespace-nowrap lg:whitespace-normal", n === i ? "font-semibold text-site-ink" : "font-medium text-site-ink/80")}>{s.t}</span>
             </span>
-            <span className={cn("mt-1.5 hidden pl-10 text-sm leading-relaxed text-sage", n === i && "lg:block")}>{s.d}</span>
+            <span className={cn("mt-1 hidden pl-6 text-sm leading-relaxed text-site-muted", n === i && "lg:block")}>{s.d}</span>
           </button>
         ))}
       </div>
       <div role="tabpanel" id="dash-panel" aria-labelledby={`dash-tab-${cur.k}`} className="min-w-0">
-        <figure className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-float">
-          <div className="flex h-9 items-center gap-1.5 border-b border-black/5 bg-[#f3f5f1] px-3">
-            <span className="size-2.5 rounded-full bg-[#e7ebe5]" />
-            <span className="size-2.5 rounded-full bg-[#e7ebe5]" />
-            <span className="size-2.5 rounded-full bg-[#e7ebe5]" />
-            <span className="ml-3 truncate rounded-md bg-white px-2 py-0.5 text-[0.7rem] text-sage">PharmaSetu · Owner dashboard</span>
-          </div>
+        <figure className="overflow-hidden rounded-lg border border-site-line bg-white">
           <Image key={cur.img} src={cur.img} alt={`${cur.t}: ${cur.d}`} width={2040} height={1290} sizes="(min-width: 1024px) 860px, 94vw" className="block h-auto w-full" />
         </figure>
-        <p className="mt-3 text-sm text-sage lg:hidden">{cur.d}</p>
-        <p className="mt-2 text-xs text-sage">{demo}</p>
+        <p className="mt-3 text-sm text-site-muted lg:hidden">{cur.d}</p>
+        <p className="mt-2 text-xs text-site-muted">{demo}</p>
       </div>
     </div>
   );

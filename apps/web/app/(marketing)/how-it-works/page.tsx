@@ -20,17 +20,17 @@ export default async function HowItWorksPage() {
       <JsonLd data={breadcrumbLd(crumbs, c.breadcrumbHome)} />
       <PageHero eyebrow={p.eyebrow} title={p.title} sub={p.sub} crumbs={crumbs} home={c.breadcrumbHome} />
       <HowSection c={c} />
-      <section className="bg-ivory py-16 sm:py-24" aria-labelledby="weekly-title">
+      <section className="bg-site-soft py-16 sm:py-24" aria-labelledby="weekly-title">
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionTitle title={p.weeklyTitle} id="weekly-title" sub={p.weeklyNote} />
           </div>
           <ol className="grid gap-4 sm:grid-cols-3">
             {p.weekly.map((w, i) => (
-              <li key={w.t} className="rounded-3xl bg-white p-6 ring-1 ring-line" data-reveal>
-                <span className="grid size-9 place-items-center rounded-full bg-forest text-sm font-bold text-lime">{i + 1}</span>
-                <p className="mt-4 font-display text-lg font-bold text-ink">{w.t}</p>
-                <p className="mt-2 text-sm leading-relaxed text-sage">{w.d}</p>
+              <li key={w.t} className="border-t border-site-line pt-4">
+                <span className="text-sm tabular-nums text-site-muted">{i + 1}.</span>
+                <p className="mt-1 text-lg font-semibold text-site-ink">{w.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-site-muted">{w.d}</p>
               </li>
             ))}
           </ol>

@@ -26,7 +26,7 @@ export const DESIGNS: DesignDef[] = [
   {
     key: "modern",
     name: { en: "Modern Medical", hi: "मॉडर्न मेडिकल" },
-    desc: { en: "Search-first and airy, with category chips and medicine cards that feel like an app.", hi: "सर्च पहले, खुला डिज़ाइन — कैटेगरी चिप्स और ऐप जैसे दवा कार्ड।" },
+    desc: { en: "Search-first, with category tiles and rows of medicine cards.", hi: "सर्च पहले, श्रेणी टाइल और दवा कार्ड की पंक्तियां।" },
     bestFor: { en: "Busy stores with a large range", hi: "बड़ी रेंज वाले व्यस्त स्टोर" },
     live: true,
     defaultColor: "#0F766E",

@@ -61,7 +61,7 @@ function Dropdown({ group, open, onToggle, onClose }: { group: NavGroup; open: b
             requestAnimationFrame(() => focusItem(0));
           }
         }}
-        className={cn("inline-flex h-10 items-center gap-1 rounded-full px-3.5 text-[0.9rem] font-medium transition-colors", open ? "bg-ink/5 text-ink" : "text-ink/75 hover:text-ink")}
+        className={cn("inline-flex h-10 items-center gap-1 rounded-md px-3 text-[0.95rem] font-medium transition-colors", open ? "bg-site-soft text-site-ink" : "text-site-ink/80 hover:text-site-ink")}
       >
         {group.label}
         <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} aria-hidden />
@@ -70,7 +70,7 @@ function Dropdown({ group, open, onToggle, onClose }: { group: NavGroup; open: b
         ref={panelRef}
         id={id}
         hidden={!open}
-        className="absolute left-1/2 top-[calc(100%+10px)] z-50 w-[340px] -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-2 shadow-float"
+        className="absolute left-1/2 top-[calc(100%+10px)] z-50 w-[340px] -translate-x-1/2 rounded-lg border border-site-line bg-white p-1.5 shadow-float"
         onKeyDown={(e) => {
           const links = Array.from(panelRef.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
           const i = links.indexOf(document.activeElement as HTMLAnchorElement);
@@ -86,9 +86,9 @@ function Dropdown({ group, open, onToggle, onClose }: { group: NavGroup; open: b
         <ul>
           {group.items.map((it) => (
             <li key={it.href}>
-              <Link href={it.href} onClick={onClose} className="group block rounded-xl px-3.5 py-3 transition-colors hover:bg-ivory focus-visible:bg-ivory">
-                <span className="block text-[0.92rem] font-semibold text-ink group-hover:text-forest">{it.label}</span>
-                {it.desc && <span className="mt-0.5 block text-[0.8rem] text-sage">{it.desc}</span>}
+              <Link href={it.href} onClick={onClose} className="group block rounded-md px-3 py-2.5 transition-colors hover:bg-site-soft focus-visible:bg-site-soft">
+                <span className="block text-[0.95rem] font-medium text-site-ink group-hover:text-site-green">{it.label}</span>
+                {it.desc && <span className="mt-0.5 block text-[0.85rem] text-site-muted">{it.desc}</span>}
               </Link>
             </li>
           ))}
@@ -141,7 +141,7 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
           <Dropdown key={g.key} group={g} open={open === g.key} onToggle={() => setOpen((o) => (o === g.key ? null : g.key))} onClose={close} />
         ))}
         {links.map((l) => (
-          <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={cn("inline-flex h-10 items-center rounded-full px-3.5 text-[0.9rem] font-medium transition-colors", pathname === l.href ? "text-forest" : "text-ink/75 hover:text-ink")}>
+          <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={cn("inline-flex h-10 items-center rounded-md px-3 text-[0.95rem] font-medium transition-colors", pathname === l.href ? "text-forest" : "text-ink/75 hover:text-ink")}>
             {l.label}
           </Link>
         ))}
@@ -151,8 +151,8 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
       </nav>
 
       <div className="ml-auto flex items-center gap-2">
-        <LangSwitch lang={lang} className="hidden border-ink/10 sm:inline-flex" />
-        <Link href="/login" className="hidden h-10 items-center rounded-full px-3.5 text-[0.9rem] font-medium text-ink/80 hover:text-ink lg:inline-flex">
+        <LangSwitch lang={lang} plain className="mr-1 hidden sm:inline-flex" />
+        <Link href="/login" className="hidden h-10 items-center rounded-md px-3 text-[0.95rem] font-medium text-site-ink/80 hover:text-site-ink lg:inline-flex">
           {signIn}
         </Link>
         <Link href="/create-preview" className={btn("primary", "md", "hidden sm:inline-flex")} data-testid="nav-get-started">
@@ -160,7 +160,7 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
         </Link>
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-ink/5 lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-md text-site-ink hover:bg-site-soft lg:hidden"
           aria-label={mobile ? closeMenu : openMenu}
           aria-expanded={mobile}
           aria-controls="mobile-menu"
@@ -187,14 +187,14 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
             <nav aria-label="Mobile" className="divide-y divide-line">
               {groups.map((g) => (
                 <details key={g.key} className="group py-1" open={g.key === "product"}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 font-display text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 text-lg font-medium text-site-ink [&::-webkit-details-marker]:hidden">
                     {g.label}
                     <ChevronDown className="size-5 text-sage transition-transform group-open:rotate-180" aria-hidden />
                   </summary>
                   <ul className="pb-3">
                     {g.items.map((it) => (
                       <li key={it.href}>
-                        <Link href={it.href} className="block rounded-lg px-1 py-2.5 text-[0.98rem] text-ink/80 active:bg-ivory">
+                        <Link href={it.href} className="block rounded-md px-1 py-2.5 text-[0.98rem] text-site-ink/80 active:bg-site-soft">
                           {it.label}
                         </Link>
                       </li>
@@ -203,16 +203,16 @@ export function MarketingNav({ lang, groups, links, signIn, getStarted, openMenu
                 </details>
               ))}
               {links.map((l) => (
-                <Link key={l.href} href={l.href} className="block py-4 font-display text-lg font-semibold text-ink">
+                <Link key={l.href} href={l.href} className="block py-4 text-lg font-medium text-site-ink">
                   {l.label}
                 </Link>
               ))}
-              <Link href="/login" className="block py-4 font-display text-lg font-semibold text-ink">
+              <Link href="/login" className="block py-4 text-lg font-medium text-site-ink">
                 {signIn}
               </Link>
             </nav>
             <div className="mt-auto space-y-4 pt-8">
-              <LangSwitch lang={lang} className="border-ink/10" />
+              <LangSwitch lang={lang} plain />
               <Link href="/create-preview" className={btn("primary", "lg", "w-full")}>
                 {getStarted}
               </Link>

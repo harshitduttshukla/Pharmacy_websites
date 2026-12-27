@@ -24,21 +24,21 @@ export default async function ChainsPage() {
       <JsonLd data={breadcrumbLd(crumbs, c.breadcrumbHome)} />
       <PageHero eyebrow={s.eyebrow} title={s.title} sub={s.sub} crumbs={crumbs} home={c.breadcrumbHome}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className={btn("lime", "lg")}>
+          <Link href="/contact" className={btn("primary", "lg")}>
             {s.cta} <ArrowRight aria-hidden />
           </Link>
-          <Link href="/pricing" className={btn("outline-dark", "lg")}>
+          <Link href="/pricing" className={btn("outline", "lg")}>
             {all.pricingCta}
           </Link>
         </div>
       </PageHero>
-      <section className="bg-ivory py-16 sm:py-24">
+      <section className="bg-site-soft py-16 sm:py-24">
         <Container>
           <div className="grid gap-5 lg:grid-cols-2">
             <PlannedList title={s.availableTitle} items={s.available} />
             <PlannedList title={s.plannedTitle} items={s.planned} planned />
           </div>
-          <p className="mt-6 max-w-3xl text-sm text-sage">{s.plannedNote}</p>
+          <p className="mt-6 max-w-3xl text-sm text-site-muted">{s.plannedNote}</p>
         </Container>
       </section>
       <FinalCta c={c} lang={lang} biz={getBusinessConfig()} />

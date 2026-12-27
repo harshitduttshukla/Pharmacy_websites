@@ -110,13 +110,13 @@ export function SampleImport({ x, lang }: { x: MarketingCopy["excel"]; lang: "en
   const bad = rows.length - ok;
 
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-line sm:p-7" data-testid="sample-import">
+    <div className="rounded-lg bg-white p-5 ring-1 ring-site-line sm:p-7" data-testid="sample-import">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-md">
-          <p className="flex items-center gap-2 font-display text-lg font-bold text-ink">
+          <p className="flex items-center gap-2 text-lg font-semibold text-site-ink">
             <FileSpreadsheet className="size-5 text-forest" aria-hidden /> {x.tryTitle}
           </p>
-          <p className="mt-1 text-sm text-sage">{x.tryDesc}</p>
+          <p className="mt-1 text-sm text-site-muted">{x.tryDesc}</p>
         </div>
         <button type="button" onClick={run} disabled={state === "loading"} className={btn(state === "done" ? "outline" : "primary", "md")} data-testid="sample-import-run">
           {state === "done" ? <RotateCcw aria-hidden /> : <Play aria-hidden />} {state === "done" ? x.tryAgain : x.tryButton}
@@ -128,30 +128,30 @@ export function SampleImport({ x, lang }: { x: MarketingCopy["excel"]; lang: "en
         {state === "done" && (
           <div className="mt-6 space-y-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-sage">{x.detected}</p>
+              <p className="text-xs font-semibold text-site-muted">{x.detected}</p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {mapping.map((m) => (
-                  <li key={m.header} className="rounded-full bg-ivory px-3 py-1 text-xs text-ink ring-1 ring-line">
-                    <span className="font-semibold">“{m.header}”</span> <span className="text-sage">→ {m.field}</span>
+                  <li key={m.header} className="rounded-md bg-site-soft px-3 py-1 text-xs text-site-ink ring-1 ring-site-line">
+                    <span className="font-semibold">“{m.header}”</span> <span className="text-site-muted">→ {m.field}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="flex flex-wrap gap-3 text-sm" data-testid="sample-import-summary">
-              <span className="rounded-full bg-ivory px-3 py-1 font-medium text-ink">
+              <span className="rounded-md bg-site-soft px-3 py-1 font-medium text-site-ink">
                 {rows.length} {x.rowsRead}
               </span>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-800">
+              <span className="rounded-md bg-emerald-50 px-3 py-1 font-medium text-emerald-800">
                 {ok} {x.valid}
               </span>
-              <span className="rounded-full bg-amber-50 px-3 py-1 font-medium text-amber-800">
+              <span className="rounded-md bg-amber-50 px-3 py-1 font-medium text-amber-800">
                 {bad} {x.problems}
               </span>
             </div>
             <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="text-xs uppercase tracking-wide text-sage">
-                  <tr className="border-b border-line">
+                <thead className="text-xs text-site-muted">
+                  <tr className="border-b border-site-line">
                     <th className="py-2 pr-3 font-medium">{x.cols.row}</th>
                     <th className="py-2 pr-3 font-medium">{x.cols.name}</th>
                     <th className="py-2 pr-3 text-right font-medium">{x.cols.mrp}</th>
@@ -162,12 +162,12 @@ export function SampleImport({ x, lang }: { x: MarketingCopy["excel"]; lang: "en
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.n} className={cn("border-b border-line/70", r.problems.length && "bg-amber-50/50")}>
-                      <td className="py-2 pr-3 tabular-nums text-sage">{r.n}</td>
-                      <td className="max-w-[220px] truncate py-2 pr-3 font-medium text-ink">{r.name}</td>
+                    <tr key={r.n} className={cn("border-b border-site-line/70", r.problems.length && "bg-amber-50/50")}>
+                      <td className="py-2 pr-3 tabular-nums text-site-muted">{r.n}</td>
+                      <td className="max-w-[220px] truncate py-2 pr-3 font-medium text-site-ink">{r.name}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{r.mrp ?? "—"}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{r.qty ?? "—"}</td>
-                      <td className="py-2 pr-3 tabular-nums text-sage">{r.expiry}</td>
+                      <td className="py-2 pr-3 tabular-nums text-site-muted">{r.expiry}</td>
                       <td className="py-2">
                         {r.problems.length ? (
                           <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-800">

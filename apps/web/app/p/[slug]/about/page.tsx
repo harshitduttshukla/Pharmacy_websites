@@ -5,7 +5,8 @@ import { breadcrumbJsonLd, JsonLd } from "@/components/pharmacy/json-ld";
 import { ContactActions, Gallery, Hours, LicenceRows, PharmacistCard } from "@/components/pharmacy/site/common";
 import { StoreImage } from "@/components/pharmacy/site/shell-bits";
 import { siteHref } from "@/components/pharmacy/site/model";
-import { PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
+import { bodyWrap, PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
+import { DisclosureRows, H2, HoursTable } from "@/components/pharmacy/site/themes/classic";
 import { getPharmacy, loadSite, pharmacyMetadata } from "@/lib/pharmacy";
 import { cn } from "@/lib/utils";
 
@@ -26,31 +27,37 @@ export default async function AboutPage({ params, searchParams }: Props) {
     <SiteShell m={m} current="/about">
       <JsonLd data={breadcrumbJsonLd([{ name: p.name, url: p.publicUrl }, { name: t.aboutStore, url: `${p.publicUrl}/about` }])} />
       <PageHead m={m} title={`${t.aboutStore}: ${m.name}`} sub={m.tagline ?? undefined} crumbs={[{ href: siteHref(m), label: t.home }, { href: "#", label: t.aboutNav }]} />
-      <div className={cn("mx-auto max-w-6xl space-y-12 px-4 py-8", prem && "max-w-7xl px-5")} data-testid="about-page">
+      <div className={cn(bodyWrap(m), "space-y-12", m.theme === "classic" && "space-y-16")} data-testid="about-page">
         <section className={cn("grid gap-8", m.coverUrl && "lg:grid-cols-[1.1fr_1fr]")}>
           {m.coverUrl && (
-            <figure className={cn("overflow-hidden", prem ? "aspect-[4/5] lg:aspect-auto" : "aspect-[4/3] rounded-2xl")}>
+            <figure className={cn("overflow-hidden", prem ? "aspect-[4/5] lg:aspect-auto" : m.theme === "classic" ? "aspect-[3/2] rounded-md" : "aspect-[4/3] rounded-2xl")}>
               <StoreImage src={m.coverUrl} alt={m.name} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-full w-full object-cover" />
             </figure>
           )}
           <div className="space-y-5">
-            <p className={cn("whitespace-pre-line leading-relaxed text-slate-700", prem ? "font-serif-premium text-xl font-light text-[var(--brand-2)]" : "text-base")}>{m.about ?? m.description}</p>
+            <p className={cn("whitespace-pre-line leading-relaxed text-slate-700", prem ? "font-serif-premium text-xl font-light text-[var(--brand-2)]" : m.theme === "classic" ? "text-[17px] leading-[1.7] text-[#3d4540]" : "text-base")}>{m.about ?? m.description}</p>
             {m.address && <p className="text-sm text-slate-600"><span className="font-semibold text-slate-800">{t.address}:</span> {m.address}</p>}
             <ContactActions m={m} variant={m.theme} />
             <div className={surface(m)}>
-              <h2 className="mb-3 font-semibold text-slate-900">{t.openingHours}</h2>
-              <Hours m={m} />
+              <h2 className={cn("mb-3 font-semibold text-slate-900", m.theme === "classic" && "mb-0 text-lg text-site-ink")}>{t.openingHours}</h2>
+              {m.theme === "classic" ? <HoursTable m={m} /> : <Hours m={m} />}
             </div>
           </div>
         </section>
 
         {m.gallery.length > 0 && (
           <section>
-            <h2 className={h2}>{t.storePhotos}</h2>
+            <h2 className={m.theme === "classic" ? cn(H2, "mb-6") : h2}>{t.storePhotos}</h2>
             <Gallery m={m} variant={m.theme} />
           </section>
         )}
 
+        {m.theme === "classic" ? (
+          <section>
+            <h2 className={H2}>{t.disclosureTitle}</h2>
+            <DisclosureRows m={m} />
+          </section>
+        ) : (
         <section className="grid gap-8 lg:grid-cols-2">
           <div className={surface(m)}>
             <h2 className={h2}>{t.meetPharmacist}</h2>
@@ -63,6 +70,7 @@ export default async function AboutPage({ params, searchParams }: Props) {
             <Link href={siteHref(m, "/licences")} className="mt-4 inline-block text-sm font-medium text-[var(--brand)] underline underline-offset-2">{t.licenceInfo} →</Link>
           </div>
         </section>
+        )}
       </div>
     </SiteShell>
   );

@@ -76,10 +76,10 @@ export function LeadForm({ f, lang, variant = "callback", preview, plan, classNa
 
   if (done)
     return (
-      <div role="status" className="rounded-2xl border border-forest/20 bg-accent p-6" data-testid="lead-success">
+      <div role="status" className="rounded-lg border border-forest/20 bg-accent p-6" data-testid="lead-success">
         <CheckCircle2 className="size-7 text-forest" aria-hidden />
-        <p className="mt-3 font-display text-lg font-bold text-ink">{f.successTitle}</p>
-        <p className="mt-1 text-sm text-sage">{f.successText}</p>
+        <p className="mt-3 text-lg font-semibold text-site-ink">{f.successTitle}</p>
+        <p className="mt-1 text-sm text-site-muted">{f.successText}</p>
       </div>
     );
 
@@ -142,12 +142,12 @@ export function LeadForm({ f, lang, variant = "callback", preview, plan, classNa
         <input id={id("website")} tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
       <div className="sm:col-span-2">
-        <label className="flex items-start gap-3 text-sm text-ink">
+        <label className="flex items-start gap-3 text-sm text-site-ink">
           <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[#075E45]" data-testid="lead-consent" {...register("consent")} aria-invalid={!!consentErr} />
           <span>{f.consent}</span>
         </label>
         {consentErr && <p className="mt-1 text-sm text-destructive">{consentErr}</p>}
-        <p className="mt-2 text-xs text-sage">
+        <p className="mt-2 text-xs text-site-muted">
           {f.privacy}{" "}
           <Link href="/privacy" className="font-medium text-forest underline underline-offset-2">
             {f.privacyLink}

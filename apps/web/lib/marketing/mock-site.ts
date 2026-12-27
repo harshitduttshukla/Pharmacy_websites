@@ -98,7 +98,7 @@ export function buildMockSite(input: PreviewInput): { m: SiteModel; data: HomeDa
         ? `${name} ${city} का एक मेडिकल स्टोर है। यह एक नमूना प्रीव्यू है — लाइसेंस, फार्मासिस्ट, कीमतें और स्टॉक काल्पनिक हैं।`
         : `${name} is a medical store in ${city}. This is a sample preview: the licences, pharmacist, prices and stock shown are fictional.`,
     logoUrl: null,
-    coverUrl: hospital ? "/images/pharmasetu/hospital-pharmacy.webp" : theme === "modern" ? "/images/pharmasetu/modern-pharmacy-interior.webp" : "/images/pharmasetu/storefront-varanasi.webp",
+    coverUrl: hospital ? "/images/pharmasetu/hospital-pharmacy.webp" : theme === "modern" ? "/images/pharmasetu/modern-pharmacy-interior.webp" : "/images/pharmasetu/storefront-blank.webp",
     gallery: [
       { url: "/images/pharmasetu/store-interior.webp", caption: lang === "hi" ? "स्टोर के अंदर (उदाहरण फ़ोटो)" : "Inside the store (illustrative photo)" },
       { url: "/images/pharmasetu/shelves-closeup.webp", caption: lang === "hi" ? "दवाओं की अलमारियां (उदाहरण फ़ोटो)" : "Medicine shelves (illustrative photo)" },

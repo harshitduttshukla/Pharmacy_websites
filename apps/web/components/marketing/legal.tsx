@@ -13,8 +13,8 @@ export function LegalPage({ title, updated, sections, href, home, extra }: { tit
           <div className="space-y-9">
             {sections.map(([h, b]) => (
               <section key={h}>
-                <h2 className="font-display text-xl font-bold text-ink">{h}</h2>
-                <p className="mt-2 leading-relaxed text-sage">{b}</p>
+                <h2 className="text-xl font-semibold text-site-ink">{h}</h2>
+                <p className="mt-2 leading-relaxed text-site-muted">{b}</p>
               </section>
             ))}
             {extra}

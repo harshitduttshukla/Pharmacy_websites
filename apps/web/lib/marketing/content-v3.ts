@@ -60,8 +60,8 @@ const en = {
     open: "Open this design live",
     all: "Compare all designs",
     items: {
-      classic: { d: "Warm and familiar, with a framed store photo and list-style medicine cards.", best: "Neighbourhood medical stores" },
-      modern: { d: "Bright cards, category tiles and product rails with large packaging images.", best: "Busy retail stores" },
+      classic: { d: "A large store photo, a search box up front and plain medicine cards.", best: "Neighbourhood medical stores" },
+      modern: { d: "Search-first, with category tiles and rows of medicine cards.", best: "Busy retail stores" },
       premium: { d: "Full-width store photo, serif headings and generous, calm spacing.", best: "Wellness and premium pharmacies" },
       hospital: { d: "Compact and table-first, with the price disclosure one click away.", best: "Hospital pharmacies" },
     } as Record<ThemeKey, { d: string; best: string }>,
@@ -155,8 +155,8 @@ const hi: typeof en = {
     open: "यह डिज़ाइन लाइव देखें",
     all: "सभी डिज़ाइन की तुलना करें",
     items: {
-      classic: { d: "जाना-पहचाना और गर्मजोशी भरा, फ्रेम में स्टोर फ़ोटो और सूची जैसे दवा कार्ड।", best: "मोहल्ले के मेडिकल स्टोर" },
-      modern: { d: "चमकीले कार्ड, श्रेणी टाइल और बड़े पैकेजिंग चित्रों वाली प्रोडक्ट पंक्तियां।", best: "व्यस्त रिटेल स्टोर" },
+      classic: { d: "बड़ी स्टोर फ़ोटो, सबसे ऊपर सर्च और सादे दवा कार्ड।", best: "मोहल्ले के मेडिकल स्टोर" },
+      modern: { d: "सर्च पहले, श्रेणी टाइल और दवा कार्ड की पंक्तियां।", best: "व्यस्त रिटेल स्टोर" },
       premium: { d: "पूरी चौड़ाई में स्टोर फ़ोटो, सेरिफ़ हेडिंग और खुला, शांत लेआउट।", best: "वेलनेस और प्रीमियम फार्मेसी" },
       hospital: { d: "कॉम्पैक्ट, टेबल-आधारित लेआउट, मूल्य जानकारी एक क्लिक पर।", best: "हॉस्पिटल फार्मेसी" },
     },

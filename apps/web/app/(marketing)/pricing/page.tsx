@@ -27,49 +27,49 @@ export default async function PricingPage() {
       <section className="py-14 sm:py-20">
         <Container>
           {!approved && (
-            <p className="mb-10 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200" data-testid="pricing-preview-notice">
+            <p className="mb-10 border-l-2 border-amber-500 bg-amber-50/60 py-3 pl-4 pr-3 text-sm text-amber-900" data-testid="pricing-preview-notice">
               <span className="font-semibold">{c.pricingTeaser.previewBadge}.</span> {p.previewNotice}
             </p>
           )}
           <div className="grid gap-5 lg:grid-cols-3" data-testid="pricing-plans">
             {PROPOSED_PLANS.map((plan) => (
-              <div key={plan.key} className={cn("relative flex flex-col rounded-3xl p-7 sm:p-8", plan.highlight ? "bg-deep text-white shadow-float" : "bg-white ring-1 ring-line")} data-testid={`plan-${plan.key}`}>
-                {plan.highlight && <span className="absolute -top-3 left-7 rounded-full bg-lime px-3 py-1 text-xs font-bold text-deep">{p.popular}</span>}
-                <p className={cn("font-display text-xl font-bold", plan.highlight ? "text-white" : "text-ink")}>{plan.name[lang]}</p>
-                <p className={cn("mt-1 text-sm", plan.highlight ? "text-white/70" : "text-sage")}>{plan.audience[lang]}</p>
+              <div key={plan.key} className={cn("relative flex flex-col rounded-lg p-7 sm:p-8", plan.highlight ? "border-2 border-site-green bg-white" : "border border-site-line bg-white")} data-testid={`plan-${plan.key}`}>
+                {plan.highlight && <p className="-mt-2 mb-3 text-sm font-medium text-site-green">{p.popular}</p>}
+                <p className={"text-xl font-semibold text-site-ink"}>{plan.name[lang]}</p>
+                <p className={"mt-1 text-sm text-site-muted"}>{plan.audience[lang]}</p>
                 <p className="mt-6 flex items-baseline gap-2">
-                  <span className="font-display text-4xl font-bold tabular-nums" data-testid={`plan-price-${plan.key}`}>{formatInr(plan.priceMonthlyInr)}</span>
-                  <span className={cn("text-sm", plan.highlight ? "text-white/70" : "text-sage")}>{p.perYear}</span>
+                  <span className="text-4xl font-semibold tabular-nums" data-testid={`plan-price-${plan.key}`}>{formatInr(plan.priceMonthlyInr)}</span>
+                  <span className={"text-sm text-site-muted"}>{p.perYear}</span>
                 </p>
-                <p className={cn("mt-1 text-sm font-medium", plan.highlight ? "text-white/85" : "text-ink")}>+ {formatInr(plan.setupFeeInr)} {p.setupFee}</p>
-                <p className={cn("mt-0.5 text-xs", plan.highlight ? "text-white/60" : "text-sage")}>{p.gst}</p>
+                <p className={"mt-1 text-sm font-medium text-site-ink"}>+ {formatInr(plan.setupFeeInr)} {p.setupFee}</p>
+                <p className={"mt-0.5 text-xs text-site-muted"}>{p.gst}</p>
                 <ul className="mt-7 flex-1 space-y-3 text-sm">
                   {plan.features.map((f) => (
                     <li key={f.en} className="flex items-start gap-2.5">
-                      <Check className={cn("mt-0.5 size-4 shrink-0", plan.highlight ? "text-lime" : "text-forest")} aria-hidden /> {f[lang]}
+                      <Check className={"mt-0.5 size-4 shrink-0 text-site-green"} aria-hidden /> {f[lang]}
                     </li>
                   ))}
                 </ul>
-                <Link href={`/contact?plan=${plan.key}`} className={btn(plan.highlight ? "lime" : "outline", "lg", "mt-8 w-full")}>
+                <Link href={`/contact?plan=${plan.key}`} className={btn(plan.highlight ? "primary" : "outline", "lg", "mt-8 w-full")}>
                   {p.choose}
                 </Link>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-center text-xs text-sage">{c.pricingTeaser.taxNote}</p>
+          <p className="mt-5 text-center text-xs text-site-muted">{c.pricingTeaser.taxNote}</p>
         </Container>
       </section>
 
-      <section className="bg-ivory py-16 sm:py-24" aria-labelledby="compare-title">
+      <section className="bg-site-soft py-16 sm:py-24" aria-labelledby="compare-title">
         <Container>
           <SectionTitle title={p.compareTitle} id="compare-title" />
-          <div className="mt-10 overflow-x-auto rounded-3xl bg-white ring-1 ring-line">
+          <div className="mt-10 overflow-x-auto rounded-lg bg-white ring-1 ring-site-line">
             <table className="w-full min-w-[640px] text-left text-sm" data-testid="pricing-compare">
               <thead>
-                <tr className="border-b border-line">
-                  <th scope="col" className="px-6 py-4 font-semibold text-sage">{p.feature}</th>
+                <tr className="border-b border-site-line">
+                  <th scope="col" className="px-6 py-4 font-semibold text-site-muted">{p.feature}</th>
                   {PROPOSED_PLANS.map((plan) => (
-                    <th key={plan.key} scope="col" className="px-6 py-4 text-center font-display font-bold text-ink">
+                    <th key={plan.key} scope="col" className="px-6 py-4 text-center font-semibold text-site-ink">
                       {plan.name[lang]}
                     </th>
                   ))}
@@ -77,8 +77,8 @@ export default async function PricingPage() {
               </thead>
               <tbody>
                 {COMPARISON.map((row) => (
-                  <tr key={row.label.en} className="border-b border-line/70 last:border-0">
-                    <th scope="row" className="px-6 py-3.5 font-medium text-ink">{row.label[lang]}</th>
+                  <tr key={row.label.en} className="border-b border-site-line/70 last:border-0">
+                    <th scope="row" className="px-6 py-3.5 font-medium text-site-ink">{row.label[lang]}</th>
                     {PROPOSED_PLANS.map((plan) => {
                       const v = row.values[plan.key];
                       return (
@@ -86,9 +86,9 @@ export default async function PricingPage() {
                           {v === true ? (
                             <Check className="mx-auto size-5 text-forest" aria-label={p.included} />
                           ) : v === false ? (
-                            <Minus className="mx-auto size-5 text-ink/25" aria-label={p.notIncluded} />
+                            <Minus className="mx-auto size-5 text-site-ink/25" aria-label={p.notIncluded} />
                           ) : (
-                            <span className="font-semibold tabular-nums text-ink">{v[lang]}</span>
+                            <span className="font-semibold tabular-nums text-site-ink">{v[lang]}</span>
                           )}
                         </td>
                       );
@@ -106,16 +106,16 @@ export default async function PricingPage() {
           <SectionTitle title={p.explainTitle} id="explain-title" />
           <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {p.explain.map((e) => (
-              <div key={e.t} className="rounded-3xl bg-ivory p-6 ring-1 ring-line">
-                <dt className="font-display text-lg font-bold text-ink">{e.t}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-sage">{e.d}</dd>
+              <div key={e.t} className="rounded-lg bg-site-soft p-6 ring-1 ring-site-line">
+                <dt className="text-lg font-semibold text-site-ink">{e.t}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-site-muted">{e.d}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl bg-accent p-7 sm:flex-row sm:items-center sm:p-9">
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-lg bg-accent p-7 sm:flex-row sm:items-center sm:p-9">
             <div>
-              <p className="font-display text-xl font-bold text-ink">{p.custom}</p>
-              <p className="mt-1 text-sage">{p.customText}</p>
+              <p className="text-xl font-semibold text-site-ink">{p.custom}</p>
+              <p className="mt-1 text-site-muted">{p.customText}</p>
             </div>
             <Link href="/contact" className={btn("primary", "lg", "shrink-0")}>
               {p.customCta}

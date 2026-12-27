@@ -42,22 +42,22 @@ export default async function DemoPage() {
                 const Icon = ph.type === "RETAIL" ? Store : Building2;
                 const href = ph.type === "RETAIL" ? `/p/${ph.slug}` : `/p/${ph.slug}/price-list`;
                 return (
-                  <Link key={ph.slug} href={href} className="group flex flex-col rounded-3xl bg-white p-7 ring-1 ring-line transition hover:shadow-card hover:ring-forest/30">
+                  <Link key={ph.slug} href={href} className="group flex flex-col rounded-lg bg-white p-7 ring-1 ring-site-line transition hover:ring-forest/30">
                     <div className="flex items-center justify-between">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-accent text-forest">
+                      <span className="grid size-12 place-items-center rounded-lg bg-accent text-forest">
                         <Icon className="size-6" aria-hidden />
                       </span>
                       <DemoTag>{p.fictional}</DemoTag>
                     </div>
-                    <h3 className="font-display mt-5 text-xl font-bold text-ink">{ph.name}</h3>
-                    <p className="text-sm text-sage">{TENANT_TYPE_LABELS[ph.type][lang]}</p>
+                    <h3 className="mt-5 text-xl font-semibold text-site-ink">{ph.name}</h3>
+                    <p className="text-sm text-site-muted">{TENANT_TYPE_LABELS[ph.type][lang]}</p>
                     <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
-                      {p.open} <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                      {p.open} <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                     </span>
                   </Link>
                 );
               })}
-              {(!data || data.items.length === 0) && <p className="text-sage">{p.unavailable}</p>}
+              {(!data || data.items.length === 0) && <p className="text-site-muted">{p.unavailable}</p>}
             </div>
           </div>
 
@@ -65,28 +65,28 @@ export default async function DemoPage() {
             <SectionTitle title={p.dashTitle} sub={p.dashSub} />
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {p.shots.map((s) => (
-                <figure key={s.src} className="overflow-hidden rounded-2xl bg-white ring-1 ring-line">
-                  <Image src={s.src} alt={s.t} width={1920} height={1200} sizes="(min-width: 640px) 580px, 92vw" className="h-auto w-full border-b border-line" />
-                  <figcaption className="px-4 py-3 text-sm font-semibold text-ink">{s.t}</figcaption>
+                <figure key={s.src} className="overflow-hidden rounded-lg bg-white ring-1 ring-site-line">
+                  <Image src={s.src} alt={s.t} width={1920} height={1200} sizes="(min-width: 640px) 580px, 92vw" className="h-auto w-full border-b border-site-line" />
+                  <figcaption className="px-4 py-3 text-sm font-semibold text-site-ink">{s.t}</figcaption>
                 </figure>
               ))}
             </div>
           </div>
 
-          <div className="rounded-3xl bg-ivory p-7 ring-1 ring-line sm:p-9" data-testid="demo-logins">
-            <p className="font-display text-xl font-bold text-ink">{p.loginsTitle}</p>
+          <div className="rounded-lg bg-site-soft p-7 ring-1 ring-site-line sm:p-9" data-testid="demo-logins">
+            <p className="text-xl font-semibold text-site-ink">{p.loginsTitle}</p>
             {SHOW_LOGINS ? (
               <>
-                <p className="mt-1 text-sm text-sage">{p.loginsSub}</p>
+                <p className="mt-1 text-sm text-site-muted">{p.loginsSub}</p>
                 <div className="mt-6 grid gap-4 md:grid-cols-3">
                   {LOGINS.map((l) => (
-                    <div key={l.email} className="rounded-2xl bg-white p-5 text-sm ring-1 ring-line">
-                      <p className="flex items-center gap-2 font-semibold text-ink">
+                    <div key={l.email} className="rounded-lg bg-white p-5 text-sm ring-1 ring-site-line">
+                      <p className="flex items-center gap-2 font-semibold text-site-ink">
                         <KeyRound className="size-4 text-forest" aria-hidden />
                         {l.role}
                       </p>
                       <p className="mt-3 font-mono text-xs">{l.email}</p>
-                      <p className="font-mono text-xs text-sage">{l.password}</p>
+                      <p className="font-mono text-xs text-site-muted">{l.password}</p>
                     </div>
                   ))}
                 </div>
@@ -96,7 +96,7 @@ export default async function DemoPage() {
               </>
             ) : (
               <div className="mt-2 flex flex-wrap items-center gap-4">
-                <p className="text-sm text-sage">{p.noLogins}</p>
+                <p className="text-sm text-site-muted">{p.noLogins}</p>
                 <Link href="/contact?intent=demo" className={btn("primary", "md")}>
                   {c.forms.submitDemo}
                 </Link>

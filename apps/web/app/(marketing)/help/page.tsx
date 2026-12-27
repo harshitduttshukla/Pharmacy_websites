@@ -25,7 +25,7 @@ export default async function HelpPage() {
             <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
               {p.guides.map((g) => (
                 <li key={g.id}>
-                  <a href={`#${g.id}`} className="block rounded-lg px-3 py-2 text-sm font-medium text-sage ring-1 ring-line hover:bg-ivory hover:text-ink lg:ring-0">
+                  <a href={`#${g.id}`} className="block rounded-lg px-3 py-2 text-sm font-medium text-site-muted ring-1 ring-site-line hover:bg-site-soft hover:text-site-ink lg:ring-0">
                     {g.t}
                   </a>
                 </li>
@@ -34,24 +34,24 @@ export default async function HelpPage() {
           </nav>
           <div className="space-y-6" data-testid="help-guides">
             {p.guides.map((g) => (
-              <article key={g.id} id={g.id} className="scroll-mt-24 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
-                <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">{g.t}</h2>
+              <article key={g.id} id={g.id} className="scroll-mt-24 rounded-lg bg-white p-6 ring-1 ring-site-line sm:p-8">
+                <h2 className="text-xl font-semibold text-site-ink sm:text-2xl">{g.t}</h2>
                 <ol className="mt-5 space-y-3">
                   {g.steps.map((s, i) => (
-                    <li key={s} className="flex gap-3 text-ink/85">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-forest">{i + 1}</span>
+                    <li key={s} className="flex gap-3 text-site-ink/85">
+                      <span className="w-5 shrink-0 text-sm tabular-nums text-site-muted">{i + 1}.</span>
                       <span className="pt-0.5">{s}</span>
                     </li>
                   ))}
                 </ol>
               </article>
             ))}
-            <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-deep p-7 text-white sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-lg border border-site-line bg-site-soft p-7 sm:flex-row sm:items-center">
               <div>
-                <p className="font-display text-xl font-bold">{p.contactTitle}</p>
-                <p className="mt-1 text-white/70">{p.contactText}</p>
+                <p className="text-xl font-semibold text-site-ink">{p.contactTitle}</p>
+                <p className="mt-1 text-site-muted">{p.contactText}</p>
               </div>
-              <Link href="/contact" className={btn("lime", "lg", "shrink-0")}>
+              <Link href="/contact" className={btn("primary", "lg", "shrink-0")}>
                 {c.finalCta.secondary}
               </Link>
             </div>

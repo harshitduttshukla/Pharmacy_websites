@@ -25,8 +25,8 @@ interface WebsiteRes extends FormOut {
 }
 
 const THEME_INFO: Record<ThemeKey, { blurb: string; best: string }> = {
-  classic: { blurb: "Warm cream pages, a framed store photo and list-style medicine cards.", best: "Neighbourhood medical stores" },
-  modern: { blurb: "Rounded cards, category tiles and product rails with large packaging images.", best: "Busy retail and chain-style stores" },
+  classic: { blurb: "White pages, a large store photo beside the search box, and plain medicine cards.", best: "Neighbourhood medical stores" },
+  modern: { blurb: "Search-first, with category tiles and rows of medicine cards.", best: "Busy retail and chain-style stores" },
   premium: { blurb: "Full-width store photo, serif headings and an editorial, spacious layout.", best: "Wellness stores and premium pharmacies" },
   hospital: { blurb: "Compact, table-first layout with the price disclosure one click away.", best: "Hospital and institutional pharmacies" },
 };

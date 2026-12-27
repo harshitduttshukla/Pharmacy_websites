@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
-import { inter, jakarta } from "@/lib/fonts";
+import { dmSans, inter, jakarta } from "@/lib/fonts";
 import { getLang } from "@/lib/i18n-server";
 import { SITE_URL } from "@/lib/utils";
 import "./globals.css";
@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
   return (
-    <html lang={lang === "hi" ? "hi" : "en-IN"} className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang={lang === "hi" ? "hi" : "en-IN"} className={`${inter.variable} ${jakarta.variable} ${dmSans.variable}`} suppressHydrationWarning>
       {lang === "hi" ? (
         <head>
           {/* Hindi pages: fetch the Devanagari faces with the HTML instead of after CSS layout (Lighthouse LCP). */}
