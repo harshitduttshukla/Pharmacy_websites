@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: pharmasetu
+          POSTGRES_PASSWORD: pharmasetu
+          POSTGRES_DB: pharmasetu
+        ports: ["5544:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pharmasetu -d pharmasetu"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://pharmasetu:pharmasetu@localhost:5544/pharmasetu?schema=public
+      TEST_DATABASE_URL: postgresql://pharmasetu:pharmasetu@localhost:5544/pharmasetu_test?schema=public
+      JWT_ACCESS_SECRET: ci-only-access-secret-0123456789abcdefghijklmnopqrstuvwxyz
+      REFRESH_TOKEN_PEPPER: ci-only-refresh-pepper-0123456789abcdefghijklmnopqrstuvwxyz
+      PUBLIC_BASE_URL: http://localhost:3000
+      WEB_ORIGIN: http://localhost:3000
+      API_INTERNAL_URL: http://localhost:4400
+      DEMO_ACCOUNTS_ENABLED: "true"
+      ADMIN_DEMO_LOGIN_ENABLED: "true"
+      NEXT_PUBLIC_SHOW_DEMO_LOGINS: "true"
+      RATE_LIMIT_DISABLED: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Create test database
+        run: PGPASSWORD=pharmasetu psql -h localhost -p 5544 -U pharmasetu -d pharmasetu -c "CREATE DATABASE pharmasetu_test"
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and API tests
+        run: npm run test
+      - name: Production build
+        run: npm run build
+      - name: Migrate and seed development database
+        run: npm run db:deploy && npm run db:seed
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: End-to-end tests
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7

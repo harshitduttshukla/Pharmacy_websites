@@ -1,0 +1,61 @@
+name: pharmasetu
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pharmasetu
+      POSTGRES_PASSWORD: pharmasetu
+      POSTGRES_DB: pharmasetu
+      TZ: UTC
+    ports:
+      - "5544:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pharmasetu -d pharmasetu"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Optional containerised app stack:  docker compose --profile app up -d --build
+  api:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://pharmasetu:pharmasetu@postgres:5432/pharmasetu?schema=public
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4400:4400"
+
+  web:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        API_INTERNAL_URL: http://api:4400
+        NEXT_PUBLIC_SITE_URL: ${PUBLIC_BASE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SHOW_DEMO_LOGINS: ${NEXT_PUBLIC_SHOW_DEMO_LOGINS:-false}
+        ADMIN_DEMO_LOGIN_ENABLED: ${ADMIN_DEMO_LOGIN_ENABLED:-false}
+    env_file: .env
+    environment:
+      API_INTERNAL_URL: http://api:4400
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+  uploads:

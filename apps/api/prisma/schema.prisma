@@ -1,0 +1,643 @@
+// PharmaSetu — multi-tenant schema.
+// Every tenant-owned table carries `tenantId` with tenant-scoped unique constraints and indexes.
+// All timestamps are stored in UTC (timestamptz); the UI renders them in Asia/Kolkata.
+// Money uses Decimal(10,2) — never floating point.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TenantType {
+  RETAIL
+  HOSPITAL
+  INPATIENT
+}
+
+enum TenantStatus {
+  ONBOARDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum MembershipStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum ItemKind {
+  MEDICINE
+  DEVICE
+  HEALTHCARE
+}
+
+enum Availability {
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+}
+
+enum InventoryTxnType {
+  INITIAL
+  ADJUSTMENT
+  IMPORT
+  BULK_UPDATE
+  CORRECTION
+}
+
+enum ImportMode {
+  STOCK_ONLY
+  FULL
+}
+
+enum ImportStatus {
+  UPLOADED
+  COMPLETED
+  FAILED
+}
+
+enum SubscriptionStatus {
+  TRIAL
+  ACTIVE
+  GRACE
+  EXPIRED
+  CANCELLED
+}
+
+enum DomainType {
+  SUBDOMAIN
+  CUSTOM
+}
+
+enum DomainStatus {
+  PENDING
+  VERIFIED
+  DISABLED
+}
+
+// ─────────────────────────────── Tenancy & identity ───────────────────────────────
+
+model Tenant {
+  id                    String       @id @default(cuid())
+  slug                  String       @unique
+  name                  String
+  type                  TenantType   @default(RETAIL)
+  status                TenantStatus @default(ONBOARDING)
+  isDemo                Boolean      @default(false)
+  suspendedAt           DateTime?    @db.Timestamptz(3)
+  suspendedReason       String?
+  onboardingCompletedAt DateTime?    @db.Timestamptz(3)
+  createdAt             DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime     @updatedAt @db.Timestamptz(3)
+
+  memberships     TenantMembership[]
+  profile         PharmacyProfile?
+  settings        TenantSettings?
+  website         WebsiteSettings?
+  licences        PharmacyLicence[]
+  pharmacists     Pharmacist[]
+  categories      MedicineCategory[]
+  medicines       Medicine[]
+  batches         InventoryBatch[]
+  transactions    InventoryTransaction[]
+  publications    StockPublication[]
+  publicationItems StockPublicationItem[]
+  priceLists      PriceListDocument[]
+  imports         ImportJob[]
+  domains         DomainMapping[]
+  subscriptions   Subscription[]
+  auditLogs       AuditLog[]
+  notifications   Notification[]
+
+  @@index([status])
+}
+
+model User {
+  id              String     @id @default(cuid())
+  email           String     @unique
+  name            String
+  passwordHash    String
+  isPlatformAdmin Boolean    @default(false)
+  isDemo          Boolean    @default(false)
+  status          UserStatus @default(ACTIVE)
+  failedLogins    Int        @default(0)
+  lockedUntil     DateTime?  @db.Timestamptz(3)
+  lastLoginAt     DateTime?  @db.Timestamptz(3)
+  createdAt       DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime   @updatedAt @db.Timestamptz(3)
+
+  memberships TenantMembership[]
+  sessions    RefreshSession[]
+  auditLogs   AuditLog[]
+}
+
+model Role {
+  id          String             @id @default(cuid())
+  key         String             @unique // OWNER | STAFF
+  name        String
+  permissions Permission[]       @relation("RolePermissions")
+  memberships TenantMembership[]
+}
+
+model Permission {
+  id          String             @id @default(cuid())
+  key         String             @unique
+  description String
+  roles       Role[]             @relation("RolePermissions")
+  memberships TenantMembership[] @relation("MembershipExtraPermissions")
+}
+
+model TenantMembership {
+  id               String           @id @default(cuid())
+  tenantId         String
+  userId           String
+  roleId           String
+  status           MembershipStatus @default(ACTIVE)
+  createdAt        DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(3)
+  tenant           Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role             Role             @relation(fields: [roleId], references: [id])
+  /// Additional permissions granted on top of the role (e.g. stock.publish for a trusted staff member)
+  extraPermissions Permission[]     @relation("MembershipExtraPermissions")
+
+  @@unique([tenantId, userId])
+  @@index([userId])
+}
+
+model RefreshSession {
+  id           String    @id @default(cuid())
+  userId       String
+  familyId     String
+  tokenHash    String    @unique
+  expiresAt    DateTime  @db.Timestamptz(3)
+  revokedAt    DateTime? @db.Timestamptz(3)
+  revokeReason String?
+  replacedById String?
+  userAgent    String?
+  ip           String?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  lastUsedAt   DateTime? @db.Timestamptz(3)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+// ─────────────────────────────── Pharmacy profile ───────────────────────────────
+
+model PharmacyProfile {
+  id                          String    @id @default(cuid())
+  tenantId                    String    @unique
+  legalName                   String
+  licenceHolderName           String?
+  addressLine1                String?
+  addressLine2                String?
+  city                        String?
+  district                    String?
+  state                       String?   @default("Uttar Pradesh")
+  pincode                     String?
+  phone                       String?
+  email                       String?
+  whatsapp                    String?
+  mapsUrl                     String?
+  about                       String?
+  aboutHi                     String?
+  openingHours                Json      @default("[]")
+  logoUrl                     String?
+  /// Owner's own record that the URL / QR poster is displayed at the physical counter.
+  counterDisplayConfirmedAt   DateTime? @db.Timestamptz(3)
+  counterDisplayConfirmedById String?
+  createdAt                   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt                   DateTime  @updatedAt @db.Timestamptz(3)
+  tenant                      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model TenantSettings {
+  id                        String    @id @default(cuid())
+  tenantId                  String    @unique
+  publishCycleDays          Int       @default(7)
+  dueSoonDays               Int       @default(2)
+  remindersEnabled          Boolean   @default(true)
+  showStockQuantity         Boolean   @default(false)
+  showSellingPrice          Boolean   @default(true)
+  hospitalDisclosureEnabled Boolean   @default(false)
+  expiryAlertDays           Int       @default(90)
+  licenceExpiryAlertDays    Int       @default(60)
+  qrGeneratedAt             DateTime? @db.Timestamptz(3)
+  updatedAt                 DateTime  @updatedAt @db.Timestamptz(3)
+  tenant                    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model PharmacyLicence {
+  id               String    @id @default(cuid())
+  tenantId         String
+  licenceType      String
+  licenceNumber    String
+  holderName       String
+  issuingAuthority String?
+  issueDate        DateTime? @db.Date
+  validUntil       DateTime? @db.Date
+  premisesAddress  String
+  /// Private storage key of the scanned licence. Never served publicly.
+  documentKey      String?
+  documentName     String?
+  documentMime     String?
+  isPublic         Boolean   @default(true)
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @db.Timestamptz(3)
+  tenant           Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, licenceNumber])
+  @@index([tenantId])
+}
+
+model Pharmacist {
+  id                     String    @id @default(cuid())
+  tenantId               String
+  fullName               String
+  registrationNumber     String
+  stateCouncil           String
+  qualification          String?
+  photoUrl               String?
+  isAppointed            Boolean   @default(true)
+  isPublic               Boolean   @default(true)
+  /// Record of the pharmacist's authorisation to publish their photograph.
+  photoConsentAt         DateTime? @db.Timestamptz(3)
+  photoConsentNote       String?
+  photoConsentRecordedBy String?
+  createdAt              DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime  @updatedAt @db.Timestamptz(3)
+  tenant                 Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, registrationNumber])
+  @@index([tenantId])
+}
+
+// ─────────────────────────────── Inventory ───────────────────────────────
+
+model MedicineCategory {
+  id        String     @id @default(cuid())
+  tenantId  String
+  name      String
+  nameHi    String?
+  slug      String
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  medicines Medicine[]
+
+  @@unique([tenantId, slug])
+  @@unique([tenantId, name])
+}
+
+model Medicine {
+  id                   String            @id @default(cuid())
+  tenantId             String
+  sku                  String
+  slug                 String
+  brandName            String
+  genericName          String?
+  manufacturer         String?
+  categoryId           String?
+  kind                 ItemKind          @default(MEDICINE)
+  strength             String?
+  dosageForm           String?
+  packSize             String?
+  prescriptionRequired Boolean           @default(false)
+  mrp                  Decimal           @db.Decimal(10, 2)
+  sellingPrice         Decimal?          @db.Decimal(10, 2)
+  /// PRIVATE — never part of a public snapshot for retail pharmacies.
+  purchasePrice        Decimal?          @db.Decimal(10, 2)
+  /// Price to Retailer — disclosed only in hospital disclosure mode.
+  ptr                  Decimal?          @db.Decimal(10, 2)
+  /// Price to Consumer — disclosed only in hospital disclosure mode.
+  ptc                  Decimal?          @db.Decimal(10, 2)
+  stockQuantity        Int               @default(0)
+  lowStockThreshold    Int               @default(10)
+  availability         Availability      @default(OUT_OF_STOCK)
+  imageUrl             String?
+  isPublic             Boolean           @default(true)
+  archivedAt           DateTime?         @db.Timestamptz(3)
+  createdAt            DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime          @updatedAt @db.Timestamptz(3)
+  tenant               Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  category             MedicineCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  batches              InventoryBatch[]
+  transactions         InventoryTransaction[]
+
+  @@unique([tenantId, sku])
+  @@unique([tenantId, slug])
+  @@index([tenantId, archivedAt])
+  @@index([tenantId, brandName])
+  @@index([tenantId, genericName])
+  @@index([tenantId, manufacturer])
+  @@index([tenantId, availability])
+  @@index([tenantId, updatedAt])
+}
+
+/// Batch-level records are internal only (never published).
+model InventoryBatch {
+  id            String    @id @default(cuid())
+  tenantId      String
+  medicineId    String
+  batchNumber   String
+  expiryDate    DateTime? @db.Date
+  quantity      Int       @default(0)
+  purchasePrice Decimal?  @db.Decimal(10, 2)
+  supplierName  String?
+  receivedAt    DateTime  @default(now()) @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  medicine      Medicine  @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+
+  @@unique([medicineId, batchNumber])
+  @@index([tenantId, expiryDate])
+}
+
+model InventoryTransaction {
+  id             String           @id @default(cuid())
+  tenantId       String
+  medicineId     String
+  type           InventoryTxnType
+  quantityBefore Int
+  quantityAfter  Int
+  note           String?
+  userId         String?
+  importJobId    String?
+  createdAt      DateTime         @default(now()) @db.Timestamptz(3)
+  tenant         Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  medicine       Medicine         @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@index([medicineId, createdAt])
+}
+
+// ─────────────────────────────── Publications (immutable) ───────────────────────────────
+
+model StockPublication {
+  id                 String                 @id @default(cuid())
+  tenantId           String
+  publishedAt        DateTime               @default(now()) @db.Timestamptz(3)
+  publishedById      String?
+  publishedByName    String?
+  note               String?
+  itemCount          Int
+  inStockCount       Int
+  lowStockCount      Int
+  outOfStockCount    Int
+  hospitalDisclosure Boolean                @default(false)
+  showStockQuantity  Boolean                @default(false)
+  showSellingPrice   Boolean                @default(true)
+  tenant             Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  items              StockPublicationItem[]
+
+  @@index([tenantId, publishedAt(sort: Desc)])
+}
+
+/// A frozen copy of ONLY the public, allowlisted fields at the moment of publication.
+model StockPublicationItem {
+  id                   String           @id @default(cuid())
+  publicationId        String
+  tenantId             String
+  medicineId           String?
+  sku                  String
+  slug                 String
+  brandName            String
+  genericName          String?
+  manufacturer         String?
+  categoryName         String?
+  categorySlug         String?
+  kind                 ItemKind
+  strength             String?
+  dosageForm           String?
+  packSize             String?
+  prescriptionRequired Boolean
+  mrp                  Decimal          @db.Decimal(10, 2)
+  sellingPrice         Decimal?         @db.Decimal(10, 2)
+  ptr                  Decimal?         @db.Decimal(10, 2)
+  ptc                  Decimal?         @db.Decimal(10, 2)
+  stockQuantity        Int?
+  availability         Availability
+  imageUrl             String?
+  publication          StockPublication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  tenant               Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([publicationId, slug])
+  @@index([publicationId, brandName])
+  @@index([publicationId, categorySlug])
+  @@index([tenantId])
+}
+
+model PriceListDocument {
+  id            String    @id @default(cuid())
+  tenantId      String
+  title         String
+  manufacturer  String?
+  effectiveDate DateTime? @db.Date
+  fileKey       String
+  fileName      String
+  mimeType      String
+  sizeBytes     Int
+  isPublic      Boolean   @default(true)
+  uploadedById  String?
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+// ─────────────────────────────── Imports ───────────────────────────────
+
+model ImportJob {
+  id           String        @id @default(cuid())
+  tenantId     String
+  userId       String?
+  userName     String?
+  fileName     String
+  fileKey      String
+  mode         ImportMode    @default(FULL)
+  status       ImportStatus  @default(UPLOADED)
+  mapping      Json?
+  headers      Json?
+  totalRows    Int           @default(0)
+  createdCount Int           @default(0)
+  updatedCount Int           @default(0)
+  skippedCount Int           @default(0)
+  errorCount   Int           @default(0)
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  completedAt  DateTime?     @db.Timestamptz(3)
+  tenant       Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  errors       ImportError[]
+
+  @@index([tenantId, createdAt])
+}
+
+model ImportError {
+  id          String    @id @default(cuid())
+  importJobId String
+  rowNumber   Int
+  column      String?
+  message     String
+  rawData     Json?
+  job         ImportJob @relation(fields: [importJobId], references: [id], onDelete: Cascade)
+
+  @@index([importJobId])
+}
+
+// ─────────────────────────────── Website & domains ───────────────────────────────
+
+model WebsiteSettings {
+  id                String    @id @default(cuid())
+  tenantId          String    @unique
+  primaryColor      String    @default("#087F72")
+  secondaryColor    String    @default("#123047")
+  heroHeading       String?
+  heroHeadingHi     String?
+  heroDescription   String?
+  heroDescriptionHi String?
+  coverImageUrl     String?
+  seoTitle          String?
+  seoDescription    String?
+  isPublished       Boolean   @default(false)
+  /// Search engines may index only when true AND the tenant is not a demo.
+  allowIndexing     Boolean   @default(false)
+  publishedAt       DateTime? @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @db.Timestamptz(3)
+  tenant            Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model DomainMapping {
+  id                String       @id @default(cuid())
+  tenantId          String
+  hostname          String       @unique
+  type              DomainType
+  status            DomainStatus @default(PENDING)
+  verificationToken String
+  verifiedAt        DateTime?    @db.Timestamptz(3)
+  createdAt         DateTime     @default(now()) @db.Timestamptz(3)
+  tenant            Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+// ─────────────────────────────── Subscriptions ───────────────────────────────
+
+model SubscriptionPlan {
+  id              String         @id @default(cuid())
+  key             String         @unique
+  name            String
+  description     String?
+  priceMonthlyInr Decimal        @db.Decimal(10, 2)
+  priceYearlyInr  Decimal        @db.Decimal(10, 2)
+  maxMedicines    Int
+  maxStaff        Int
+  maxBranches     Int            @default(1)
+  features        String[]
+  isActive        Boolean        @default(true)
+  sortOrder       Int            @default(0)
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+  subscriptions   Subscription[]
+}
+
+model Subscription {
+  id               String             @id @default(cuid())
+  tenantId         String
+  planId           String
+  status           SubscriptionStatus @default(TRIAL)
+  startsAt         DateTime           @default(now()) @db.Timestamptz(3)
+  endsAt           DateTime?          @db.Timestamptz(3)
+  graceEndsAt      DateTime?          @db.Timestamptz(3)
+  billingProvider  String             @default("manual")
+  externalRef      String?
+  notes            String?
+  createdAt        DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime           @updatedAt @db.Timestamptz(3)
+  tenant           Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  plan             SubscriptionPlan   @relation(fields: [planId], references: [id])
+
+  @@index([tenantId, createdAt])
+}
+
+// ─────────────────────────────── Audit, notifications, config ───────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  userId     String?
+  action     String
+  entityType String?
+  entityId   String?
+  summary    String
+  metadata   Json?
+  ip         String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  tenant     Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@index([action])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  tenantId  String
+  type      String
+  title     String
+  body      String
+  href      String?
+  dedupeKey String
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, dedupeKey])
+  @@index([tenantId, createdAt(sort: Desc)])
+}
+
+/// Configurable disclosure readiness checklist (platform-wide). Evaluation logic is keyed by `key`.
+model ComplianceChecklistItem {
+  id          String       @id @default(cuid())
+  key         String       @unique
+  label       String
+  labelHi     String?
+  description String?
+  appliesTo   TenantType[]
+  isActive    Boolean      @default(true)
+  sortOrder   Int          @default(0)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+}
+
+/// Platform-wide key/value configuration (e.g. licence types) editable by the super admin.
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+/// Demo / contact requests from the marketing website.
+model LeadRequest {
+  id           String      @id @default(cuid())
+  name         String
+  phone        String
+  email        String?
+  pharmacyName String?
+  city         String?
+  pharmacyType TenantType?
+  message      String?
+  ip           String?
+  status       String      @default("NEW")
+  createdAt    DateTime    @default(now()) @db.Timestamptz(3)
+}

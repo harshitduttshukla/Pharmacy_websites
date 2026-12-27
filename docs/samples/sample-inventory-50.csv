@@ -1,0 +1,51 @@
+SKU,Brand Name,Generic Name,Manufacturer,Category,Item Type,Strength,Dosage Form,Pack Size,Prescription Required,MRP,Selling Price,Purchase Price,PTR,PTC,Stock Quantity,Batch Number,Expiry Date
+AMS-PCM500,Paracetamol 500 mg Tablet,Paracetamol,,Pain & Fever,Medicine,500 mg,Tablet,Strip of 10,N,25,,,,,132,SMPPCM500,2028-06-30
+AMS-ORS21,ORS Sachet,Oral Rehydration Salts (WHO formula),,Digestive Care,Healthcare,21.8 g,Sachet,1 sachet,N,22,,,,,75,SMPORS21,2028-06-30
+AMS-VITC500,Vitamin C 500 mg Chewable Tablet,Ascorbic Acid,,Vitamins & Supplements,Healthcare,500 mg,Tablet,Strip of 15,N,65,,,,,60,SMPVITC500,2028-06-30
+AMS-CTZ10,Cetirizine 10 mg Tablet,Cetirizine Hydrochloride,,Allergy & Cold,Medicine,10 mg,Tablet,Strip of 10,N,35,,,,,0,SMPCTZ10,2028-06-30
+AMS-PAN40,Pantoprazole 40 mg Tablet,Pantoprazole,,Digestive Care,Medicine,40 mg,Tablet,Strip of 15,Y,95,,,,,48,SMPPAN40,2028-06-30
+AMS-CALD3,Calcium + Vitamin D3 Tablet,Calcium Carbonate + Cholecalciferol,,Vitamins & Supplements,Healthcare,500 mg + 250 IU,Tablet,Strip of 15,N,140,,,,,22,SMPCALD3,2028-06-30
+AMS-ANTSOL,Antiseptic Solution,Chloroxylenol,,First Aid,Healthcare,4.8% w/v,Solution,Bottle of 100 ml,N,85,,,,,31,SMPANTSOL,2028-06-30
+AMS-GAUZE,Sterile Gauze Swabs,,,First Aid,Healthcare,10 cm x 10 cm,Consumable,Pack of 10,N,45,,,,,40,SMPGAUZE,2028-06-30
+AMS-THERMO,Digital Thermometer,,,Medical Devices,Device,,Device,1 unit,N,249,,,,,9,SMPTHERMO,2028-06-30
+AMS-BANDAID,Adhesive Bandage Strips,,,First Aid,Healthcare,,Consumable,Pack of 20,N,30,,,,,120,SMPBANDAID,2028-06-30
+SMP-H001,Ceftriaxone 1 g Injection,Ceftriaxone Sodium,DemoLabs Pharma (Fictional),Injectables,Medicine,1 g,Injection,1 vial,Y,65,62,44,45.5,58.5,10,SH24100,01/2028
+SMP-H002,Sodium Chloride 0.9% IV Infusion,Normal Saline,Sample Remedies Pvt Ltd (Demo),IV Fluids,Medicine,0.9% w/v,Solution,500 ml bottle,Y,35,33.5,24,24.5,31.5,47,SH24101,02/2028
+SMP-H003,Ringer Lactate IV Infusion,Compound Sodium Lactate,Fictional Healthcare Co.,IV Fluids,Medicine,,Solution,500 ml bottle,Y,40,38,27,28,36,84,SH24102,03/2028
+SMP-H004,Dextrose 5% IV Infusion,Dextrose,Example Lifesciences (Demo),IV Fluids,Medicine,5% w/v,Solution,500 ml bottle,Y,38,36,26,26.5,34,31,SH24103,04/2028
+SMP-H005,Pantoprazole 40 mg Injection,Pantoprazole Sodium,Placeholder Pharmaceuticals (Demo),Injectables,Medicine,40 mg,Injection,1 vial,Y,55,52.5,37.5,38.5,49.5,68,SH24104,05/2028
+SMP-H006,Ondansetron 2 mg/ml Injection,Ondansetron,Mock Generics Ltd (Fictional),Injectables,Medicine,2 mg/ml,Injection,2 ml ampoule,Y,18,17,12,12.5,16,15,SH24105,06/2028
+SMP-H007,Paracetamol 1 g/100 ml Infusion,Paracetamol,DemoLabs Pharma (Fictional),IV Fluids,Medicine,10 mg/ml,Solution,100 ml bottle,Y,160,152,109,112,144,52,SH24106,07/2028
+SMP-H008,Heparin 5000 IU/ml Injection,Heparin Sodium,Sample Remedies Pvt Ltd (Demo),Injectables,Medicine,5000 IU/ml,Injection,5 ml vial,Y,210,199.5,143,147,189,89,SH24107,08/2028
+SMP-H009,IV Cannula 20G,,Sample Devices Pvt Ltd (Demo),Hospital Consumables,Device,20G,Device,1 unit,N,95,90.5,64.5,66.5,85.5,36,SH24108,09/2028
+SMP-H010,IV Infusion Set,,Example MedTech (Demo),Hospital Consumables,Device,,Device,1 unit,N,75,71.5,51,52.5,67.5,73,SH24109,10/2028
+SMP-H011,Sterile Surgical Gloves,,Fictional Surgicals Co.,Hospital Consumables,Device,Size 7,Device,1 pair,N,45,43,30.5,31.5,40.5,20,SH24110,11/2028
+SMP-H012,Urine Collection Bag,,Sample Devices Pvt Ltd (Demo),Hospital Consumables,Device,2000 ml,Device,1 unit,N,60,57,41,42,54,57,SH24111,12/2028
+SMP-H013,Foley Catheter 16 Fr,,Example MedTech (Demo),Hospital Consumables,Device,16 Fr,Device,1 unit,N,120,114,81.5,84,108,94,SH24112,01/2028
+SMP-H014,Oxygen Mask (Adult),,Fictional Surgicals Co.,Hospital Consumables,Device,,Device,1 unit,N,110,104.5,75,77,99,41,SH24113,02/2028
+SMP-H015,Examination Gloves,,Sample Devices Pvt Ltd (Demo),Hospital Consumables,Device,Medium,Device,Box of 100,N,450,427.5,306,315,405,78,SH24114,03/2028
+SMP-H016,Tramadol 50 mg/ml Injection,Tramadol Hydrochloride,Example Lifesciences (Demo),Injectables,Medicine,50 mg/ml,Injection,2 ml ampoule,Y,22,21,15,15.5,20,25,SH24115,04/2028
+SMP-H017,Metronidazole IV Infusion,Metronidazole,Placeholder Pharmaceuticals (Demo),IV Fluids,Medicine,500 mg/100 ml,Solution,100 ml bottle,Y,28,26.5,19,19.5,25,62,SH24116,05/2028
+SMP-H018,Amikacin 500 mg Injection,Amikacin Sulphate,Mock Generics Ltd (Fictional),Injectables,Medicine,500 mg/2 ml,Injection,1 vial,Y,70,66.5,47.5,49,63,99,SH24117,06/2028
+SMP-H019,Regular Insulin 40 IU/ml Injection,Human Insulin,DemoLabs Pharma (Fictional),Injectables,Medicine,40 IU/ml,Injection,10 ml vial,Y,160,152,109,112,144,46,SH24118,07/2028
+SMP-H020,Enoxaparin 40 mg Injection,Enoxaparin Sodium,Sample Remedies Pvt Ltd (Demo),Injectables,Medicine,40 mg/0.4 ml,Injection,Pre-filled syringe,Y,380,361,258.5,266,342,83,SH24119,08/2028
+SMP-P001,Paracetamol 500 mg Tablet (Pack of 3 strips),Paracetamol,Fictional Healthcare Co.,Pain & Fever,Medicine,500 mg,Tablet,3 × Strip of 10,N,70,67,49,,,0,SP24200,2028-01-28
+SMP-P002,Paracetamol 650 mg Tablet (Pack of 3 strips),Paracetamol,Example Lifesciences (Demo),Pain & Fever,Medicine,650 mg,Tablet,3 × Strip of 15,N,89.5,86,62.5,,,13,SP24201,2028-02-28
+SMP-P003,Ibuprofen 400 mg Tablet (Pack of 3 strips),Ibuprofen,Placeholder Pharmaceuticals (Demo),Pain & Fever,Medicine,400 mg,Tablet,3 × Strip of 15,Y,84,80.5,59,,,26,SP24202,2028-03-28
+SMP-P004,Aceclofenac + Paracetamol Tablet (Pack of 3 strips),Aceclofenac + Paracetamol,Mock Generics Ltd (Fictional),Pain & Fever,Medicine,100 mg + 325 mg,Tablet,3 × Strip of 10,Y,190.5,183,133.5,,,39,SP24203,2028-04-28
+SMP-P005,Cetirizine 10 mg Tablet (Pack of 3 strips),Cetirizine Hydrochloride,DemoLabs Pharma (Fictional),Allergy & Cold,Medicine,10 mg,Tablet,3 × Strip of 10,N,98,94,68.5,,,52,SP24204,2028-05-28
+SMP-P006,Levocetirizine 5 mg Tablet (Pack of 3 strips),Levocetirizine,Sample Remedies Pvt Ltd (Demo),Allergy & Cold,Medicine,5 mg,Tablet,3 × Strip of 10,N,134.5,129,94,,,5,SP24205,2028-06-28
+SMP-P007,Montelukast + Levocetirizine Tablet (Pack of 3 strips),Montelukast + Levocetirizine,Fictional Healthcare Co.,Allergy & Cold,Medicine,10 mg + 5 mg,Tablet,3 × Strip of 10,Y,462,443.5,323.5,,,18,SP24206,2028-07-28
+SMP-P008,Pantoprazole 40 mg Tablet (Pack of 3 strips),Pantoprazole,Example Lifesciences (Demo),Digestive Care,Medicine,40 mg,Tablet,3 × Strip of 15,Y,266,255.5,186,,,31,SP24207,2028-08-28
+SMP-P009,Omeprazole 20 mg Capsule (Pack of 3 strips),Omeprazole,Placeholder Pharmaceuticals (Demo),Digestive Care,Medicine,20 mg,Capsule,3 × Strip of 15,Y,173.5,166.5,121.5,,,44,SP24208,2028-09-28
+SMP-P010,Ondansetron 4 mg Tablet (Pack of 3 strips),Ondansetron,Mock Generics Ltd (Fictional),Digestive Care,Medicine,4 mg,Tablet,3 × Strip of 10,Y,162.5,156,113.5,,,57,SP24209,2028-10-28
+SMP-P011,Domperidone 10 mg Tablet (Pack of 3 strips),Domperidone,DemoLabs Pharma (Fictional),Digestive Care,Medicine,10 mg,Tablet,3 × Strip of 10,Y,112,107.5,78.5,,,10,SP24210,2028-11-28
+SMP-P012,Loperamide 2 mg Tablet (Pack of 3 strips),Loperamide,Sample Remedies Pvt Ltd (Demo),Digestive Care,Medicine,2 mg,Tablet,3 × Strip of 10,Y,73,70,51,,,23,SP24211,2028-12-28
+SMP-P013,Iron + Folic Acid Tablet (Pack of 3 strips),Ferrous Sulphate + Folic Acid,Fictional Healthcare Co.,Vitamins & Supplements,Medicine,,Tablet,3 × Strip of 10,N,106.5,102,74.5,,,36,SP24212,2028-01-28
+SMP-P014,Vitamin D3 60000 IU Capsule (Pack of 3 strips),Cholecalciferol,Example Lifesciences (Demo),Vitamins & Supplements,Medicine,60000 IU,Capsule,3 × Strip of 4,N,350,336,245,,,49,SP24213,2028-02-28
+SMP-P015,Metformin 500 mg Tablet (Pack of 3 strips),Metformin Hydrochloride,Placeholder Pharmaceuticals (Demo),Diabetes Care,Medicine,500 mg,Tablet,3 × Strip of 20,Y,89.5,86,62.5,,,2,SP24214,2028-03-28
+SMP-P016,Glimepiride 1 mg Tablet (Pack of 3 strips),Glimepiride,Mock Generics Ltd (Fictional),Diabetes Care,Medicine,1 mg,Tablet,3 × Strip of 10,Y,238,228.5,166.5,,,15,SP24215,2028-04-28
+SMP-P017,Metformin SR 1000 mg Tablet (Pack of 3 strips),Metformin Hydrochloride (Sustained Release),DemoLabs Pharma (Fictional),Diabetes Care,Medicine,1000 mg,Tablet,3 × Strip of 10,Y,201.5,193.5,141,,,28,SP24216,2028-05-28
+SMP-P018,Amlodipine 5 mg Tablet (Pack of 3 strips),Amlodipine Besylate,Sample Remedies Pvt Ltd (Demo),Heart & Blood Pressure,Medicine,5 mg,Tablet,3 × Strip of 15,Y,126,121,88,,,41,SP24217,2028-06-28
+SMP-P019,Telmisartan 40 mg Tablet (Pack of 3 strips),Telmisartan,Fictional Healthcare Co.,Heart & Blood Pressure,Medicine,40 mg,Tablet,3 × Strip of 15,Y,274.5,263.5,192,,,54,SP24218,2028-07-28
+SMP-P020,Atorvastatin 10 mg Tablet (Pack of 3 strips),Atorvastatin Calcium,Example Lifesciences (Demo),Heart & Blood Pressure,Medicine,10 mg,Tablet,3 × Strip of 15,Y,308,295.5,215.5,,,7,SP24219,2028-08-28

@@ -1,0 +1,40 @@
+{
+  "name": "pharmasetu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PharmaSetu — multi-tenant pharmacy website & inventory disclosure SaaS (MVP)",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @pharmasetu/shared",
+    "predev": "npm run build:shared",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev -w @pharmasetu/api",
+    "dev:web": "npm run dev -w @pharmasetu/web",
+    "db:generate": "npm run db:generate -w @pharmasetu/api",
+    "db:migrate": "npm run db:migrate -w @pharmasetu/api",
+    "db:deploy": "npm run db:deploy -w @pharmasetu/api",
+    "db:seed": "npm run build:shared && npm run db:seed -w @pharmasetu/api",
+    "db:reset": "npm run db:reset -w @pharmasetu/api",
+    "demo:reset": "npm run build:shared && npm run demo:reset -w @pharmasetu/api",
+    "samples": "npm run build:shared && npm run samples -w @pharmasetu/api",
+    "pretest": "npm run build:shared",
+    "test": "npm run test -w @pharmasetu/shared && npm run test -w @pharmasetu/api",
+    "test:e2e": "npm run test:e2e -w @pharmasetu/web",
+    "typecheck": "npm run build:shared && npm run typecheck -w @pharmasetu/api && npm run typecheck -w @pharmasetu/web",
+    "build": "npm run build:shared && npm run build -w @pharmasetu/api && npm run build -w @pharmasetu/web",
+    "start": "node scripts/start.mjs"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "argon2@0.45.3": true,
+    "esbuild@0.28.2": true,
+    "prisma@7.10.1": true
+  }
+}
