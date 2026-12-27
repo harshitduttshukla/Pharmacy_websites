@@ -27,7 +27,7 @@ export function softwareApplicationLd(lang: Lang) {
           offers: PROPOSED_PLANS.map((p) => ({
             "@type": "Offer",
             name: p.name.en,
-            price: p.priceYearlyInr,
+            price: p.priceMonthlyInr,
             priceCurrency: "INR",
             url: `${SITE_URL}/pricing`,
           })),

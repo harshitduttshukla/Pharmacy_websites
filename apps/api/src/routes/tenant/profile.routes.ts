@@ -1,8 +1,10 @@
 import { randomBytes } from "node:crypto";
 import {
+  galleryCaptionSchema,
   GRANTABLE_STAFF_PERMISSIONS,
   isHospitalType,
   licenceSchema,
+  MAX_GALLERY_IMAGES,
   pharmacistSchema,
   photoConsentSchema,
   profileSchema,
@@ -22,6 +24,7 @@ import { requireFile, uploadSingle } from "../../middleware/upload.js";
 import { hashPassword } from "../../services/auth.service.js";
 import { FEATURE, getEntitlements } from "../../services/billing.service.js";
 import { getLicenceTypes } from "../../services/platform.service.js";
+import { galleryJson, readGallery } from "../../services/gallery.js";
 import { ensureTenantSettings, ensureWebsiteSettings, publicUrlFor } from "../../services/tenant-context.js";
 
 export const profileRouter = Router({ mergeParams: true });
@@ -238,7 +241,7 @@ profileRouter.put("/settings", requireTenant("settings.manage"), async (req, res
 // ── Website customisation ──────────────────────────────────────────────────
 profileRouter.get("/website", requireTenant("dashboard.view"), async (req, res) => {
   const w = await ensureWebsiteSettings(req.tenant!.id);
-  res.json({ ...w, publicUrl: publicUrlFor(req.tenant!.slug), isDemo: req.tenant!.isDemo });
+  res.json({ ...w, gallery: readGallery(w.gallery), publicUrl: publicUrlFor(req.tenant!.slug), isDemo: req.tenant!.isDemo, tenantType: req.tenant!.type });
 });
 
 profileRouter.put("/website", requireTenant("website.manage"), async (req, res) => {
@@ -254,7 +257,7 @@ profileRouter.put("/website", requireTenant("website.manage"), async (req, res) 
     entityId: w.id,
     summary: before.isPublished !== w.isPublished ? (w.isPublished ? "Public website switched on" : "Public website switched off") : "Website customisation saved",
   });
-  res.json(w);
+  res.json({ ...w, gallery: readGallery(w.gallery) });
 });
 
 profileRouter.post("/website/cover", requireTenant("website.manage"), uploadSingle("image"), async (req, res) => {
@@ -271,6 +274,42 @@ profileRouter.delete("/website/cover", requireTenant("website.manage"), async (r
   await prisma.websiteSettings.update({ where: { tenantId: req.tenant!.id }, data: { coverImageUrl: null } });
   await deleteOld(before.coverImageUrl);
   res.json({ ok: true });
+});
+
+// ── Store photo gallery ────────────────────────────────────────────────────
+profileRouter.post("/website/gallery", requireTenant("website.manage"), uploadSingle("image"), async (req, res) => {
+  const w = await ensureWebsiteSettings(req.tenant!.id);
+  const gallery = readGallery(w.gallery);
+  if (gallery.length >= MAX_GALLERY_IMAGES) throw badRequest(`You can add up to ${MAX_GALLERY_IMAGES} store photos. Remove one first.`);
+  const captions = parse(galleryCaptionSchema, req.body ?? {});
+  const url = await saveImage(req, "gallery");
+  const item = { id: randomBytes(6).toString("hex"), url, caption: captions.caption ?? null, captionHi: captions.captionHi ?? null };
+  await prisma.websiteSettings.update({ where: { tenantId: req.tenant!.id }, data: { gallery: galleryJson([...gallery, item]) } });
+  await auditReq(req, { action: "website.gallery_added", entityType: "WebsiteSettings", entityId: w.id, summary: "Store photo added" });
+  res.status(201).json({ gallery: [...gallery, item] });
+});
+
+profileRouter.put("/website/gallery/:imageId", requireTenant("website.manage"), async (req, res) => {
+  const w = await ensureWebsiteSettings(req.tenant!.id);
+  const gallery = readGallery(w.gallery);
+  const idx = gallery.findIndex((g) => g.id === String(req.params.imageId));
+  if (idx < 0) throw notFound("Photo not found");
+  const captions = parse(galleryCaptionSchema, req.body ?? {});
+  gallery[idx] = { ...gallery[idx]!, caption: captions.caption ?? null, captionHi: captions.captionHi ?? null };
+  await prisma.websiteSettings.update({ where: { tenantId: req.tenant!.id }, data: { gallery: galleryJson(gallery) } });
+  res.json({ gallery });
+});
+
+profileRouter.delete("/website/gallery/:imageId", requireTenant("website.manage"), async (req, res) => {
+  const w = await ensureWebsiteSettings(req.tenant!.id);
+  const gallery = readGallery(w.gallery);
+  const item = gallery.find((g) => g.id === String(req.params.imageId));
+  if (!item) throw notFound("Photo not found");
+  const next = gallery.filter((g) => g.id !== item.id);
+  await prisma.websiteSettings.update({ where: { tenantId: req.tenant!.id }, data: { gallery: galleryJson(next) } });
+  await deleteOld(item.url);
+  await auditReq(req, { action: "website.gallery_removed", entityType: "WebsiteSettings", entityId: w.id, summary: "Store photo removed" });
+  res.json({ gallery: next });
 });
 
 // ── Staff ──────────────────────────────────────────────────────────────────

@@ -38,10 +38,11 @@ export default async function PricingPage() {
                 <p className={cn("font-display text-xl font-bold", plan.highlight ? "text-white" : "text-ink")}>{plan.name[lang]}</p>
                 <p className={cn("mt-1 text-sm", plan.highlight ? "text-white/70" : "text-sage")}>{plan.audience[lang]}</p>
                 <p className="mt-6 flex items-baseline gap-2">
-                  <span className="font-display text-4xl font-bold tabular-nums">{formatInr(plan.priceYearlyInr)}</span>
+                  <span className="font-display text-4xl font-bold tabular-nums" data-testid={`plan-price-${plan.key}`}>{formatInr(plan.priceMonthlyInr)}</span>
                   <span className={cn("text-sm", plan.highlight ? "text-white/70" : "text-sage")}>{p.perYear}</span>
                 </p>
-                <p className={cn("mt-1 text-xs", plan.highlight ? "text-white/60" : "text-sage")}>{p.gst}</p>
+                <p className={cn("mt-1 text-sm font-medium", plan.highlight ? "text-white/85" : "text-ink")}>+ {formatInr(plan.setupFeeInr)} {p.setupFee}</p>
+                <p className={cn("mt-0.5 text-xs", plan.highlight ? "text-white/60" : "text-sage")}>{p.gst}</p>
                 <ul className="mt-7 flex-1 space-y-3 text-sm">
                   {plan.features.map((f) => (
                     <li key={f.en} className="flex items-start gap-2.5">

@@ -1,4 +1,4 @@
-import type { Availability, ItemKind, Permission, RoleKey, TenantStatus, TenantType } from "./constants.js";
+import type { Availability, ItemKind, Permission, RoleKey, TenantStatus, TenantType, ThemeKey } from "./constants.js";
 import type { Freshness } from "./freshness.js";
 import type { OpeningHours } from "./schemas.js";
 
@@ -82,6 +82,10 @@ export interface PublicPharmacy {
     heroDescription: string | null;
     heroDescriptionHi: string | null;
     coverImageUrl: string | null;
+    theme: ThemeKey;
+    tagline: string | null;
+    taglineHi: string | null;
+    gallery: GalleryImage[];
     seoTitle: string | null;
     seoDescription: string | null;
   };
@@ -190,4 +194,11 @@ export interface ReadinessReport {
   applicable: number;
   items: ReadinessItem[];
   counterDisplayConfirmedAt: string | null;
+}
+
+export interface GalleryImage {
+  id: string;
+  url: string;
+  caption: string | null;
+  captionHi: string | null;
 }

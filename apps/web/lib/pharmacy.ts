@@ -2,6 +2,8 @@ import "server-only";
 import type { Paginated, PublicMedicine, PublicPharmacy, PublicPriceListDoc, PublicPublicationMeta } from "@pharmasetu/shared";
 import type { Metadata } from "next";
 import { cache } from "react";
+import { buildModel } from "@/components/pharmacy/site/model";
+import { getDict } from "./i18n-server";
 import { serverGetOrNull } from "./server-api";
 
 export const getPharmacy = cache((slug: string) => serverGetOrNull<PublicPharmacy>(`/api/public/pharmacies/${encodeURIComponent(slug)}`));
@@ -18,7 +20,7 @@ export function getMedicines(slug: string, params: Record<string, string | undef
 }
 
 export function getMedicine(slug: string, medicineSlug: string) {
-  return serverGetOrNull<{ item: PublicMedicine; related: PublicMedicine[]; publication: PublicPublicationMeta }>(
+  return serverGetOrNull<{ item: PublicMedicine; related: PublicMedicine[]; sameCategory?: PublicMedicine[]; publication: PublicPublicationMeta }>(
     `/api/public/pharmacies/${encodeURIComponent(slug)}/medicines/${encodeURIComponent(medicineSlug)}`,
   );
 }
@@ -52,4 +54,12 @@ export function pharmacyMetadata(p: PublicPharmacy, opts: { title?: string; desc
       images: p.website.coverImageUrl ? [{ url: p.website.coverImageUrl }] : p.profile.logoUrl ? [{ url: p.profile.logoUrl }] : undefined,
     },
   };
+}
+
+/** Loads a pharmacy and its theme model for a public page. `themeParam` is the optional ?theme= preview. */
+export async function loadSite(slug: string, themeParam?: string | string[]) {
+  const p = await getPharmacy(slug);
+  if (!p) return null;
+  const { lang, t } = await getDict();
+  return { p, m: buildModel(p, lang, t, themeParam), lang, t };
 }

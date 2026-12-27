@@ -10,6 +10,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.1",
     "@fontsource-variable/inter": "^5.2.0",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "@fontsource/noto-sans-devanagari": "^5.2.0",

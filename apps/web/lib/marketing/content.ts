@@ -40,11 +40,11 @@ const en = {
   },
   hero: {
     label: "Built for pharmacies across Uttar Pradesh",
-    title1: "Your medical store.",
-    title2: "Now online.",
-    sub: "Create your pharmacy website, publish medicine stock and licence details, and give customers a simple QR code to access everything.",
-    primary: "Get my pharmacy online",
-    secondary: "Explore live demo",
+    title1: "Your pharmacy deserves",
+    title2: "its own website.",
+    sub: "Publish your medicine stock, pharmacy licence and pharmacist details. Manage everything from one dashboard, without replacing your billing software.",
+    primary: "Create My Pharmacy Website",
+    secondary: "See a Realistic Demo",
     note: "Screens show a fictional demo pharmacy.",
     facts: ["Hindi & English", "Works on any phone", "Keep your billing software"],
     tagWebsite: "Pharmacy website",
@@ -218,12 +218,13 @@ const en = {
   },
   pricingTeaser: {
     eyebrow: "Pricing",
-    title: "Simple yearly plans, explained clearly.",
-    sub: "One yearly price per store. No online payment needed to try the demo.",
+    title: "Simple monthly plans, explained clearly.",
+    sub: "A monthly price per store plus a one-time setup fee. Nothing is charged online.",
     from: "from",
-    perYear: "/ year",
+    perYear: "/ month",
+    setup: "one-time setup",
     cta: "Compare plans",
-    previewBadge: "Preview pricing — final prices to be confirmed",
+    previewBadge: "Proposed pricing — final prices to be confirmed",
     taxNote: "Prices exclude GST, which will be added as applicable. No online payment is taken on this website.",
   },
   trust: {
@@ -232,7 +233,7 @@ const en = {
     sub: "We are a new company. Instead of borrowed logos or made-up numbers, here is what you can check yourself.",
     items: [
       { t: "Try the real product", d: "Open the demo pharmacy and the demo dashboard before you speak to anyone." },
-      { t: "Prices on the website", d: "The proposed yearly price and what it includes are shown up front, before you talk to us." },
+      { t: "Prices on the website", d: "The proposed monthly price, the setup fee and what they include are shown up front, before you talk to us." },
       { t: "Your data stays yours", d: "Purchase prices and internal stock data are never shown publicly. We do not store patient records." },
       { t: "Clear about what we are not", d: "Not a government service, not an online pharmacy, and not a billing software replacement." },
     ],
@@ -284,7 +285,7 @@ const en = {
     secondary: "Request a callback",
     whatsapp: "Chat on WhatsApp",
   },
-  mobileCta: { primary: "Get my pharmacy online", whatsapp: "WhatsApp", call: "Call" },
+  mobileCta: { primary: "Create my website", whatsapp: "WhatsApp", call: "Call" },
   footer: {
     tagline: "Pharmacy websites, weekly stock publishing and counter QR codes for medical stores and hospital pharmacies in Uttar Pradesh.",
     product: "Product",
@@ -335,7 +336,7 @@ const en = {
   },
   breadcrumbHome: "Home",
   demoBadge: "Demo",
-  previewLabel: "Design preview",
+  previewLabel: "Sample preview",
   liveLabel: "Available now",
 };
 
@@ -374,11 +375,11 @@ const hi: MarketingCopy = {
   },
   hero: {
     label: "उत्तर प्रदेश की फार्मेसियों के लिए",
-    title1: "आपका मेडिकल स्टोर,",
-    title2: "अब ऑनलाइन।",
-    sub: "अपनी फार्मेसी की वेबसाइट, दवाओं का स्टॉक, लाइसेंस की जानकारी और QR कोड — सब कुछ एक आसान डैशबोर्ड से मैनेज करें।",
-    primary: "मेरी फार्मेसी ऑनलाइन लाएं",
-    secondary: "लाइव डेमो देखें",
+    title1: "अब हर मेडिकल स्टोर की",
+    title2: "अपनी वेबसाइट।",
+    sub: "दवाओं का स्टॉक, फार्मेसी लाइसेंस और फार्मासिस्ट की जानकारी प्रकाशित करें। सब कुछ एक डैशबोर्ड से मैनेज करें — अपना बिलिंग सॉफ्टवेयर बदले बिना।",
+    primary: "मेरी फार्मेसी वेबसाइट बनाएं",
+    secondary: "असली जैसा डेमो देखें",
     note: "स्क्रीन पर काल्पनिक डेमो फार्मेसी दिखाई गई है।",
     facts: ["हिंदी और अंग्रेज़ी", "हर फ़ोन पर चलता है", "बिलिंग सॉफ्टवेयर वही रखें"],
     tagWebsite: "फार्मेसी वेबसाइट",
@@ -535,14 +536,14 @@ const hi: MarketingCopy = {
     ],
     more: "और जानें",
   },
-  pricingTeaser: { eyebrow: "कीमत", title: "आसान सालाना प्लान, साफ़-साफ़ समझाए गए।", sub: "हर स्टोर के लिए एक सालाना कीमत। डेमो देखने के लिए कोई ऑनलाइन भुगतान नहीं।", from: "शुरुआत", perYear: "/ साल", cta: "प्लान की तुलना करें", previewBadge: "प्रीव्यू कीमत — अंतिम कीमतें तय होनी बाकी", taxNote: "कीमतों में GST शामिल नहीं है, जो लागू होने पर जोड़ा जाएगा। इस वेबसाइट पर कोई ऑनलाइन भुगतान नहीं लिया जाता।" },
+  pricingTeaser: { eyebrow: "कीमत", title: "आसान मासिक प्लान, साफ़-साफ़ समझाए गए।", sub: "हर स्टोर के लिए मासिक कीमत और एक बार का सेटअप शुल्क। वेबसाइट पर कोई ऑनलाइन भुगतान नहीं।", from: "शुरुआत", perYear: "/ महीना", setup: "एक बार का सेटअप", cta: "प्लान की तुलना करें", previewBadge: "प्रस्तावित कीमत — अंतिम कीमतें तय होनी बाकी", taxNote: "कीमतों में GST शामिल नहीं है, जो लागू होने पर जोड़ा जाएगा। इस वेबसाइट पर कोई ऑनलाइन भुगतान नहीं लिया जाता।" },
   trust: {
     eyebrow: "PharmaSetu पर भरोसा क्यों",
     title: "नया प्रोडक्ट, ईमानदारी से बना",
     sub: "हम एक नई कंपनी हैं। उधार के लोगो या बनावटी आंकड़ों की जगह, यह देखिए जो आप खुद जांच सकते हैं।",
     items: [
       { t: "असली प्रोडक्ट आज़माएं", d: "किसी से बात करने से पहले डेमो फार्मेसी और डेमो डैशबोर्ड खोलकर देखें।" },
-      { t: "वेबसाइट पर कीमत", d: "प्रस्तावित सालाना कीमत और उसमें क्या शामिल है, बात करने से पहले ही दिखाया गया है।" },
+      { t: "वेबसाइट पर कीमत", d: "प्रस्तावित मासिक कीमत, सेटअप शुल्क और उनमें क्या शामिल है, बात करने से पहले ही दिखाया गया है।" },
       { t: "आपका डेटा आपका", d: "खरीद कीमत और अंदरूनी स्टॉक डेटा कभी सार्वजनिक नहीं होता। हम मरीज़ों के रिकॉर्ड नहीं रखते।" },
       { t: "हम क्या नहीं हैं, साफ़-साफ़", d: "न सरकारी सेवा, न ऑनलाइन फार्मेसी, और न बिलिंग सॉफ्टवेयर का विकल्प।" },
     ],
@@ -579,7 +580,7 @@ const hi: MarketingCopy = {
     ],
   },
   finalCta: { title: "आज ही अपने मेडिकल स्टोर को ऑनलाइन देखें।", sub: "अपने स्टोर का नाम लिखें और अपनी वेबसाइट का मुफ़्त प्रीव्यू देखें। न भुगतान, न साइन-अप।", primary: "मेरा मुफ़्त प्रीव्यू बनाएं", secondary: "कॉल-बैक का अनुरोध", whatsapp: "WhatsApp पर बात करें" },
-  mobileCta: { primary: "मेरी फार्मेसी ऑनलाइन लाएं", whatsapp: "WhatsApp", call: "कॉल" },
+  mobileCta: { primary: "मेरी वेबसाइट बनाएं", whatsapp: "WhatsApp", call: "कॉल" },
   footer: {
     tagline: "उत्तर प्रदेश के मेडिकल स्टोर और हॉस्पिटल फार्मेसियों के लिए वेबसाइट, हफ्तेवार स्टॉक पब्लिशिंग और काउंटर QR कोड।",
     product: "प्रोडक्ट",
@@ -630,7 +631,7 @@ const hi: MarketingCopy = {
   },
   breadcrumbHome: "होम",
   demoBadge: "डेमो",
-  previewLabel: "डिज़ाइन प्रीव्यू",
+  previewLabel: "सैंपल प्रीव्यू",
   liveLabel: "अभी उपलब्ध",
 };
 

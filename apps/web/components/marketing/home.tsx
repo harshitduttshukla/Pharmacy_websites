@@ -119,15 +119,15 @@ export function RegulatorySection({ c }: { c: MarketingCopy }) {
           </div>
         </div>
         <div data-reveal>
-          <ol className="grid gap-3 sm:grid-cols-2">
+          <ol className="grid grid-cols-2 gap-2.5 sm:gap-3">
             {r.items.map((it, i) => (
-              <li key={it.t} className="rounded-2xl bg-white p-5 ring-1 ring-line">
+              <li key={it.t} className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-line sm:p-5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-display text-sm font-bold tabular-nums text-forest">{String(i + 1).padStart(2, "0")}</span>
                   <span className="rounded-full bg-ivory px-2 py-0.5 text-[0.7rem] font-semibold text-sage ring-1 ring-line">{r.statusLabel}</span>
                 </div>
-                <p className="mt-3 font-semibold text-ink">{it.t}</p>
-                <p className="mt-1 text-sm leading-relaxed text-sage">{it.d}</p>
+                <p className="mt-3 text-[0.95rem] font-semibold leading-snug text-ink sm:text-base">{it.t}</p>
+                <p className="mt-1 text-[0.8rem] leading-relaxed text-sage sm:text-sm">{it.d}</p>
               </li>
             ))}
           </ol>
@@ -450,8 +450,9 @@ export function PricingTeaser({ c, lang }: { c: MarketingCopy; lang: Lang }) {
                 <p className="text-sm text-sage">{plan.audience[lang]}</p>
               </div>
               <p className="shrink-0 text-right">
-                <span className="font-display text-2xl font-bold tabular-nums text-ink">{formatInr(plan.priceYearlyInr)}</span>
+                <span className="font-display text-2xl font-bold tabular-nums text-ink">{formatInr(plan.priceMonthlyInr)}</span>
                 <span className="ml-1 text-sm text-sage">{p.perYear}</span>
+                <span className="block text-xs text-sage">+ {formatInr(plan.setupFeeInr)} {p.setup}</span>
               </p>
             </li>
           ))}

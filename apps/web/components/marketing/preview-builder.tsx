@@ -10,8 +10,7 @@ import { BRAND_COLORS, DESIGNS, type DesignKey } from "@/lib/marketing/designs";
 import type { PagesCopy } from "@/lib/marketing/pages-content";
 import { cn } from "@/lib/utils";
 import { LeadForm } from "./lead-form";
-import { PharmacyPreview } from "./pharmacy-preview";
-import { ScaledFrame } from "./scaled-frame";
+import { ThemeFrame } from "./theme-frame";
 import { btn } from "./ui";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -34,14 +33,20 @@ export function PreviewBuilder({ p, c, lang, initialDesign, startAtDetails }: { 
     if (step === "details") top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [step]);
 
-  const hospital = type !== "RETAIL";
   const designDef = DESIGNS.find((d) => d.key === design)!;
+  // Debounce typing so the preview frame reloads once the visitor pauses.
+  const params = new URLSearchParams({ name: storeName.trim(), city: city.trim(), theme: design, color, type, lang }).toString();
+  const [src, setSrc] = useState(`/preview-frame?${params}`);
+  useEffect(() => {
+    const id = setTimeout(() => setSrc(`/preview-frame?${params}`), 450);
+    return () => clearTimeout(id);
+  }, [params]);
 
   const preview = (
     <div className="rounded-3xl bg-ivory p-3 ring-1 ring-line sm:p-5" data-testid="live-preview">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200" data-testid="preview-temporary">
-          <span aria-hidden className="size-1.5 rounded-full bg-amber-400" /> {designDef.live ? c.liveLabel : c.previewLabel}
+          <span aria-hidden className="size-1.5 rounded-full bg-amber-400" /> {c.previewLabel}
         </span>
         <div role="group" aria-label="Device" className="inline-flex rounded-full bg-white p-1 ring-1 ring-line">
           {(["desktop", "mobile"] as const).map((d) => (
@@ -58,22 +63,23 @@ export function PreviewBuilder({ p, c, lang, initialDesign, startAtDetails }: { 
           ))}
         </div>
       </div>
-      <div className={cn("mx-auto transition-[max-width] duration-300", device === "mobile" ? "max-w-[320px]" : "max-w-none")}>
-        <div className={cn("overflow-hidden bg-white shadow-float ring-1 ring-black/10", device === "mobile" ? "rounded-[1.8rem] border-[7px] border-deep-900" : "rounded-2xl")}>
-          {device === "desktop" && (
-            <div className="flex h-7 items-center gap-1.5 border-b border-black/5 bg-[#f3f5f1] px-3">
-              <span className="size-2 rounded-full bg-[#e2e7e0]" />
-              <span className="size-2 rounded-full bg-[#e2e7e0]" />
-              <span className="size-2 rounded-full bg-[#e2e7e0]" />
-            </div>
-          )}
-          <div className={cn(device === "mobile" && "max-h-[560px] overflow-y-auto")}>
-            <ScaledFrame width={device === "desktop" ? 1120 : 375} label={`${p.summary}: ${storeName || "—"}`}>
-              <PharmacyPreview design={design} name={storeName} city={city} hospital={hospital} color={color} device={device} lang={lang} />
-            </ScaledFrame>
+      <p className="mb-3 truncate text-sm text-ink" data-testid="preview-summary">
+        <span className="font-semibold">{storeName.trim() || p.storePlaceholder}</span>
+        {city.trim() && <span className="text-sage"> · {city.trim()}</span>}
+        <span className="text-sage"> · {designDef.name[lang]}</span>
+      </p>
+      {device === "desktop" ? (
+        <div className="overflow-hidden rounded-2xl bg-white shadow-float ring-1 ring-black/10">
+          <div className="flex h-7 items-center gap-1.5 border-b border-black/5 bg-[#f3f5f1] px-3">
+            <span className="size-2 rounded-full bg-[#e2e7e0]" />
+            <span className="size-2 rounded-full bg-[#e2e7e0]" />
+            <span className="size-2 rounded-full bg-[#e2e7e0]" />
           </div>
+          <ThemeFrame src={src} device="desktop" title={`${p.summary}: ${storeName || "—"}`} />
         </div>
-      </div>
+      ) : (
+        <ThemeFrame src={src} device="mobile" title={`${p.summary}: ${storeName || "—"}`} />
+      )}
       <p className="mt-3 text-center text-xs text-sage">{p.temporary}</p>
     </div>
   );

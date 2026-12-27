@@ -1,0 +1,196 @@
+import type { ThemeKey } from "@pharmasetu/shared";
+import type { Lang } from "@/lib/i18n";
+
+/** Copy for the V3 homepage sections (hero visual, showcases, story, designs, segments, preview band). */
+const en = {
+  heroVisual: {
+    photoNote: "Illustrative photo of a fictional store",
+    published: "Stock last published",
+    items: "items listed",
+    available: "available now",
+    liveSite: "Live demo website",
+  },
+  showcase: {
+    eyebrow: "The pharmacy website",
+    title: "A complete website your customers can actually use",
+    sub: "This is the real demo website of Aarogya Medical Store, a fictional pharmacy in Varanasi. Scroll inside the frames to see every section, on a computer and on a phone.",
+    desktop: "Desktop",
+    mobile: "Phone",
+    frameLabel: "Full page of the demo pharmacy website. Scroll to see more.",
+    points: [
+      { t: "Medicine search and catalogue", d: "Search by brand, generic or manufacturer. Filter by category and availability." },
+      { t: "Licence and pharmacist", d: "Licence numbers, validity and the registered pharmacist on their own pages." },
+      { t: "Store photos and hours", d: "Your shop front, counter, opening hours, directions and contact buttons." },
+      { t: "Stock date on every page", d: "Visitors always see when the stock list was last published." },
+    ],
+    cta: "Open the demo website",
+    catalogue: "See the medicine catalogue",
+  },
+  dashboard: {
+    eyebrow: "Owner dashboard",
+    title: "Update stock in minutes, from one screen",
+    sub: "Real screens from the demo owner account. Add a medicine, change quantities, import your Excel file and publish, then the website shows the new date.",
+    demo: "Screens from the fictional demo account",
+    steps: [
+      { k: "add", t: "Add a medicine", d: "Brand, generic name, strength, pack, MRP and Rx status in one form.", img: "/marketing/screens/v3/dash-add-medicine.webp" },
+      { k: "qty", t: "Quantities and availability", d: "See every item with stock, expiry and availability. Edit in place.", img: "/marketing/screens/v3/dash-medicines.webp" },
+      { k: "import", t: "Import your Excel file", d: "Upload the export from your billing software. Check every row before anything changes.", img: "/marketing/screens/v3/dash-import.webp" },
+      { k: "publish", t: "Publish the stock list", d: "One confirmation publishes a dated snapshot to your website.", img: "/marketing/screens/v3/dash-publish-dialog.webp" },
+      { k: "date", t: "Latest publication date", d: "The dashboard shows when you last published and when the next update is due.", img: "/marketing/screens/v3/dash-overview.webp" },
+      { k: "design", t: "Design and store photos", d: "Pick a design, upload store photos and preview the website before saving.", img: "/marketing/screens/v3/dash-website.webp" },
+    ],
+  },
+  story: {
+    eyebrow: "From counter to phone",
+    title: "Your shop, your dashboard and your website, connected",
+    sub: "Nothing changes at the counter except a small QR standee. The work happens in the dashboard, and customers see the result on their phones.",
+    steps: [
+      { t: "Your store stays the same", d: "Keep your shelves, your billing software and your routine." },
+      { t: "Update from the dashboard", d: "Import or edit stock, then publish with one click." },
+      { t: "Your website updates", d: "Medicines, prices, availability and the publication date go live." },
+      { t: "Customers scan at the counter", d: "The QR standee opens your website on any phone, no app needed." },
+    ],
+    photoNote: "Store and counter photos are AI-generated illustrations of a fictional pharmacy. The poster is the real PharmaSetu poster for the demo store.",
+    poster: "Download the sample poster (PDF)",
+  },
+  designs: {
+    eyebrow: "Website designs",
+    title: "Four real designs. Same data, different personality.",
+    sub: "Every design is built and working today. Each one has its own header, hero, typography, catalogue and footer. Open any of them on the demo pharmacy.",
+    open: "Open this design live",
+    all: "Compare all designs",
+    items: {
+      classic: { d: "Warm and familiar, with a framed store photo and list-style medicine cards.", best: "Neighbourhood medical stores" },
+      modern: { d: "Bright cards, category tiles and product rails with large packaging images.", best: "Busy retail stores" },
+      premium: { d: "Full-width store photo, serif headings and generous, calm spacing.", best: "Wellness and premium pharmacies" },
+      hospital: { d: "Compact and table-first, with the price disclosure one click away.", best: "Hospital pharmacies" },
+    } as Record<ThemeKey, { d: string; best: string }>,
+  },
+  segments: {
+    eyebrow: "Who it is for",
+    title: "Made for medical stores and hospital pharmacies",
+    retail: {
+      tag: "Retail medical stores",
+      t: "Neighbourhood and busy city stores",
+      d: "A website with your store photo, medicine search, licences and pharmacist, plus a counter QR poster for customers.",
+      points: ["Medicine catalogue with photos or packaging illustrations", "Licence and pharmacist pages", "Weekly stock publishing", "Counter QR poster"],
+      cta: "See the retail demo",
+      alt: "Shop front of a fictional medical store in Varanasi (illustrative photo)",
+    },
+    hospital: {
+      tag: "Hospital pharmacies",
+      t: "Inpatient and hospital pharmacies",
+      d: "A compact disclosure website with PTR, PTC and MRP for medicines, devices and consumables, and full publication history.",
+      points: ["PTR / PTC / MRP price table", "Hospital Pharmacy design", "Devices and consumables", "Publication history"],
+      cta: "See the hospital demo",
+      alt: "Fictional hospital pharmacy counter (illustrative photo)",
+    },
+    photoNote: "Illustrative photos",
+  },
+  previewBand: {
+    eyebrow: "Free personalised preview",
+    title: "See your own store on a website before you decide",
+    sub: "Type your store name and city, choose a design and colour, and see a complete website with your name on it, on desktop and phone. It takes under a minute and nothing is published.",
+    points: ["Your store name and city", "All four designs", "Desktop and phone view", "Nothing published, no payment"],
+    cta: "Create my free preview",
+    demo: "Sample preview — the store name below is an example",
+  },
+};
+
+const hi: typeof en = {
+  heroVisual: {
+    photoNote: "काल्पनिक स्टोर की उदाहरण फ़ोटो",
+    published: "स्टॉक आख़िरी बार प्रकाशित",
+    items: "आइटम सूची में",
+    available: "अभी उपलब्ध",
+    liveSite: "लाइव डेमो वेबसाइट",
+  },
+  showcase: {
+    eyebrow: "फार्मेसी वेबसाइट",
+    title: "पूरी वेबसाइट, जिसे ग्राहक सच में इस्तेमाल करें",
+    sub: "यह आरोग्य मेडिकल स्टोर की असली डेमो वेबसाइट है — वाराणसी की एक काल्पनिक फार्मेसी। फ्रेम के अंदर स्क्रॉल करके कंप्यूटर और फ़ोन पर हर हिस्सा देखें।",
+    desktop: "कंप्यूटर",
+    mobile: "फ़ोन",
+    frameLabel: "डेमो फार्मेसी वेबसाइट का पूरा पेज। आगे देखने के लिए स्क्रॉल करें।",
+    points: [
+      { t: "दवा खोज और कैटलॉग", d: "ब्रांड, जेनेरिक या निर्माता से खोजें। श्रेणी और उपलब्धता से फ़िल्टर करें।" },
+      { t: "लाइसेंस और फार्मासिस्ट", d: "लाइसेंस नंबर, वैधता और पंजीकृत फार्मासिस्ट की जानकारी अलग पेज पर।" },
+      { t: "स्टोर फ़ोटो और समय", d: "दुकान, काउंटर, खुलने का समय, रास्ता और संपर्क बटन।" },
+      { t: "हर पेज पर स्टॉक की तारीख", d: "ग्राहक हमेशा देखते हैं कि स्टॉक सूची आख़िरी बार कब प्रकाशित हुई।" },
+    ],
+    cta: "डेमो वेबसाइट खोलें",
+    catalogue: "दवाओं का कैटलॉग देखें",
+  },
+  dashboard: {
+    eyebrow: "मालिक का डैशबोर्ड",
+    title: "एक ही स्क्रीन से मिनटों में स्टॉक अपडेट",
+    sub: "डेमो मालिक खाते की असली स्क्रीन। दवा जोड़ें, मात्रा बदलें, Excel फ़ाइल इम्पोर्ट करें और प्रकाशित करें — वेबसाइट पर नई तारीख दिखने लगती है।",
+    demo: "काल्पनिक डेमो खाते की स्क्रीन",
+    steps: [
+      { k: "add", t: "दवा जोड़ें", d: "ब्रांड, जेनेरिक नाम, स्ट्रेंथ, पैक, MRP और Rx — एक ही फ़ॉर्म में।", img: "/marketing/screens/v3/dash-add-medicine.webp" },
+      { k: "qty", t: "मात्रा और उपलब्धता", d: "हर आइटम का स्टॉक, एक्सपायरी और उपलब्धता देखें और वहीं बदलें।", img: "/marketing/screens/v3/dash-medicines.webp" },
+      { k: "import", t: "Excel फ़ाइल इम्पोर्ट करें", d: "बिलिंग सॉफ्टवेयर का एक्सपोर्ट अपलोड करें। बदलाव से पहले हर पंक्ति जांचें।", img: "/marketing/screens/v3/dash-import.webp" },
+      { k: "publish", t: "स्टॉक सूची प्रकाशित करें", d: "एक पुष्टि से तारीख के साथ सूची वेबसाइट पर प्रकाशित हो जाती है।", img: "/marketing/screens/v3/dash-publish-dialog.webp" },
+      { k: "date", t: "आख़िरी प्रकाशन की तारीख", d: "डैशबोर्ड बताता है कि आपने कब प्रकाशित किया और अगला अपडेट कब है।", img: "/marketing/screens/v3/dash-overview.webp" },
+      { k: "design", t: "डिज़ाइन और स्टोर फ़ोटो", d: "डिज़ाइन चुनें, स्टोर फ़ोटो अपलोड करें और सेव करने से पहले वेबसाइट देखें।", img: "/marketing/screens/v3/dash-website.webp" },
+    ],
+  },
+  story: {
+    eyebrow: "काउंटर से फ़ोन तक",
+    title: "आपकी दुकान, आपका डैशबोर्ड और आपकी वेबसाइट — सब जुड़े हुए",
+    sub: "काउंटर पर सिर्फ़ एक छोटा QR स्टैंड जुड़ता है। काम डैशबोर्ड में होता है और ग्राहक नतीजा अपने फ़ोन पर देखते हैं।",
+    steps: [
+      { t: "आपका स्टोर वैसा ही रहे", d: "अपनी अलमारियां, बिलिंग सॉफ्टवेयर और काम का तरीका वही रखें।" },
+      { t: "डैशबोर्ड से अपडेट करें", d: "स्टॉक इम्पोर्ट या एडिट करें, फिर एक क्लिक में प्रकाशित करें।" },
+      { t: "वेबसाइट अपडेट हो जाती है", d: "दवाएं, कीमतें, उपलब्धता और प्रकाशन की तारीख लाइव हो जाती है।" },
+      { t: "ग्राहक काउंटर पर स्कैन करें", d: "QR स्टैंड किसी भी फ़ोन पर आपकी वेबसाइट खोलता है, कोई ऐप नहीं चाहिए।" },
+    ],
+    photoNote: "स्टोर और काउंटर की फ़ोटो काल्पनिक फार्मेसी के AI-निर्मित चित्र हैं। पोस्टर डेमो स्टोर का असली PharmaSetu पोस्टर है।",
+    poster: "सैंपल पोस्टर डाउनलोड करें (PDF)",
+  },
+  designs: {
+    eyebrow: "वेबसाइट डिज़ाइन",
+    title: "चार असली डिज़ाइन। जानकारी वही, अंदाज़ अलग।",
+    sub: "हर डिज़ाइन आज बना हुआ है और काम करता है। हर एक का अपना हेडर, हीरो, फ़ॉन्ट, कैटलॉग और फ़ुटर है। डेमो फार्मेसी पर कोई भी खोलकर देखें।",
+    open: "यह डिज़ाइन लाइव देखें",
+    all: "सभी डिज़ाइन की तुलना करें",
+    items: {
+      classic: { d: "जाना-पहचाना और गर्मजोशी भरा, फ्रेम में स्टोर फ़ोटो और सूची जैसे दवा कार्ड।", best: "मोहल्ले के मेडिकल स्टोर" },
+      modern: { d: "चमकीले कार्ड, श्रेणी टाइल और बड़े पैकेजिंग चित्रों वाली प्रोडक्ट पंक्तियां।", best: "व्यस्त रिटेल स्टोर" },
+      premium: { d: "पूरी चौड़ाई में स्टोर फ़ोटो, सेरिफ़ हेडिंग और खुला, शांत लेआउट।", best: "वेलनेस और प्रीमियम फार्मेसी" },
+      hospital: { d: "कॉम्पैक्ट, टेबल-आधारित लेआउट, मूल्य जानकारी एक क्लिक पर।", best: "हॉस्पिटल फार्मेसी" },
+    },
+  },
+  segments: {
+    eyebrow: "किसके लिए",
+    title: "मेडिकल स्टोर और हॉस्पिटल फार्मेसी के लिए बना",
+    retail: {
+      tag: "रिटेल मेडिकल स्टोर",
+      t: "मोहल्ले और शहर के व्यस्त स्टोर",
+      d: "स्टोर फ़ोटो, दवा खोज, लाइसेंस और फार्मासिस्ट वाली वेबसाइट, साथ में ग्राहकों के लिए काउंटर QR पोस्टर।",
+      points: ["फ़ोटो या पैकेजिंग चित्रों के साथ दवा कैटलॉग", "लाइसेंस और फार्मासिस्ट पेज", "हर हफ्ते स्टॉक प्रकाशन", "काउंटर QR पोस्टर"],
+      cta: "रिटेल डेमो देखें",
+      alt: "वाराणसी के एक काल्पनिक मेडिकल स्टोर की दुकान (उदाहरण फ़ोटो)",
+    },
+    hospital: {
+      tag: "हॉस्पिटल फार्मेसी",
+      t: "इनपेशेंट और हॉस्पिटल फार्मेसी",
+      d: "दवाओं, उपकरणों और कंज्यूमेबल्स के PTR, PTC और MRP के साथ कॉम्पैक्ट वेबसाइट और पूरी प्रकाशन हिस्ट्री।",
+      points: ["PTR / PTC / MRP मूल्य तालिका", "हॉस्पिटल फार्मेसी डिज़ाइन", "उपकरण और कंज्यूमेबल्स", "प्रकाशन हिस्ट्री"],
+      cta: "हॉस्पिटल डेमो देखें",
+      alt: "काल्पनिक हॉस्पिटल फार्मेसी काउंटर (उदाहरण फ़ोटो)",
+    },
+    photoNote: "उदाहरण फ़ोटो",
+  },
+  previewBand: {
+    eyebrow: "मुफ़्त पर्सनल प्रीव्यू",
+    title: "फ़ैसले से पहले अपने स्टोर की वेबसाइट देखें",
+    sub: "अपने स्टोर का नाम और शहर लिखें, डिज़ाइन और रंग चुनें — और अपने नाम के साथ पूरी वेबसाइट कंप्यूटर और फ़ोन पर देखें। एक मिनट से कम लगता है और कुछ भी प्रकाशित नहीं होता।",
+    points: ["आपके स्टोर का नाम और शहर", "चारों डिज़ाइन", "कंप्यूटर और फ़ोन व्यू", "कुछ प्रकाशित नहीं, कोई भुगतान नहीं"],
+    cta: "मेरा मुफ़्त प्रीव्यू बनाएं",
+    demo: "सैंपल प्रीव्यू — नीचे स्टोर का नाम केवल उदाहरण है",
+  },
+};
+
+export type HomeV3Copy = typeof en;
+export const homeV3Copy: Record<Lang, HomeV3Copy> = { en, hi };

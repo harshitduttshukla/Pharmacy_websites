@@ -29,6 +29,20 @@ export const AVAILABILITY_LABELS: Record<Availability, { en: string; hi: string 
 };
 
 export const ITEM_KINDS = ["MEDICINE", "DEVICE", "HEALTHCARE"] as const;
+
+/** Public website designs. All four share the same data and disclosures; only presentation differs. */
+export const THEME_KEYS = ["classic", "modern", "premium", "hospital"] as const;
+export type ThemeKey = (typeof THEME_KEYS)[number];
+export const THEME_LABELS: Record<ThemeKey, { en: string; hi: string }> = {
+  classic: { en: "Classic Pharmacy", hi: "क्लासिक फार्मेसी" },
+  modern: { en: "Modern Medical", hi: "मॉडर्न मेडिकल" },
+  premium: { en: "Premium Healthcare", hi: "प्रीमियम हेल्थकेयर" },
+  hospital: { en: "Hospital Pharmacy", hi: "हॉस्पिटल फार्मेसी" },
+};
+export function isThemeKey(v: unknown): v is ThemeKey {
+  return typeof v === "string" && (THEME_KEYS as readonly string[]).includes(v);
+}
+export const MAX_GALLERY_IMAGES = 8;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 export const ITEM_KIND_LABELS: Record<ItemKind, string> = {
   MEDICINE: "Medicine",
@@ -51,6 +65,15 @@ export const DOSAGE_FORMS = [
   "Sachet",
   "Solution",
   "Spray",
+  "Lotion",
+  "Shampoo",
+  "Soap",
+  "Balm",
+  "Oil",
+  "Paste",
+  "Lozenge",
+  "Liquid",
+  "Jelly",
   "Device",
   "Consumable",
   "Other",

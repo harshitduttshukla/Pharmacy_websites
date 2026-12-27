@@ -2,28 +2,29 @@ import { UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { breadcrumbJsonLd, JsonLd } from "@/components/pharmacy/json-ld";
-import { getDict } from "@/lib/i18n-server";
-import { getPharmacy, pharmacyMetadata } from "@/lib/pharmacy";
+import { siteHref } from "@/components/pharmacy/site/model";
+import { PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
+import { getPharmacy, loadSite, pharmacyMetadata } from "@/lib/pharmacy";
+import { cn } from "@/lib/utils";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPharmacy((await params).slug);
   return p ? pharmacyMetadata(p, { title: "Registered pharmacists", path: "/pharmacists" }) : {};
 }
 
-export default async function PharmacistsPage({ params }: Props) {
-  const { slug } = await params;
-  const p = await getPharmacy(slug);
-  if (!p) notFound();
-  const { t } = await getDict();
+export default async function PharmacistsPage({ params, searchParams }: Props) {
+  const site = await loadSite((await params).slug, (await searchParams).theme);
+  if (!site) notFound();
+  const { p, m, t } = site;
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
+    <SiteShell m={m} current="/pharmacists">
       <JsonLd data={breadcrumbJsonLd([{ name: p.name, url: p.publicUrl }, { name: t.pharmacists, url: `${p.publicUrl}/pharmacists` }])} />
-      <h1 className="text-2xl font-semibold text-[var(--brand-2)]">{t.appointedPharmacist}</h1>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <PageHead m={m} title={t.appointedPharmacist} crumbs={[{ href: siteHref(m), label: t.home }, { href: "#", label: t.pharmacists }]} />
+      <div className={cn("mx-auto grid max-w-6xl gap-4 px-4 py-8 md:grid-cols-2", m.theme === "premium" && "max-w-7xl px-5")}>
         {p.pharmacists.map((ph) => (
-          <article key={ph.registrationNumber} className="flex gap-5 rounded-xl border bg-white p-5" data-testid="pharmacist-card">
+          <article key={ph.registrationNumber} className={cn("flex gap-5", surface(m))} data-testid="pharmacist-card">
             {ph.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={ph.photoUrl} alt={ph.fullName} width={112} height={112} className="size-28 shrink-0 rounded-xl border object-cover" />
@@ -33,15 +34,17 @@ export default async function PharmacistsPage({ params }: Props) {
               </div>
             )}
             <div className="text-sm">
-              <h2 className="text-lg font-semibold text-slate-900">{ph.fullName}</h2>
+              {p.isDemo && <p className="mb-1 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">{t.demoProfile}</p>}
+              <h2 className={cn("text-lg font-semibold text-slate-900", m.theme === "premium" && "font-serif-premium text-2xl font-normal")}>{ph.fullName}</h2>
               <p className="mt-1 text-slate-600">{t.registrationNo}: <span className="font-mono font-medium text-slate-900">{ph.registrationNumber}</span></p>
               <p className="mt-1 text-slate-600">{t.council}: {ph.stateCouncil}</p>
               {ph.qualification && <p className="mt-1 text-slate-600">{t.qualification}: {ph.qualification}</p>}
+              {p.isDemo && <p className="mt-2 text-xs text-slate-600">{t.illustrationNoteAvatar}</p>}
             </div>
           </article>
         ))}
-        {p.pharmacists.length === 0 && <p className="rounded-xl border bg-white p-6 text-sm text-slate-600">—</p>}
+        {p.pharmacists.length === 0 && <p className={surface(m)}>—</p>}
       </div>
-    </div>
+    </SiteShell>
   );
 }

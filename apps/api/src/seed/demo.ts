@@ -5,7 +5,7 @@ import { storage } from "../lib/storage.js";
 import { hashPassword } from "../services/auth.service.js";
 import { toSnapshotItem } from "../services/publication.service.js";
 import { DEFAULT_CHECKLIST } from "../services/readiness.service.js";
-import { avatarSvg, coverSvg, logoSvg } from "./assets.js";
+import { aarogyaLogoSvg, avatarSvg, coverSvg, logoSvg } from "./assets.js";
 import { CATALOG, DEVICE_MAKERS, MANUFACTURERS, pct, rng, type CatalogItem } from "./catalog.js";
 
 const DAY = 86_400_000;
@@ -53,7 +53,7 @@ export async function seedBase(prisma: PrismaClient) {
 }
 
 // ── Demo tenants ───────────────────────────────────────────────────────────
-interface TenantSpec {
+export interface TenantSpec {
   slug: string;
   name: string;
   type: TenantType;
@@ -71,6 +71,13 @@ interface TenantSpec {
   about: string;
   aboutHi: string;
   phone: string;
+  city: string;
+  theme: "classic" | "modern" | "premium" | "hospital";
+  tagline: string;
+  taglineHi: string;
+  /** Static, AI-generated illustrative photographs shipped with the web app (public/images/pharmasetu). */
+  coverPhoto: string;
+  gallery: { file: string; caption: string; captionHi: string }[];
   items: CatalogItem[];
   /** Days ago for each historical publication (oldest first). The last one is the current public snapshot. */
   publicationsDaysAgo: number[];
@@ -81,15 +88,15 @@ interface TenantSpec {
 
 const HOSPITAL_CATEGORIES = new Set(["Antibiotics", "First Aid", "Medical Devices", "Respiratory Care", "Heart & Blood Pressure"]);
 
-function specs(): TenantSpec[] {
+export function demoSpecs(): TenantSpec[] {
   return [
     {
       slug: "aarogya-medical-store",
       name: "Aarogya Medical Store",
       type: "RETAIL",
       initials: "AMS",
-      primary: "#087F72",
-      secondary: "#123047",
+      primary: "#0E5A52",
+      secondary: "#1F2D2A",
       seed: 20261001,
       ownerKey: "owner",
       licences: [
@@ -97,13 +104,23 @@ function specs(): TenantSpec[] {
         { licenceType: "FORM_21", licenceNumber: "DEMO-UP-21-0001" },
       ],
       pharmacist: { fullName: "Demo Pharmacist A", registrationNumber: "DEMO-PHARM-0001", qualification: "D.Pharm (demo record)", variant: "a" },
-      heroHeading: "Your neighbourhood pharmacy in Lucknow",
-      heroHeadingHi: "लखनऊ में आपकी पड़ोस की फार्मेसी",
-      heroDescription: "Check our licence details, registered pharmacist and the latest published medicine stock before you visit.",
-      heroDescriptionHi: "आने से पहले हमारे लाइसेंस, पंजीकृत फार्मासिस्ट और नवीनतम प्रकाशित दवा स्टॉक की जानकारी देखें।",
+      heroHeading: "Your neighbourhood pharmacy near the ghats",
+      heroHeadingHi: "घाटों के पास, आपकी अपनी पड़ोस की फार्मेसी",
+      heroDescription: "Check which medicines we have, our licence details and our registered pharmacist before you visit. Our stock list is published every week.",
+      heroDescriptionHi: "आने से पहले देखें कि कौन-सी दवाएं उपलब्ध हैं, हमारा लाइसेंस और हमारे पंजीकृत फार्मासिस्ट। हमारी स्टॉक सूची हर हफ़्ते प्रकाशित होती है।",
       about: "Aarogya Medical Store is a FICTIONAL demonstration pharmacy created to showcase the PharmaSetu platform. It does not exist, and its licences, pharmacist, address, prices and stock are invented.",
       aboutHi: "आरोग्य मेडिकल स्टोर PharmaSetu प्लेटफ़ॉर्म दिखाने के लिए बनाई गई एक काल्पनिक डेमो फार्मेसी है। इसके लाइसेंस, फार्मासिस्ट, पता, मूल्य और स्टॉक सभी काल्पनिक हैं।",
       phone: "+91 90000 00001",
+      city: "Varanasi",
+      theme: "classic",
+      tagline: "Medicines and everyday healthcare · Varanasi",
+      taglineHi: "दवाइयां और रोज़मर्रा की स्वास्थ्य ज़रूरतें · वाराणसी",
+      coverPhoto: "/images/pharmasetu/storefront-varanasi.webp",
+      gallery: [
+        { file: "store-interior.webp", caption: "Inside the store", captionHi: "दुकान के अंदर" },
+        { file: "shelves-closeup.webp", caption: "Medicine shelves", captionHi: "दवाओं की अलमारियां" },
+        { file: "storefront-varanasi.webp", caption: "Shop front", captionHi: "दुकान का सामने का हिस्सा" },
+      ],
       items: CATALOG.filter((i) => !i.hospitalOnly),
       publicationsDaysAgo: [24, 17, 10, 3],
       showStockQuantity: true,
@@ -128,6 +145,12 @@ function specs(): TenantSpec[] {
       about: "CityCare Hospital Pharmacy is a FICTIONAL demonstration hospital pharmacy for the PharmaSetu platform. All names, licence numbers, prices and stock shown are invented.",
       aboutHi: "सिटीकेयर हॉस्पिटल फार्मेसी PharmaSetu प्लेटफ़ॉर्म की एक काल्पनिक डेमो अस्पताल फार्मेसी है। दिखाए गए सभी नाम, लाइसेंस नंबर, मूल्य और स्टॉक काल्पनिक हैं।",
       phone: "+91 90000 00002",
+      city: "Lucknow",
+      theme: "hospital",
+      tagline: "Inpatient pharmacy · price and stock disclosure",
+      taglineHi: "इनपेशेंट फार्मेसी · मूल्य और स्टॉक प्रकटीकरण",
+      coverPhoto: "/images/pharmasetu/hospital-pharmacy.webp",
+      gallery: [{ file: "hospital-pharmacy.webp", caption: "Dispensing counter", captionHi: "दवा वितरण काउंटर" }],
       items: CATALOG.filter((i) => i.hospitalOnly || i.hospitalToo || HOSPITAL_CATEGORIES.has(i.category)),
       publicationsDaysAgo: [22, 15, 8],
       showStockQuantity: false,
@@ -188,7 +211,7 @@ export async function seedDemo(prisma: PrismaClient, opts: { reset?: boolean; no
   }
 
   const summary: Record<string, number> = {};
-  for (const spec of specs()) {
+  for (const spec of demoSpecs()) {
     const r = rng(spec.seed);
     const firstPubAt = new Date(now.getTime() - spec.publicationsDaysAgo[0]! * DAY - 3 * 3600_000);
     const lastPubAt = new Date(now.getTime() - spec.publicationsDaysAgo[spec.publicationsDaysAgo.length - 1]! * DAY - 8 * 3600_000);
@@ -201,7 +224,7 @@ export async function seedDemo(prisma: PrismaClient, opts: { reset?: boolean; no
 
     // Assets
     const base = `public/demo/${spec.slug}`;
-    await storage.put(`${base}/logo.svg`, Buffer.from(logoSvg(spec.initials, spec.primary, spec.secondary)), "image/svg+xml");
+    await storage.put(`${base}/logo.svg`, Buffer.from(spec.hospital ? logoSvg(spec.initials, spec.primary, spec.secondary) : aarogyaLogoSvg()), "image/svg+xml");
     await storage.put(`${base}/cover.svg`, Buffer.from(coverSvg(spec.primary, spec.secondary)), "image/svg+xml");
     await storage.put(
       `${base}/pharmacist.svg`,
@@ -214,16 +237,16 @@ export async function seedDemo(prisma: PrismaClient, opts: { reset?: boolean; no
         tenantId,
         legalName: spec.name,
         licenceHolderName: "Demo Pharmacy Owner",
-        addressLine1: spec.hospital ? "Block C, Demo Hospital Campus (fictional address)" : "12, Demo Market Road (fictional address)",
-        addressLine2: spec.hospital ? "Sample Nagar" : "Sample Colony",
-        city: "Lucknow",
-        district: "Lucknow",
+        addressLine1: spec.hospital ? "Block C, Demo Hospital Campus (fictional address)" : "Shop 12, Demo Ghat Road (fictional address)",
+        addressLine2: spec.hospital ? "Sample Nagar" : "Sample Mohalla",
+        city: spec.city,
+        district: spec.city,
         state: "Uttar Pradesh",
-        pincode: spec.hospital ? "226098" : "226099",
+        pincode: spec.hospital ? "226098" : "221099",
         phone: spec.phone,
         email: spec.hospital ? "pharmacy@citycare.example" : "contact@aarogya.example",
         whatsapp: spec.phone,
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lucknow%2C%20Uttar%20Pradesh",
+        mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spec.city}, Uttar Pradesh`)}`,
         about: spec.about,
         aboutHi: spec.aboutHi,
         openingHours: spec.hospital
@@ -248,9 +271,13 @@ export async function seedDemo(prisma: PrismaClient, opts: { reset?: boolean; no
         heroHeadingHi: spec.heroHeadingHi,
         heroDescription: spec.heroDescription,
         heroDescriptionHi: spec.heroDescriptionHi,
-        coverImageUrl: storage.publicUrl(`${base}/cover.svg`),
+        coverImageUrl: spec.coverPhoto,
+        theme: spec.theme,
+        tagline: spec.tagline,
+        taglineHi: spec.taglineHi,
+        gallery: spec.gallery.map((g, i) => ({ id: `demo-${i + 1}`, url: `/images/pharmasetu/${g.file}`, caption: `${g.caption} (illustrative photo)`, captionHi: `${g.captionHi} (उदाहरण फ़ोटो)` })),
         seoTitle: `${spec.name} — Licence, Pharmacist & Medicine Stock (Demo)`,
-        seoDescription: `Fictional demo pharmacy in Lucknow showing licence details, registered pharmacist and weekly medicine stock on PharmaSetu.`,
+        seoDescription: `Fictional demo pharmacy in ${spec.city} showing licence details, registered pharmacist and weekly medicine stock on PharmaSetu.`,
         isPublished: true,
         allowIndexing: false,
         publishedAt: createdAt,
@@ -266,7 +293,7 @@ export async function seedDemo(prisma: PrismaClient, opts: { reset?: boolean; no
           issuingAuthority: "Licensing Authority (fictional demo entry)",
           issueDate: new Date("2024-04-01"),
           validUntil: new Date("2029-03-31"),
-          premisesAddress: `${spec.hospital ? "Block C, Demo Hospital Campus, Sample Nagar" : "12, Demo Market Road, Sample Colony"}, Lucknow, Uttar Pradesh (fictional address)`,
+          premisesAddress: `${spec.hospital ? "Block C, Demo Hospital Campus, Sample Nagar" : "Shop 12, Demo Ghat Road, Sample Mohalla"}, ${spec.city}, Uttar Pradesh (fictional address)`,
           isPublic: true,
         },
       });

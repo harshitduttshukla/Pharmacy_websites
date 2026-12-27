@@ -1,6 +1,7 @@
 import {
   AVAILABILITY,
   computeFreshness,
+  isThemeKey,
   ITEM_KINDS,
   leadSchema,
   type OpeningHours,
@@ -20,6 +21,7 @@ import { leadLimiter } from "../middleware/security.js";
 import { publicationMeta } from "../services/publication.service.js";
 import { licenceTypeLabel } from "../services/platform.service.js";
 import { posterPdf } from "../services/qr.service.js";
+import { readGallery } from "../services/gallery.js";
 import { ensureTenantSettings, publicUrlFor } from "../services/tenant-context.js";
 
 export const publicRouter = Router();
@@ -111,6 +113,10 @@ publicRouter.get("/pharmacies/:slug", async (req, res) => {
       heroDescription: w.heroDescription,
       heroDescriptionHi: w.heroDescriptionHi,
       coverImageUrl: w.coverImageUrl,
+      theme: isThemeKey(w.theme) ? w.theme : "classic",
+      tagline: w.tagline,
+      taglineHi: w.taglineHi,
+      gallery: readGallery(w.gallery),
       seoTitle: w.seoTitle,
       seoDescription: w.seoDescription,
     },
@@ -206,7 +212,20 @@ publicRouter.get("/pharmacies/:slug/medicines/:medicineSlug", async (req, res) =
         take: 6,
       })
     : [];
-  res.json({ item: toPublicMedicine(item, latest), related: related.map((r) => toPublicMedicine(r, latest)), publication: publicationMeta(latest) });
+  // Other items from the same category, so every product page can suggest something (no medical recommendation implied).
+  const sameCategory = item.categorySlug
+    ? await prisma.stockPublicationItem.findMany({
+        where: { publicationId: latest.id, categorySlug: item.categorySlug, NOT: { id: { in: [item.id, ...related.map((r) => r.id)] } }, availability: { not: "OUT_OF_STOCK" } },
+        orderBy: { brandName: "asc" },
+        take: 8,
+      })
+    : [];
+  res.json({
+    item: toPublicMedicine(item, latest),
+    related: related.map((r) => toPublicMedicine(r, latest)),
+    sameCategory: sameCategory.map((r) => toPublicMedicine(r, latest)),
+    publication: publicationMeta(latest),
+  });
 });
 
 publicRouter.get("/pharmacies/:slug/price-list", async (req, res) => {

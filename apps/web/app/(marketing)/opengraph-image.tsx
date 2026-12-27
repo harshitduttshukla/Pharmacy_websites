@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "PharmaSetu — Your medical store. Now online.";
+export const alt = "PharmaSetu — Your pharmacy deserves its own website.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,8 +22,8 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>Your medical store.</div>
-          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, color: "#C9F36B" }}>Now online.</div>
+          <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>Your pharmacy deserves</div>
+          <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, color: "#C9F36B" }}>its own website.</div>
           <div style={{ marginTop: 28, fontSize: 30, color: "rgba(255,255,255,0.75)" }}>Pharmacy website · Weekly stock list · Counter QR code</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "rgba(255,255,255,0.6)" }}>

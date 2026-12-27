@@ -14,6 +14,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma migrate reset --force",
     "demo:reset": "tsx prisma/seed.ts --reset",
+    "demo:upgrade-v3": "tsx prisma/upgrade-demo-v3.ts",
     "samples": "tsx scripts/generate-samples.ts",
     "test": "vitest run",
     "admin:create": "tsx prisma/create-admin.ts"

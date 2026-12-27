@@ -53,3 +53,20 @@ export function avatarSvg(skin: string, hair: string, coat: string, accent: stri
   <path d="M62 170c10 10 20 14 24 14" stroke="#64748b" stroke-width="3" fill="none"/><circle cx="62" cy="168" r="6" fill="#64748b"/>
 </svg>`;
 }
+
+/**
+ * Aarogya Medical Store (fictional) — original mark: a marigold sun rising over three ghat steps, with a leaf.
+ * Deliberately avoids crosses and any red-cross-like symbol.
+ */
+export function aarogyaLogoSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <rect width="120" height="120" rx="30" fill="#0E5A52"/>
+  <circle cx="60" cy="66" r="27" fill="#E8A33D"/>
+  <rect x="20" y="66" width="80" height="40" fill="#0E5A52"/>
+  <path d="M24 70h72v9H24z" fill="#F4E9D8"/>
+  <path d="M32 82h56v9H32z" fill="#F4E9D8" opacity=".85"/>
+  <path d="M40 94h40v9H40z" fill="#F4E9D8" opacity=".7"/>
+  <path d="M61 22c10 4 15 13 12 24-9-2-15-9-15-17 0-3 1-5 3-7z" fill="#9BD3B5"/>
+  <path d="M61 25c3 8 4 14 4 20" stroke="#0E5A52" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+}

@@ -41,7 +41,7 @@ export function toSnapshotItem(
   };
 }
 
-async function loadDraft(db: Tx | typeof prisma, tenantId: string) {
+export async function loadDraft(db: Tx | typeof prisma, tenantId: string) {
   const tenant = await db.tenant.findUniqueOrThrow({ where: { id: tenantId } });
   const settings = await ensureTenantSettings(tenantId, db);
   const flags = disclosureFlags(tenant.type, settings);
@@ -54,7 +54,7 @@ async function loadDraft(db: Tx | typeof prisma, tenantId: string) {
   return { tenant, settings, flags, items };
 }
 
-function counts(items: { availability: string }[]) {
+export function counts(items: { availability: string }[]) {
   return {
     itemCount: items.length,
     inStockCount: items.filter((i) => i.availability === "IN_STOCK").length,

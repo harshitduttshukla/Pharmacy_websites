@@ -507,6 +507,12 @@ model WebsiteSettings {
   heroDescription   String?
   heroDescriptionHi String?
   coverImageUrl     String?
+  /// Public website design: classic | modern | premium | hospital (validated by the shared THEME_KEYS).
+  theme             String    @default("classic")
+  tagline           String?
+  taglineHi         String?
+  /// Store photographs: [{ id, url, caption, captionHi }] (max 8). URLs point to public storage only.
+  gallery           Json      @default("[]")
   seoTitle          String?
   seoDescription    String?
   isPublished       Boolean   @default(false)

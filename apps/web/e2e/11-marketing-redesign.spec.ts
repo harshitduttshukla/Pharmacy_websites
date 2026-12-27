@@ -53,7 +53,7 @@ test.describe("11. marketing redesign", () => {
   test("language switch shows the Hindi site and back", async ({ page }) => {
     await page.goto("/");
     await page.locator("header").getByRole("button", { name: "हिंदी" }).click();
-    await expect(page.getByTestId("hero-title")).toContainText("आपका मेडिकल स्टोर");
+    await expect(page.getByTestId("hero-title")).toContainText("अब हर मेडिकल स्टोर की अपनी वेबसाइट");
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
     await page.goto("/faq");
     await expect(page.getByTestId("faq-list")).toContainText("क्या मेडिकल स्टोर के लिए वेबसाइट जरूरी है?");
@@ -61,11 +61,13 @@ test.describe("11. marketing redesign", () => {
     await expect(page.getByTestId("faq-list")).toContainText("Does a medical store need a website?");
   });
 
-  test("website designs gallery labels previews honestly and links to the preview generator", async ({ page }) => {
+  test("website designs gallery shows four live designs with real screenshots and links to the preview generator", async ({ page }) => {
     await page.goto("/website-designs");
-    for (const key of ["classic", "modern", "premium", "hospital"]) await expect(page.getByTestId(`design-card-${key}`)).toBeVisible();
-    await expect(page.getByTestId("design-card-classic")).toContainText("Available now");
-    for (const key of ["modern", "premium", "hospital"]) await expect(page.getByTestId(`design-card-${key}`)).toContainText("Design preview");
+    for (const key of ["classic", "modern", "premium", "hospital"]) {
+      await expect(page.getByTestId(`design-card-${key}`)).toContainText("Available now");
+      await expect(page.getByTestId(`design-card-${key}`).locator(`img[src*="theme-${key}"]`).first()).toBeVisible();
+    }
+    await expect(page.getByTestId("design-live-modern")).toHaveAttribute("href", `/p/${RETAIL}?theme=modern`);
     await page.getByTestId("design-select-modern").click();
     await expect(page).toHaveURL(/create-preview\?design=modern&select=1/);
     await expect(page.getByTestId("contact-form")).toBeVisible();
@@ -77,9 +79,14 @@ test.describe("11. marketing redesign", () => {
     await page.locator("#pv-city").fill("Kanpur");
     const preview = page.getByTestId("live-preview");
     await expect(preview).toContainText("E2E Preview Medical Store");
-    await expect(page.getByTestId("preview-temporary")).toBeVisible();
+    await expect(page.getByTestId("preview-temporary")).toContainText("Sample preview");
     await page.getByTestId("design-premium").check({ force: true });
-    await expect(preview).toContainText("Design preview");
+    await expect(preview).toContainText("Premium Healthcare");
+    // The frame renders the real Premium theme with the visitor's store name, labelled as a demo.
+    const frame = page.frameLocator('[data-testid="preview-frame"]');
+    await expect(frame.locator('[data-testid="pharmacy-site"]')).toHaveAttribute("data-theme", "premium");
+    await expect(frame.locator("header")).toContainText("E2E Preview Medical Store");
+    await expect(frame.getByTestId("demo-banner")).toBeVisible();
     await page.getByTestId("device-mobile").click();
     await expect(page.getByTestId("device-mobile")).toHaveAttribute("aria-pressed", "true");
     await page.getByTestId("preview-cta").click();
@@ -121,20 +128,21 @@ test.describe("11. marketing redesign", () => {
     await expect(page.getByTestId("sample-import")).toContainText("MRP is not a number");
   });
 
-  test("QR section has a real QR, the sample poster downloads, and the tour switches tabs", async ({ page, request }) => {
+  test("story section shows the counter QR poster, the sample poster downloads, and the dashboard showcase switches screens", async ({ page, request }) => {
     await page.goto("/");
-    await expect(page.getByTestId("qr-standee").locator("svg path").first()).toBeAttached();
+    await expect(page.getByTestId("story-steps").locator("li")).toHaveCount(4);
+    await expect(page.getByTestId("qr-standee")).toBeVisible();
     const poster = await request.get(`/api/public/pharmacies/${RETAIL}/sample-poster.pdf`);
     expect(poster.status()).toBe(200);
     expect((await poster.body()).subarray(0, 4).toString()).toBe("%PDF");
     await expect(page.getByTestId("download-sample-poster")).toHaveAttribute("href", `/api/public/pharmacies/${RETAIL}/sample-poster.pdf`);
 
-    const tabs = page.getByTestId("product-tour-tabs");
-    await tabs.getByRole("tab", { name: /QR poster/ }).click();
-    await expect(tabs.getByRole("tab", { name: /QR poster/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByTestId("tour-cta")).toHaveAttribute("href", /sample-poster\.pdf$/);
+    const tabs = page.getByTestId("dashboard-showcase");
+    await tabs.getByRole("tab", { name: /Import your Excel file/ }).click();
+    await expect(tabs.getByRole("tab", { name: /Import your Excel file/ })).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.getByRole("tabpanel").locator("img")).toHaveAttribute("src", /dash-import/);
     await page.keyboard.press("ArrowDown");
-    await expect(tabs.getByRole("tab", { name: /Hospital pharmacy/ })).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.getByRole("tab", { name: /Publish the stock list/ })).toHaveAttribute("aria-selected", "true");
   });
 
   test("WhatsApp buttons stay hidden without a configured business number", async ({ page }) => {

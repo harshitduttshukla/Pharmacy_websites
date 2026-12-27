@@ -2,14 +2,16 @@ import { expect, test } from "@playwright/test";
 
 test("1. visitor browses the marketing site, pricing and regulatory notes, and requests a callback", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("hero-title")).toContainText("Your medical store.");
+  await expect(page.getByTestId("hero-title")).toContainText("Your pharmacy deserves its own website.");
   await expect(page.getByTestId("hero-primary")).toHaveAttribute("href", "/create-preview");
-  await expect(page.getByTestId("hero-secondary")).toHaveAttribute("href", "/demo");
+  await expect(page.getByTestId("hero-secondary")).toHaveAttribute("href", "/p/aarogya-medical-store");
 
   await page.goto("/pricing");
-  await expect(page.getByTestId("pricing-plans")).toContainText("₹1,499");
-  await expect(page.getByTestId("pricing-plans")).toContainText("₹2,499");
-  await expect(page.getByTestId("pricing-plans")).toContainText("₹5,999");
+  await expect(page.getByTestId("plan-price-retail-starter")).toHaveText("₹999");
+  await expect(page.getByTestId("plan-price-retail-pro")).toHaveText("₹1,999");
+  await expect(page.getByTestId("plan-price-hospital")).toHaveText("₹2,999");
+  for (const fee of ["₹1,999", "₹2,999", "₹4,999"]) await expect(page.getByTestId("pricing-plans")).toContainText(`${fee} one-time setup fee`);
+  await expect(page.getByTestId("pricing-preview-notice")).toContainText(/proposed/i);
   // Until the business approves prices they are labelled as preview pricing.
   await expect(page.getByTestId("pricing-preview-notice")).toBeVisible();
   await expect(page.getByTestId("pricing-compare")).toBeVisible();

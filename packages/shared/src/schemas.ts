@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ALL_PERMISSIONS, AVAILABILITY, DOSAGE_FORMS, ITEM_KINDS, TENANT_TYPES } from "./constants.js";
+import { ALL_PERMISSIONS, AVAILABILITY, DOSAGE_FORMS, ITEM_KINDS, TENANT_TYPES, THEME_KEYS } from "./constants.js";
 
 /** Money: non-negative, max 2 decimals, max ₹99,999,999.99. Kept as a string to avoid float drift. */
 export const moneyString = z
@@ -195,6 +195,7 @@ export const photoConsentSchema = z.object({
 });
 
 // ── Website / settings ──────────────────────────────────────────────────────
+export const galleryCaptionSchema = z.object({ caption: optionalText(90), captionHi: optionalText(90) });
 export const websiteSettingsSchema = z.object({
   primaryColor: hexColor.default("#087F72"),
   secondaryColor: hexColor.default("#123047"),
@@ -202,6 +203,9 @@ export const websiteSettingsSchema = z.object({
   heroHeadingHi: optionalText(120),
   heroDescription: optionalText(400),
   heroDescriptionHi: optionalText(400),
+  theme: z.enum(THEME_KEYS).default("classic"),
+  tagline: optionalText(90),
+  taglineHi: optionalText(90),
   seoTitle: optionalText(70),
   seoDescription: optionalText(170),
   isPublished: z.boolean().default(false),
@@ -259,6 +263,11 @@ export const tenantCreateSchema = z.object({
   ownerEmail: z.string().trim().toLowerCase().email(),
   ownerPassword: passwordPolicy,
   planKey: z.string().optional(),
+  /** Website design to start with, e.g. the one chosen in a marketing-site preview. */
+  theme: z.enum(THEME_KEYS).optional(),
+  primaryColor: hexColor.optional(),
+  /** Lead this pharmacy was created from; the lead is marked converted. */
+  leadId: z.string().trim().max(40).optional(),
 });
 
 export const tenantUpdateSchema = z.object({

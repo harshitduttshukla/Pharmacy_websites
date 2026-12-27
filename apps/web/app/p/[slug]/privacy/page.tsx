@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDict } from "@/lib/i18n-server";
-import { getPharmacy, pharmacyMetadata } from "@/lib/pharmacy";
+import { siteHref } from "@/components/pharmacy/site/model";
+import { PageHead, SiteShell, surface } from "@/components/pharmacy/site/shell";
+import { getPharmacy, loadSite, pharmacyMetadata } from "@/lib/pharmacy";
+import { cn } from "@/lib/utils";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPharmacy((await params).slug);
   return p ? pharmacyMetadata(p, { title: "Privacy", path: "/privacy" }) : {};
 }
 
-export default async function PrivacyPage({ params }: Props) {
-  const { slug } = await params;
-  const p = await getPharmacy(slug);
-  if (!p) notFound();
-  const { lang } = await getDict();
+export default async function PrivacyPage({ params, searchParams }: Props) {
+  const site = await loadSite((await params).slug, (await searchParams).theme);
+  if (!site) notFound();
+  const { p, m, t, lang } = site;
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-semibold text-[var(--brand-2)]">{lang === "hi" ? "गोपनीयता सूचना" : "Privacy notice"}</h1>
-      <div className="mt-6 space-y-4 rounded-xl border bg-white p-6 text-sm leading-relaxed text-slate-700">
+    <SiteShell m={m} current="/privacy">
+      <PageHead m={m} title={lang === "hi" ? "गोपनीयता सूचना" : "Privacy notice"} crumbs={[{ href: siteHref(m), label: t.home }, { href: "#", label: lang === "hi" ? "गोपनीयता" : "Privacy" }]} />
+      <div className={cn("mx-auto max-w-3xl space-y-4 px-4 py-8 text-sm leading-relaxed text-slate-700")}>
+      <div className={cn("space-y-4", surface(m))}>
         {lang === "hi" ? (
           <>
             <p>यह वेबसाइट {p.name} द्वारा फार्मेसी लाइसेंस, फार्मासिस्ट और दवा स्टॉक की सार्वजनिक जानकारी दिखाने के लिए संचालित की जाती है।</p>
@@ -35,6 +37,7 @@ export default async function PrivacyPage({ params }: Props) {
           </>
         )}
       </div>
-    </div>
+      </div>
+    </SiteShell>
   );
 }

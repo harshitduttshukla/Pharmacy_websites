@@ -14,12 +14,14 @@ if (existsSync(rootEnv)) {
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:4400";
 
-const securityHeaders = [
+const baseHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
+const securityHeaders = [...baseHeaders, { key: "X-Frame-Options", value: "DENY" }];
+// Public pharmacy pages may be framed by this same origin only (the dashboard's design preview).
+const pharmacyHeaders = [...baseHeaders, { key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "Content-Security-Policy", value: "frame-ancestors 'self'" }];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -48,7 +50,9 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
+      { source: "/((?!p/|preview-frame).*)", headers: securityHeaders },
+      { source: "/p/:path*", headers: pharmacyHeaders },
+      { source: "/preview-frame", headers: [...pharmacyHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Font files carry a version in their name (…-v1.woff2): rename them when they change.
       { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/(dashboard|admin|login)(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },

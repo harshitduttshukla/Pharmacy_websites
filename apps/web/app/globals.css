@@ -244,3 +244,12 @@
 html:not(:lang(hi)) .font-deva-sys {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+
+/* Premium pharmacy theme serif (Fraunces, OFL). Falls back to Georgia; Hindi keeps Noto Sans Devanagari. */
+.font-serif-premium {
+  font-family: var(--font-fraunces), Georgia, "Noto Sans Devanagari", serif;
+  letter-spacing: -0.01em;
+}
+:lang(hi) .font-serif-premium {
+  letter-spacing: 0;
+}

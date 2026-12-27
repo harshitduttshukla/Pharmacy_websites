@@ -107,19 +107,26 @@ adminRouter.post("/tenants", async (req, res) => {
   const ownerRole = await prisma.role.findUniqueOrThrow({ where: { key: "OWNER" } });
   const plan = data.planKey ? await prisma.subscriptionPlan.findUnique({ where: { key: data.planKey } }) : null;
   if (data.planKey && !plan) throw badRequest("Unknown plan");
+  const lead = data.leadId ? await prisma.leadRequest.findUnique({ where: { id: data.leadId } }) : null;
+  if (data.leadId && !lead) throw badRequest("Lead not found");
+  if (lead?.status === "CONVERTED") throw conflict("This lead has already been converted into a pharmacy");
   const passwordHash = await hashPassword(data.ownerPassword);
 
   const tenant = await prisma.$transaction(async (tx) => {
     const t = await tx.tenant.create({ data: { name: data.name, slug: data.slug, type: data.type, status: "ONBOARDING" } });
     await tx.pharmacyProfile.create({ data: { tenantId: t.id, legalName: data.name, city: data.city, state: "Uttar Pradesh" } });
     await tx.tenantSettings.create({ data: { tenantId: t.id, hospitalDisclosureEnabled: isHospitalType(data.type) } });
-    await tx.websiteSettings.create({ data: { tenantId: t.id } });
+    await tx.websiteSettings.create({ data: { tenantId: t.id, ...(data.theme ? { theme: data.theme } : {}), ...(data.primaryColor ? { primaryColor: data.primaryColor } : {}) } });
     const user = existingUser ?? (await tx.user.create({ data: { email: data.ownerEmail, name: data.ownerName, passwordHash } }));
     await tx.tenantMembership.create({ data: { tenantId: t.id, userId: user.id, roleId: ownerRole.id } });
     if (plan) {
       await tx.subscription.create({ data: { tenantId: t.id, planId: plan.id, status: "TRIAL", endsAt: new Date(Date.now() + 30 * DAY), graceEndsAt: new Date(Date.now() + 45 * DAY), notes: "30-day trial created by platform admin" } });
     }
-    await auditReq(req, { tenantId: t.id, action: "admin.tenant_created", entityType: "Tenant", entityId: t.id, summary: `Pharmacy "${t.name}" created with owner ${data.ownerEmail}` }, tx);
+    if (lead) {
+      const details = lead.details && typeof lead.details === "object" && !Array.isArray(lead.details) ? (lead.details as Record<string, unknown>) : {};
+      await tx.leadRequest.update({ where: { id: lead.id }, data: { status: "CONVERTED", details: { ...details, convertedTenantId: t.id } } });
+    }
+    await auditReq(req, { tenantId: t.id, action: "admin.tenant_created", entityType: "Tenant", entityId: t.id, summary: `Pharmacy "${t.name}" created with owner ${data.ownerEmail}${lead ? " from a marketing lead" : ""}` }, tx);
     return t;
   });
   res.status(201).json({ id: tenant.id, slug: tenant.slug, ownerExisted: Boolean(existingUser) });
@@ -304,7 +311,7 @@ adminRouter.get("/leads", async (_req, res) => {
 });
 
 adminRouter.post("/leads/:id/status", async (req, res) => {
-  const { status } = parse(z.object({ status: z.enum(["NEW", "CONTACTED", "CLOSED"]) }), req.body);
+  const { status } = parse(z.object({ status: z.enum(["NEW", "CONTACTED", "CLOSED", "CONVERTED"]) }), req.body);
   await prisma.leadRequest.update({ where: { id: String(req.params.id) }, data: { status } });
   res.json({ ok: true });
 });

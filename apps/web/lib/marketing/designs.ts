@@ -1,9 +1,6 @@
 /**
- * Website designs shown on the marketing site.
- *
- * Only "classic" is the layout that the live public pharmacy site (/p/[slug]) uses today. The other designs
- * are rendered previews of planned layouts and are always labelled "Design preview" — selecting one records
- * the customer's preference in their preview request; it does not change a live website.
+ * Website designs shown on the marketing site. All four are real themes of the public pharmacy website
+ * (/p/[slug]); a pharmacy selects one in its dashboard (WebsiteSettings.theme).
  */
 export type DesignKey = "classic" | "modern" | "premium" | "hospital";
 type Bi = { en: string; hi: string };
@@ -24,30 +21,30 @@ export const DESIGNS: DesignDef[] = [
     desc: { en: "A clear, trusted layout with your store details up front and the stock list one tap away.", hi: "साफ़ और भरोसेमंद लेआउट — स्टोर की जानकारी सबसे ऊपर और स्टॉक सूची एक टैप पर।" },
     bestFor: { en: "Neighbourhood medical stores", hi: "मोहल्ले के मेडिकल स्टोर" },
     live: true,
-    defaultColor: "#075E45",
+    defaultColor: "#0E5A52",
   },
   {
     key: "modern",
     name: { en: "Modern Medical", hi: "मॉडर्न मेडिकल" },
     desc: { en: "Search-first and airy, with category chips and medicine cards that feel like an app.", hi: "सर्च पहले, खुला डिज़ाइन — कैटेगरी चिप्स और ऐप जैसे दवा कार्ड।" },
     bestFor: { en: "Busy stores with a large range", hi: "बड़ी रेंज वाले व्यस्त स्टोर" },
-    live: false,
+    live: true,
     defaultColor: "#0F766E",
   },
   {
     key: "premium",
     name: { en: "Premium Healthcare", hi: "प्रीमियम हेल्थकेयर" },
-    desc: { en: "A darker, elegant look for wellness stores and pharmacies that want to stand out.", hi: "वेलनेस स्टोर और अलग दिखना चाहने वाली फार्मेसी के लिए गहरा, शानदार लुक।" },
+    desc: { en: "Full-width store photo, serif headings and an editorial, spacious layout for pharmacies that want to stand out.", hi: "पूरी चौड़ाई में स्टोर फ़ोटो, सेरिफ़ हेडिंग और खुला लेआउट — अलग दिखना चाहने वाली फार्मेसी के लिए।" },
     bestFor: { en: "Premium and wellness pharmacies", hi: "प्रीमियम और वेलनेस फार्मेसी" },
-    live: false,
+    live: true,
     defaultColor: "#1E3A5F",
   },
   {
     key: "hospital",
     name: { en: "Hospital Pharmacy", hi: "हॉस्पिटल फार्मेसी" },
-    desc: { en: "Structured and table-led, with PTR / PTC prices, devices and a 24-hour information bar.", hi: "टेबल वाला व्यवस्थित डिज़ाइन — PTR / PTC कीमतें, उपकरण और 24 घंटे की जानकारी पट्टी।" },
+    desc: { en: "Compact and table-led, with PTR / PTC prices, devices and the price disclosure one click away.", hi: "कॉम्पैक्ट, टेबल वाला डिज़ाइन — PTR / PTC कीमतें, उपकरण और मूल्य जानकारी एक क्लिक पर।" },
     bestFor: { en: "Hospital and inpatient pharmacies", hi: "हॉस्पिटल और इनपेशेंट फार्मेसी" },
-    live: false,
+    live: true,
     defaultColor: "#1D4ED8",
   },
 ];
