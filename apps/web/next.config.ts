@@ -23,6 +23,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Keep the dev-tools badge out of screenshots and visual reviews.
+  devIndicators: false,
   // Do not write AGENTS.md / CLAUDE.md files into the project during `next dev`.
   agentRules: false,
   experimental: { agentUpgrade: false },

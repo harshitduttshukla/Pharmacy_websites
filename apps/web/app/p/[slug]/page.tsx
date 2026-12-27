@@ -38,13 +38,13 @@ export default async function PharmacyHome({ params }: Props) {
       <section className="relative overflow-hidden brand2-bg text-white">
         {p.website.coverImageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.website.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+          <img src={p.website.coverImageUrl} alt="" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-25 [mask-image:linear-gradient(to_right,transparent,black_45%)] lg:block" />
         )}
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur">
             <BadgeCheck className="size-3.5" /> {p.licences[0] ? `${t.licenceNumber}: ${p.licences.map((l) => l.licenceNumber).join(" · ")}` : p.name}
           </p>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl">{heading}</h1>
+          <h1 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{heading}</h1>
           <p className="mt-3 max-w-2xl text-base text-white/85">{desc}</p>
           <form action={`/p/${p.slug}/medicines`} className="mt-6 flex max-w-2xl gap-2" role="search">
             <label htmlFor="hero-q" className="sr-only">{t.searchPlaceholder}</label>
@@ -76,7 +76,7 @@ export default async function PharmacyHome({ params }: Props) {
 
       <div className="mx-auto max-w-6xl px-4">
         {/* Publication stats */}
-        <section className="-mt-6 grid gap-3 sm:grid-cols-3" aria-label={t.lastPublished}>
+        <section className="relative z-10 -mt-6 grid gap-3 sm:grid-cols-3" aria-label={t.lastPublished}>
           <div className="rounded-xl border bg-white p-4 shadow-sm">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{t.lastPublished}</p>
             <p className="mt-1 font-semibold text-slate-900">{p.freshness.lastPublishedAt ? formatIST(p.freshness.lastPublishedAt, "datetime", lang) : "—"}</p>

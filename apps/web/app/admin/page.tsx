@@ -42,7 +42,7 @@ export default function AdminHome() {
               <XAxis dataKey="week" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickFormatter={(w: string) => w.slice(5)} tickLine={false} axisLine={false} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", background: "var(--card)", color: "var(--foreground)" }} labelFormatter={(w) => `Week ending ${w}`} />
-              <Bar dataKey="publications" name="Publications" fill="#087F72" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="publications" name="Publications" fill="#075E45" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

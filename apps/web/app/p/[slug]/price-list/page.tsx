@@ -37,7 +37,7 @@ export default async function PriceListPage({ params, searchParams }: Props) {
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {data.documents.map((d) => (
-              <li key={d.id} className="flex items-center justify-between gap-3 rounded-xl border bg-white p-4">
+              <li key={d.id} className="flex min-w-0 items-center justify-between gap-3 rounded-xl border bg-white p-4">
                 <div className="flex min-w-0 items-center gap-3">
                   {d.mimeType.includes("sheet") ? <FileSpreadsheet className="brand-text size-6 shrink-0" /> : <FileText className="brand-text size-6 shrink-0" />}
                   <div className="min-w-0">

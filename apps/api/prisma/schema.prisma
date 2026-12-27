@@ -637,6 +637,14 @@ model LeadRequest {
   city         String?
   pharmacyType TenantType?
   message      String?
+  /// Added for the marketing site: where the lead came from and what the visitor agreed to.
+  district          String?
+  preferredLanguage String?
+  source            String?
+  /// Time the visitor ticked the follow-up consent box (null for leads created before consent was collected).
+  consentAt         DateTime? @db.Timestamptz(3)
+  /// Non-sensitive form context, e.g. the preview the visitor generated (store name, theme, colour).
+  details           Json?
   ip           String?
   status       String      @default("NEW")
   createdAt    DateTime    @default(now()) @db.Timestamptz(3)

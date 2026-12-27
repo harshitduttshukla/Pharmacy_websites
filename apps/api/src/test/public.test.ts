@@ -72,12 +72,45 @@ describe("public pharmacy API", () => {
     expect(pdf.body.subarray(0, 4).toString()).toBe("%PDF");
   });
 
-  it("accepts demo requests and silently drops honeypot submissions", async () => {
-    const ok = await request(getApp()).post("/api/public/leads").send({ name: "Test Lead", phone: "+91 90000 11111" });
+  it("accepts leads only with explicit consent and silently drops honeypot submissions", async () => {
+    const noConsent = await request(getApp()).post("/api/public/leads").send({ name: "No Consent", phone: "+91 90000 11110" });
+    expect(noConsent.status).toBe(400);
+    expect(await prisma.leadRequest.count({ where: { name: "No Consent" } })).toBe(0);
+
+    const name = `Test Lead ${Date.now()}`;
+    const ok = await request(getApp()).post("/api/public/leads").send({ name, phone: "+91 90000 11111", consent: true });
     expect(ok.status).toBe(201);
-    const bot = await request(getApp()).post("/api/public/leads").send({ name: "Bot", phone: "+91 90000 22222", website: "x" });
+    const stored = await prisma.leadRequest.findFirstOrThrow({ where: { name } });
+    expect(stored.consentAt).not.toBeNull();
+    expect(stored.source).toBe("contact");
+
+    const bot = await request(getApp()).post("/api/public/leads").send({ name: "Bot", phone: "+91 90000 22222", website: "x", consent: true });
     expect(bot.status).toBe(400); // honeypot must be empty — schema rejects any value
     expect(await prisma.leadRequest.count({ where: { name: "Bot" } })).toBe(0);
+  });
+
+  it("stores website-preview leads with their non-sensitive context", async () => {
+    const previewName = `Preview Owner ${Date.now()}`;
+    const res = await request(getApp()).post("/api/public/leads").send({
+      name: previewName, phone: "+91 90000 33333", district: "Lucknow", preferredLanguage: "hi", source: "preview", consent: true,
+      details: { storeName: "Sharma Medical Store", city: "Lucknow", theme: "modern", color: "#075E45" },
+    });
+    expect(res.status).toBe(201);
+    const lead = await prisma.leadRequest.findFirstOrThrow({ where: { name: previewName } });
+    expect(lead).toMatchObject({ district: "Lucknow", preferredLanguage: "hi", source: "preview" });
+    expect(lead.details).toMatchObject({ storeName: "Sharma Medical Store", theme: "modern" });
+    const bad = await request(getApp()).post("/api/public/leads").send({ name: "X Y", phone: "+91 90000 44444", consent: true, details: { color: "red" } });
+    expect(bad.status).toBe(400);
+  });
+
+  it("offers a sample counter poster for demo pharmacies only", async () => {
+    const pdf = await request(getApp()).get("/api/public/pharmacies/aarogya-medical-store/sample-poster.pdf").buffer(true);
+    expect(pdf.status).toBe(200);
+    expect(pdf.body.subarray(0, 4).toString()).toBe("%PDF");
+    const t = await prisma.tenant.findFirstOrThrow({ where: { slug: "aarogya-medical-store" } });
+    await prisma.tenant.update({ where: { id: t.id }, data: { isDemo: false } });
+    expect((await request(getApp()).get("/api/public/pharmacies/aarogya-medical-store/sample-poster.pdf")).status).toBe(404);
+    await prisma.tenant.update({ where: { id: t.id }, data: { isDemo: true } });
   });
 
   it("licence documents are private: never public, downloadable only by the tenant", async () => {

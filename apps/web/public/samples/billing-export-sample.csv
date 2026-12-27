@@ -1,0 +1,11 @@
+Item Code,Item Name,Company,Pack,M.R.P,Closing Stock,Exp
+SMP-PCM500,Paracetamol 500 mg Tablet,Sample Pharma Co.,10 Tab,25.00,132,06/2028
+SMP-CTZ10,Cetirizine 10 mg Tablet,Sample Pharma Co.,10 Tab,35.00,48,03/2028
+SMP-ORS21,ORS Sachet 21.8 g,Demo Healthcare,1 Sachet,22.00,75,12/2027
+SMP-AMX500,Amoxicillin 500 mg Capsule,Sample Pharma Co.,10 Cap,"₹98.50",20,09/2027
+SMP-PAN40,Pantoprazole 40 mg Tablet,Demo Healthcare,15 Tab,120,0,01/2028
+SMP-VITC,Vitamin C 500 mg Chewable,Demo Healthcare,15 Tab,65,60,Aug-2028
+SMP-MET500,Metformin 500 mg Tablet,Sample Pharma Co.,10 Tab,abc,90,05/2028
+SMP-SAL100,Salbutamol Inhaler 100 mcg,Demo Respiratory,1 Inhaler,180,,11/2027
+SMP-BAND,Adhesive Bandage Strips,Demo Healthcare,20 Pcs,40,200,
+SMP-THERMO,Digital Thermometer,Demo Devices,1 Unit,250,12,

@@ -1,39 +1,100 @@
-import { Clock, MessageSquare, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
-import { PageHero, Section } from "@/components/marketing/sections";
+import Link from "next/link";
+import { WhatsAppButton } from "@/components/marketing/chrome";
+import { PageHero } from "@/components/marketing/home";
+import { LeadForm } from "@/components/marketing/lead-form";
+import { breadcrumbLd, JsonLd } from "@/components/marketing/seo";
+import { Container } from "@/components/marketing/ui";
 import { getLang } from "@/lib/i18n-server";
-import { marketing } from "@/lib/marketing-content";
-import { ContactForm } from "./contact-form";
+import { getBusinessConfig } from "@/lib/marketing/config";
+import { marketingCopy } from "@/lib/marketing/content";
+import { pagesCopy } from "@/lib/marketing/pages-content";
+import { PROPOSED_PLANS } from "@/lib/marketing/pricing";
+import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Book a demo",
-  description: "Request a walkthrough of PharmaSetu for your medical store or hospital pharmacy.",
-  alternates: { canonical: "/contact" },
-};
+const P = pagesCopy.en.contactPage;
+export const metadata: Metadata = { title: P.meta.title, description: P.meta.description, alternates: { canonical: "/contact" } };
 
-const SIDE = {
-  en: [["We call you back", "A short call to understand your pharmacy and billing software."], ["20-minute walkthrough", "See the dashboard, import and weekly publishing with demo data."], ["Your data is private", "We use your details only to respond. No marketing lists."]],
-  hi: [["हम आपको कॉल करेंगे", "आपकी फार्मेसी और बिलिंग सॉफ़्टवेयर समझने के लिए छोटी कॉल।"], ["20 मिनट का डेमो", "डेमो डेटा के साथ डैशबोर्ड, इम्पोर्ट और साप्ताहिक प्रकाशन देखें।"], ["आपकी जानकारी निजी है", "हम आपकी जानकारी केवल जवाब देने के लिए उपयोग करते हैं।"]],
-};
-
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const lang = await getLang();
-  const c = marketing[lang];
-  const { plan } = await searchParams;
-  const safePlan = plan && /^[A-Z0-9_]{2,40}$/.test(plan) ? plan : undefined;
-  const icons = [MessageSquare, Clock, ShieldCheck];
+  const c = marketingCopy[lang];
+  const p = pagesCopy[lang].contactPage;
+  const biz = getBusinessConfig();
+  const sp = await searchParams;
+  const demo = sp.intent === "demo";
+  const plan = PROPOSED_PLANS.find((x) => x.key === sp.plan);
+  const crumbs = [{ href: "/contact", label: p.eyebrow }];
+  const hasDetails = biz.phone || biz.email || biz.address;
   return (
     <>
-      <PageHero title={c.contact.title} sub={c.contact.sub} />
-      <Section className="grid gap-10 lg:grid-cols-[2fr_1fr]">
-        <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8"><ContactForm c={c.contact} lang={lang} plan={safePlan} /></div>
-        <ul className="space-y-6">
-          {SIDE[lang].map(([t, d], i) => {
-            const Icon = icons[i]!;
-            return <li key={t} className="flex gap-4"><span className="h-fit rounded-xl bg-accent p-2.5 text-primary"><Icon className="size-5" /></span><div><p className="font-medium">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div></li>;
-          })}
-        </ul>
-      </Section>
+      <JsonLd data={breadcrumbLd(crumbs, c.breadcrumbHome)} />
+      <PageHero eyebrow={p.eyebrow} title={demo ? p.titleDemo : p.title} sub={demo ? p.subDemo : p.sub} crumbs={crumbs} home={c.breadcrumbHome} />
+      <section className="py-12 sm:py-16">
+        <Container className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+          <div>
+            <div role="tablist" aria-label={p.eyebrow} className="inline-flex rounded-full bg-ivory p-1 ring-1 ring-line">
+              <Link role="tab" aria-selected={!demo} href={plan ? `/contact?plan=${plan.key}` : "/contact"} scroll={false} className={cn("rounded-full px-4 py-2 text-sm font-semibold", !demo ? "bg-deep text-white" : "text-sage hover:text-ink")} data-testid="tab-callback">
+                {p.tabCallback}
+              </Link>
+              <Link role="tab" aria-selected={demo} href="/contact?intent=demo" scroll={false} className={cn("rounded-full px-4 py-2 text-sm font-semibold", demo ? "bg-deep text-white" : "text-sage hover:text-ink")} data-testid="tab-demo">
+                {p.tabDemo}
+              </Link>
+            </div>
+            <div className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
+              <LeadForm key={demo ? "demo" : "callback"} f={c.forms} lang={lang} variant={demo ? "demo" : "callback"} plan={plan?.name.en} />
+            </div>
+          </div>
+          <aside className="space-y-6">
+            <div className="rounded-3xl bg-ivory p-6 ring-1 ring-line">
+              <p className="font-display text-lg font-bold text-ink">{p.expectTitle}</p>
+              <ol className="mt-4 space-y-3 text-sm text-sage">
+                {p.expect.map((e, i) => (
+                  <li key={e} className="flex gap-3">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-forest text-xs font-bold text-lime">{i + 1}</span>
+                    {e}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="rounded-3xl bg-white p-6 ring-1 ring-line">
+              <p className="font-display text-lg font-bold text-ink">{p.detailsTitle}</p>
+              {hasDetails ? (
+                <ul className="mt-4 space-y-2.5 text-sm text-ink">
+                  {biz.phone && (
+                    <li className="flex items-center gap-2">
+                      <Phone className="size-4 text-forest" aria-hidden /> <a href={`tel:${biz.phone.replace(/[^\d+]/g, "")}`}>{biz.phone}</a>
+                    </li>
+                  )}
+                  {biz.email && (
+                    <li className="flex items-center gap-2">
+                      <Mail className="size-4 text-forest" aria-hidden /> <a href={`mailto:${biz.email}`}>{biz.email}</a>
+                    </li>
+                  )}
+                  {biz.address && (
+                    <li className="flex items-start gap-2">
+                      <MapPin className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden /> {biz.address}
+                    </li>
+                  )}
+                  {biz.supportHours && (
+                    <li className="flex items-center gap-2 text-sage">
+                      <Clock className="size-4 text-forest" aria-hidden /> {biz.supportHours[lang]}
+                    </li>
+                  )}
+                </ul>
+              ) : (
+                <p className="mt-2 text-sm text-sage">{p.noDetails}</p>
+              )}
+              {biz.whatsapp && (
+                <div className="mt-5 border-t border-line pt-5">
+                  <p className="mb-3 text-sm font-semibold text-ink">{p.whatsappTitle}</p>
+                  <WhatsAppButton biz={biz} lang={lang} label={c.finalCta.whatsapp} variant="primary" />
+                </div>
+              )}
+            </div>
+          </aside>
+        </Container>
+      </section>
     </>
   );
 }

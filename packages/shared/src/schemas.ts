@@ -292,6 +292,8 @@ export const subscriptionAssignSchema = z.object({
   notes: optionalText(300),
 });
 
+export const LEAD_SOURCES = ["contact", "callback", "demo", "preview"] as const;
+
 export const leadSchema = z.object({
   name: z.string().trim().min(2).max(120),
   phone: z.string().trim().regex(phoneRegex, "Enter a valid phone number"),
@@ -300,8 +302,24 @@ export const leadSchema = z.object({
   city: optionalText(80),
   pharmacyType: z.enum(TENANT_TYPES).optional().nullable(),
   message: optionalText(1000),
+  district: optionalText(80),
+  preferredLanguage: z.enum(["en", "hi"]).optional().nullable(),
+  source: z.enum(LEAD_SOURCES).default("contact"),
+  /** Only non-sensitive context from the website preview generator. */
+  details: z
+    .object({
+      storeName: optionalText(120),
+      city: optionalText(80),
+      theme: optionalText(40),
+      color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional().nullable(),
+    })
+    .optional()
+    .nullable(),
+  /** Visitors must explicitly agree to be contacted. */
+  consent: z.literal(true, { message: "Please confirm that we may contact you" }),
   // honeypot: real users never fill this
   website: z.string().max(0).optional().or(z.literal("")),
 });
+export type LeadInput = z.input<typeof leadSchema>;
 
 export const permissionKeySchema = z.enum(ALL_PERMISSIONS as [string, ...string[]]);

@@ -109,7 +109,11 @@ describe("schemas accept their own serialised output", () => {
     schema.safeParse(JSON.parse(JSON.stringify(schema.parse(input)))).success;
 
   it("lead form with optional fields left blank", () => {
-    expect(roundTrip(leadSchema, { name: "Test Person", phone: "+91 90000 12345", email: "", pharmacyName: "", city: "", pharmacyType: null, message: "", website: "" })).toBe(true);
+    expect(roundTrip(leadSchema, { name: "Test Person", phone: "+91 90000 12345", email: "", pharmacyName: "", city: "", pharmacyType: null, message: "", website: "", consent: true })).toBe(true);
+  });
+  it("lead form requires explicit consent", () => {
+    expect(leadSchema.safeParse({ name: "Test Person", phone: "+91 90000 12345" }).success).toBe(false);
+    expect(leadSchema.safeParse({ name: "Test Person", phone: "+91 90000 12345", consent: false }).success).toBe(false);
   });
   it("medicine with optional prices omitted", () => {
     expect(roundTrip(medicineSchema, { sku: "A-1", brandName: "Test Item", mrp: "10", stockQuantity: 1 })).toBe(true);

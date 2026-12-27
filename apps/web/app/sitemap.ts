@@ -5,7 +5,25 @@ import { SITE_URL } from "@/lib/utils";
 // Built per request so newly indexable pharmacies appear without a rebuild.
 export const dynamic = "force-dynamic";
 
-const MARKETING = ["", "/features", "/how-it-works", "/pricing", "/regulatory", "/demo", "/contact", "/privacy", "/terms"];
+const MARKETING = [
+  "",
+  "/features",
+  "/how-it-works",
+  "/website-designs",
+  "/create-preview",
+  "/pricing",
+  "/solutions/retail-pharmacy",
+  "/solutions/hospital-pharmacy",
+  "/solutions/pharmacy-chains",
+  "/regulatory",
+  "/help",
+  "/faq",
+  "/demo",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/disclaimer",
+];
 const PHARMACY_PAGES = ["", "/medicines", "/licences", "/pharmacists", "/price-list", "/contact"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

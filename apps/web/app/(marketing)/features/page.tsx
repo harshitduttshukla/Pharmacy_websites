@@ -1,41 +1,71 @@
-import { Lock } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import { CtaBand, FeatureGrid, PageHero, Section, SectionHeading } from "@/components/marketing/sections";
+import Link from "next/link";
+import { FinalCta, PageHero } from "@/components/marketing/home";
+import { breadcrumbLd, JsonLd } from "@/components/marketing/seo";
+import { btn, BrowserShot, Container, DemoTag, Eyebrow, H2, Lead } from "@/components/marketing/ui";
 import { getLang } from "@/lib/i18n-server";
-import { marketing } from "@/lib/marketing-content";
+import { getBusinessConfig } from "@/lib/marketing/config";
+import { marketingCopy } from "@/lib/marketing/content";
+import { pagesCopy } from "@/lib/marketing/pages-content";
+import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Features",
-  description: "Pharmacy website, searchable medicine availability, weekly stock publishing, Excel import, licence and pharmacist disclosure, QR poster and hospital PTR/PTC mode.",
-  alternates: { canonical: "/features" },
-};
-
-const PRIVATE = {
-  en: { title: "What stays private", items: ["Purchase price and supplier details", "Batch numbers and expiry dates", "Licence document scans", "Staff accounts and audit log", "Unpublished draft changes"], pub: "What visitors can see", pubItems: ["Pharmacy name, address, hours and contact", "Public licence details and registered pharmacist", "Medicine name, generic, manufacturer, form, strength, pack", "MRP (and optionally selling price; PTR/PTC for hospitals)", "Availability from the last confirmed weekly publication"] },
-  hi: { title: "क्या निजी रहता है", items: ["ख़रीद मूल्य और सप्लायर विवरण", "बैच नंबर और एक्सपायरी तारीख", "लाइसेंस दस्तावेज़ की स्कैन", "स्टाफ़ खाते और ऑडिट लॉग", "अप्रकाशित ड्राफ़्ट बदलाव"], pub: "आगंतुक क्या देख सकते हैं", pubItems: ["फार्मेसी का नाम, पता, समय और संपर्क", "सार्वजनिक लाइसेंस विवरण और पंजीकृत फार्मासिस्ट", "दवा का नाम, जेनेरिक, निर्माता, रूप, शक्ति, पैक", "MRP (वैकल्पिक बिक्री मूल्य; अस्पताल के लिए PTR/PTC)", "अंतिम पुष्टि किए गए साप्ताहिक प्रकाशन से उपलब्धता"] },
-};
+const P = pagesCopy.en.features;
+export const metadata: Metadata = { title: P.meta.title, description: P.meta.description, alternates: { canonical: "/features" } };
 
 export default async function FeaturesPage() {
   const lang = await getLang();
-  const c = marketing[lang];
-  const p = PRIVATE[lang];
+  const c = marketingCopy[lang];
+  const p = pagesCopy[lang].features;
+  const crumbs = [{ href: "/features", label: c.nav.product }];
   return (
     <>
-      <PageHero title={c.featuresTitle} sub={c.featuresSub} />
-      <Section><FeatureGrid c={c} /></Section>
-      <div className="bg-muted/40">
-        <Section className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border bg-card p-6">
-            <SectionHeading title={p.pub} />
-            <ul className="space-y-2 text-sm">{p.pubItems.map((i) => <li key={i} className="flex gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />{i}</li>)}</ul>
+      <JsonLd data={breadcrumbLd(crumbs, c.breadcrumbHome)} />
+      <PageHero eyebrow={p.eyebrow} title={p.title} sub={p.sub} crumbs={crumbs} home={c.breadcrumbHome}>
+        <nav aria-label={c.nav.product} className="mt-8 flex flex-wrap gap-2">
+          {p.sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/85 hover:border-white/40">
+              {s.eyebrow}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
+      {p.sections.map((s, i) => (
+        <section key={s.id} id={s.id} className={cn("scroll-mt-20 py-16 sm:py-24", i % 2 === 1 && "bg-ivory")} aria-labelledby={`${s.id}-title`}>
+          <Container className={cn("grid items-center gap-10 lg:grid-cols-2 lg:gap-16")}>
+            <div className={cn(i % 2 === 1 && "lg:order-2")} data-reveal>
+              <Eyebrow>{s.eyebrow}</Eyebrow>
+              <H2 id={`${s.id}-title`} className="mt-4">{s.title}</H2>
+              <Lead className="mt-4">{s.desc}</Lead>
+              <ul className="mt-6 space-y-2.5">
+                {s.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2.5 text-ink">
+                    <Check className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden /> {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div data-reveal>
+              <BrowserShot src={s.img} alt={s.alt} sizes="(min-width: 1024px) 560px, 92vw" />
+              <DemoTag className="mt-3">{c.tour.demoLabel}</DemoTag>
+            </div>
+          </Container>
+        </section>
+      ))}
+      <section className="py-16">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent p-8 sm:flex-row sm:items-center sm:p-10">
+            <div>
+              <p className="font-display text-2xl font-bold text-ink">{p.hospitalTitle}</p>
+              <p className="mt-2 max-w-xl text-sage">{p.hospitalText}</p>
+            </div>
+            <Link href="/solutions/hospital-pharmacy" className={btn("primary", "lg", "shrink-0")}>
+              {p.hospitalCta}
+            </Link>
           </div>
-          <div className="rounded-2xl border bg-card p-6">
-            <h2 className="mb-10 flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl"><Lock className="size-6 text-primary" />{p.title}</h2>
-            <ul className="space-y-2 text-sm">{p.items.map((i) => <li key={i} className="flex gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-secondary" />{i}</li>)}</ul>
-          </div>
-        </Section>
-      </div>
-      <CtaBand c={c} />
+        </Container>
+      </section>
+      <FinalCta c={c} lang={lang} biz={getBusinessConfig()} />
     </>
   );
 }

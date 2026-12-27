@@ -19,6 +19,7 @@ import { storage } from "../lib/storage.js";
 import { leadLimiter } from "../middleware/security.js";
 import { publicationMeta } from "../services/publication.service.js";
 import { licenceTypeLabel } from "../services/platform.service.js";
+import { posterPdf } from "../services/qr.service.js";
 import { ensureTenantSettings, publicUrlFor } from "../services/tenant-context.js";
 
 export const publicRouter = Router();
@@ -231,6 +232,27 @@ publicRouter.get("/pharmacies/:slug/price-list", async (req, res) => {
 });
 
 /** Only genuine, published, non-demo, indexing-enabled pharmacies appear in the sitemap. */
+/** Sample counter poster for the marketing site. Only fictional demo pharmacies, never real tenants. */
+publicRouter.get("/pharmacies/:slug/sample-poster.pdf", async (req, res) => {
+  const { t } = await loadPublicTenant(String(req.params.slug));
+  if (!t.isDemo) throw notFound("Sample posters are only available for demo pharmacies");
+  const p = t.profile;
+  const pdf = await posterPdf({
+    slug: t.slug,
+    name: p?.legalName ?? t.name,
+    phone: p?.phone ?? null,
+    address: p ? [p.addressLine1, p.addressLine2, p.city, p.state, p.pincode].filter(Boolean).join(", ") : null,
+    logoUrl: p?.logoUrl ?? null,
+    primaryColor: t.website!.primaryColor,
+    secondaryColor: t.website!.secondaryColor,
+    isDemo: true,
+  });
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader("Content-Disposition", `attachment; filename="sample-counter-poster-${t.slug}.pdf"`);
+  res.setHeader("Cache-Control", "public, max-age=600");
+  res.send(pdf);
+});
+
 publicRouter.get("/sitemap", async (_req, res) => {
   const tenants = await prisma.tenant.findMany({
     where: { isDemo: false, status: { not: "SUSPENDED" }, website: { isPublished: true, allowIndexing: true } },
@@ -269,8 +291,22 @@ publicRouter.post("/leads", leadLimiter, async (req, res) => {
     return;
   }
   const lead = await prisma.leadRequest.create({
-    data: { name: data.name, phone: data.phone, email: data.email, pharmacyName: data.pharmacyName, city: data.city, pharmacyType: data.pharmacyType ?? null, message: data.message, ip: req.ip },
+    data: {
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+      pharmacyName: data.pharmacyName,
+      city: data.city,
+      pharmacyType: data.pharmacyType ?? null,
+      message: data.message,
+      district: data.district,
+      preferredLanguage: data.preferredLanguage ?? null,
+      source: data.source,
+      consentAt: new Date(), // schema guarantees consent === true
+      details: data.details ? { ...data.details } : undefined,
+      ip: req.ip,
+    },
   });
-  await audit({ action: "lead.created", entityType: "LeadRequest", entityId: lead.id, summary: `Demo request from ${data.name}${data.pharmacyName ? ` (${data.pharmacyName})` : ""}`, ip: req.ip });
+  await audit({ action: "lead.created", entityType: "LeadRequest", entityId: lead.id, summary: `${data.source === "preview" ? "Website preview request" : "Demo request"} from ${data.name}${data.pharmacyName ? ` (${data.pharmacyName})` : ""}`, ip: req.ip });
   res.status(201).json({ ok: true });
 });

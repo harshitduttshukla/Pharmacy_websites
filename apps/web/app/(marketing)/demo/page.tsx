@@ -1,21 +1,22 @@
 import { TENANT_TYPE_LABELS, type TenantType } from "@pharmasetu/shared";
-import { Building2, ExternalLink, KeyRound, Store } from "lucide-react";
+import { ArrowUpRight, Building2, KeyRound, Store } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { PageHero, Section } from "@/components/marketing/sections";
-import { buttonVariants } from "@/components/ui/variants";
+import { PageHero } from "@/components/marketing/home";
+import { breadcrumbLd, JsonLd } from "@/components/marketing/seo";
+import { btn, Container, DemoTag, SectionTitle } from "@/components/marketing/ui";
 import { getLang } from "@/lib/i18n-server";
-import { marketing } from "@/lib/marketing-content";
+import { marketingCopy } from "@/lib/marketing/content";
+import { pagesCopy } from "@/lib/marketing/pages-content";
 import { serverGetOptional } from "@/lib/server-api";
 
-export const metadata: Metadata = {
-  title: "Live demo",
-  description: "Explore fictional demo pharmacies built with PharmaSetu — a retail medical store and a hospital pharmacy.",
-  alternates: { canonical: "/demo" },
-};
+const P = pagesCopy.en.demoPage;
+export const metadata: Metadata = { title: P.meta.title, description: P.meta.description, alternates: { canonical: "/demo" } };
 
+// Demo credentials are displayed only when demo logins are enabled for a demo deployment — never in production.
+// The platform admin account is never listed here.
 const SHOW_LOGINS = process.env.NEXT_PUBLIC_SHOW_DEMO_LOGINS === "true";
-// Demo credentials are displayed only when demo logins are enabled (never in a real production deployment).
 const LOGINS = [
   { role: "Retail owner", email: "owner@aarogya.example", password: "DemoOwner@2026!" },
   { role: "Retail staff", email: "staff@aarogya.example", password: "DemoStaff@2026!" },
@@ -24,46 +25,86 @@ const LOGINS = [
 
 export default async function DemoPage() {
   const lang = await getLang();
-  const c = marketing[lang];
+  const c = marketingCopy[lang];
+  const p = pagesCopy[lang].demoPage;
   const data = await serverGetOptional<{ items: { slug: string; name: string; type: TenantType }[] }>("/api/public/demo-pharmacies");
+  const crumbs = [{ href: "/demo", label: p.eyebrow }];
   return (
     <>
-      <PageHero title={c.demo.title} sub={c.demo.sub} />
-      <Section className="space-y-12">
-        <div>
-          <h2 className="mb-5 text-xl font-semibold">{c.demo.publicSites}</h2>
-          <div className="grid gap-5 md:grid-cols-2" data-testid="demo-pharmacies">
-            {(data?.items ?? []).map((p) => {
-              const Icon = p.type === "RETAIL" ? Store : Building2;
-              return (
-                <div key={p.slug} className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm">
-                  <span className="inline-flex self-start rounded-xl bg-accent p-2.5 text-primary"><Icon className="size-5" /></span>
-                  <h3 className="mt-4 text-lg font-semibold">{p.name}</h3>
-                  <p className="text-sm text-muted-foreground">{TENANT_TYPE_LABELS[p.type][lang]} · Demo / fictional</p>
-                  <Link href={`/p/${p.slug}`} className={buttonVariants({ className: "mt-5 self-start" })}>{c.demo.open} <ExternalLink /></Link>
-                </div>
-              );
-            })}
-            {(!data || data.items.length === 0) && <p className="text-muted-foreground">Demo pharmacies are not available on this deployment.</p>}
-          </div>
-        </div>
-        {SHOW_LOGINS && (
+      <JsonLd data={breadcrumbLd(crumbs, c.breadcrumbHome)} />
+      <PageHero eyebrow={p.eyebrow} title={p.title} sub={p.sub} crumbs={crumbs} home={c.breadcrumbHome} />
+      <section className="py-14 sm:py-20">
+        <Container className="space-y-20">
           <div>
-            <h2 className="text-xl font-semibold">{c.demo.logins}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{c.demo.loginsSub}</p>
-            <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {LOGINS.map((l) => (
-                <div key={l.email} className="rounded-2xl border bg-card p-5 text-sm">
-                  <p className="flex items-center gap-2 font-semibold"><KeyRound className="size-4 text-primary" />{l.role}</p>
-                  <p className="mt-3 font-mono text-xs">{l.email}</p>
-                  <p className="font-mono text-xs text-muted-foreground">{l.password}</p>
-                </div>
+            <SectionTitle title={p.publicTitle} />
+            <div className="mt-8 grid gap-5 md:grid-cols-2" data-testid="demo-pharmacies">
+              {(data?.items ?? []).map((ph) => {
+                const Icon = ph.type === "RETAIL" ? Store : Building2;
+                const href = ph.type === "RETAIL" ? `/p/${ph.slug}` : `/p/${ph.slug}/price-list`;
+                return (
+                  <Link key={ph.slug} href={href} className="group flex flex-col rounded-3xl bg-white p-7 ring-1 ring-line transition hover:shadow-card hover:ring-forest/30">
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-12 place-items-center rounded-2xl bg-accent text-forest">
+                        <Icon className="size-6" aria-hidden />
+                      </span>
+                      <DemoTag>{p.fictional}</DemoTag>
+                    </div>
+                    <h3 className="font-display mt-5 text-xl font-bold text-ink">{ph.name}</h3>
+                    <p className="text-sm text-sage">{TENANT_TYPE_LABELS[ph.type][lang]}</p>
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
+                      {p.open} <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    </span>
+                  </Link>
+                );
+              })}
+              {(!data || data.items.length === 0) && <p className="text-sage">{p.unavailable}</p>}
+            </div>
+          </div>
+
+          <div>
+            <SectionTitle title={p.dashTitle} sub={p.dashSub} />
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {p.shots.map((s) => (
+                <figure key={s.src} className="overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+                  <Image src={s.src} alt={s.t} width={1920} height={1200} sizes="(min-width: 640px) 580px, 92vw" className="h-auto w-full border-b border-line" />
+                  <figcaption className="px-4 py-3 text-sm font-semibold text-ink">{s.t}</figcaption>
+                </figure>
               ))}
             </div>
-            <Link href="/login" className={buttonVariants({ variant: "outline", className: "mt-5" })}>{c.nav.login}</Link>
           </div>
-        )}
-      </Section>
+
+          <div className="rounded-3xl bg-ivory p-7 ring-1 ring-line sm:p-9" data-testid="demo-logins">
+            <p className="font-display text-xl font-bold text-ink">{p.loginsTitle}</p>
+            {SHOW_LOGINS ? (
+              <>
+                <p className="mt-1 text-sm text-sage">{p.loginsSub}</p>
+                <div className="mt-6 grid gap-4 md:grid-cols-3">
+                  {LOGINS.map((l) => (
+                    <div key={l.email} className="rounded-2xl bg-white p-5 text-sm ring-1 ring-line">
+                      <p className="flex items-center gap-2 font-semibold text-ink">
+                        <KeyRound className="size-4 text-forest" aria-hidden />
+                        {l.role}
+                      </p>
+                      <p className="mt-3 font-mono text-xs">{l.email}</p>
+                      <p className="font-mono text-xs text-sage">{l.password}</p>
+                    </div>
+                  ))}
+                </div>
+                <Link href="/login" className={btn("primary", "md", "mt-6")}>
+                  {p.signIn}
+                </Link>
+              </>
+            ) : (
+              <div className="mt-2 flex flex-wrap items-center gap-4">
+                <p className="text-sm text-sage">{p.noLogins}</p>
+                <Link href="/contact?intent=demo" className={btn("primary", "md")}>
+                  {c.forms.submitDemo}
+                </Link>
+              </div>
+            )}
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

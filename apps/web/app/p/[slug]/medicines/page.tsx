@@ -69,7 +69,8 @@ export default async function MedicinesPage({ params, searchParams }: Props) {
           </div>
           <button className="brand-bg h-11 rounded-lg px-5 text-sm font-medium text-white">{t.search}</button>
         </div>
-        <div className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {/* On phones show the two most-used filters; the rest appear on larger screens or when already in use. */}
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           <label className="sr-only" htmlFor="f-cat">{t.category}</label>
           <select id="f-cat" name="category" defaultValue={q.category ?? ""} className={selectCls}>
             <option value="">{t.category}: {t.all}</option>
@@ -83,23 +84,23 @@ export default async function MedicinesPage({ params, searchParams }: Props) {
             <option value="OUT_OF_STOCK">{t.outOfStock}</option>
           </select>
           <label className="sr-only" htmlFor="f-mf">{t.manufacturer}</label>
-          <select id="f-mf" name="manufacturer" defaultValue={q.manufacturer ?? ""} className={selectCls}>
+          <select id="f-mf" name="manufacturer" defaultValue={q.manufacturer ?? ""} className={cn(selectCls, !q.manufacturer && "max-sm:hidden")}>
             <option value="">{t.manufacturer}: {t.all}</option>
             {data?.facets.manufacturers.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
           <label className="sr-only" htmlFor="f-df">{t.form}</label>
-          <select id="f-df" name="dosageForm" defaultValue={q.dosageForm ?? ""} className={selectCls}>
+          <select id="f-df" name="dosageForm" defaultValue={q.dosageForm ?? ""} className={cn(selectCls, !q.dosageForm && "max-sm:hidden")}>
             <option value="">{t.form}: {t.all}</option>
             {data?.facets.dosageForms.map((f) => <option key={f} value={f}>{f}</option>)}
           </select>
           <label className="sr-only" htmlFor="f-rx">{t.rxRequired}</label>
-          <select id="f-rx" name="rx" defaultValue={q.rx ?? ""} className={selectCls}>
+          <select id="f-rx" name="rx" defaultValue={q.rx ?? ""} className={cn(selectCls, !q.rx && "max-sm:hidden")}>
             <option value="">{t.allItems}</option>
             <option value="true">{t.rxOnly}</option>
             <option value="false">{t.otcOnly}</option>
           </select>
           <label className="sr-only" htmlFor="f-sort">{t.sort}</label>
-          <select id="f-sort" name="sort" defaultValue={q.sort ?? "name"} className={selectCls}>
+          <select id="f-sort" name="sort" defaultValue={q.sort ?? "name"} className={cn(selectCls, (!q.sort || q.sort === "name") && "max-sm:hidden")}>
             <option value="name">{t.sortName}</option>
             <option value="price_asc">{t.sortPriceAsc}</option>
             <option value="price_desc">{t.sortPriceDesc}</option>

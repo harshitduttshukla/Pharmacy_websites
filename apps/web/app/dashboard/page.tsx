@@ -84,7 +84,7 @@ export default function DashboardHome() {
                   <YAxis tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} allowDecimals={false} />
                   <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", background: "var(--card)", color: "var(--foreground)" }} />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="In stock" stackId="a" fill="#087F72" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="In stock" stackId="a" fill="#075E45" radius={[0, 0, 0, 0]} />
                   <Bar dataKey="Low" stackId="a" fill="#E0A100" />
                   <Bar dataKey="Out" stackId="a" fill="#94A3B8" radius={[4, 4, 0, 0]} />
                 </BarChart>

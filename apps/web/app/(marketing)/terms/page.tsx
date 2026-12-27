@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PageHero, Section } from "@/components/marketing/sections";
+import { LegalPage } from "@/components/marketing/legal";
+import { marketingCopy } from "@/lib/marketing/content";
 import { getLang } from "@/lib/i18n-server";
 
 export const metadata: Metadata = { title: "Terms of service", description: "Terms for using PharmaSetu.", alternates: { canonical: "/terms" } };
@@ -23,11 +24,11 @@ const C = {
     title: "सेवा की शर्तें",
     updated: "अंतिम अपडेट: 26 दिसंबर 2026",
     sections: [
-      ["सेवा", "फार्मासेतु एक सॉफ़्टवेयर है जो फार्मेसियों को सार्वजनिक वेबसाइट और लाइसेंस, फार्मासिस्ट व दवा उपलब्धता जानकारी प्रकाशित करने में मदद करता है। फार्मासेतु दवाएँ नहीं बेचता, ऑर्डर नहीं लेता और चिकित्सा सलाह नहीं देता।"],
-      ["कोई सरकारी संबद्धता नहीं; अनुपालन की कोई गारंटी नहीं", "फार्मासेतु स्वतंत्र है और किसी सरकारी विभाग या लाइसेंसिंग प्राधिकरण से संबद्ध, समर्थित या अनुमोदित नहीं है। इसका उपयोग किसी कानून या आदेश के अनुपालन की गारंटी नहीं देता।"],
+      ["सेवा", "PharmaSetu एक सॉफ़्टवेयर है जो फार्मेसियों को सार्वजनिक वेबसाइट और लाइसेंस, फार्मासिस्ट व दवा उपलब्धता जानकारी प्रकाशित करने में मदद करता है। PharmaSetu दवाएँ नहीं बेचता, ऑर्डर नहीं लेता और चिकित्सा सलाह नहीं देता।"],
+      ["कोई सरकारी संबद्धता नहीं; अनुपालन की कोई गारंटी नहीं", "PharmaSetu स्वतंत्र है और किसी सरकारी विभाग या लाइसेंसिंग प्राधिकरण से संबद्ध, समर्थित या अनुमोदित नहीं है। इसका उपयोग किसी कानून या आदेश के अनुपालन की गारंटी नहीं देता।"],
       ["फार्मेसी की ज़िम्मेदारियाँ", "जानकारी सही और अद्यतन रखें, फार्मासिस्ट की फ़ोटो प्रकाशित करने से पहले अनुमति लें, और मरीज़ डेटा, पर्चे या पहचान दस्तावेज़ अपलोड न करें। दिखाई गई उपलब्धता अंतिम प्रकाशित सूची पर आधारित है।"],
       ["सदस्यता", "इस संस्करण में भुगतान वाले प्लान मैन्युअल रूप से सक्रिय होते हैं। सदस्यता समाप्त होने पर संपादन सीमित हो सकता है; केवल भुगतान न होने से सार्वजनिक जानकारी नहीं हटाई जाती।"],
-      ["दायित्व की सीमा", "सेवा “जैसी है” प्रदान की जाती है। फार्मेसियों द्वारा प्रकाशित जानकारी के आधार पर लिए गए निर्णयों के लिए फार्मासेतु उत्तरदायी नहीं है।"],
+      ["दायित्व की सीमा", "सेवा “जैसी है” प्रदान की जाती है। फार्मेसियों द्वारा प्रकाशित जानकारी के आधार पर लिए गए निर्णयों के लिए PharmaSetu उत्तरदायी नहीं है।"],
     ],
   },
 };
@@ -35,12 +36,5 @@ const C = {
 export default async function TermsPage() {
   const lang = await getLang();
   const c = C[lang];
-  return (
-    <>
-      <PageHero title={c.title} sub={c.updated} />
-      <Section className="max-w-3xl space-y-8">
-        {c.sections.map(([h, b]) => <section key={h}><h2 className="text-lg font-semibold">{h}</h2><p className="mt-2 leading-relaxed text-muted-foreground">{b}</p></section>)}
-      </Section>
-    </>
-  );
+  return <LegalPage title={c.title} updated={c.updated} sections={c.sections} href="/terms" home={marketingCopy[lang].breadcrumbHome} />;
 }
